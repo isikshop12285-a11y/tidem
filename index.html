@@ -2503,6 +2503,39 @@
   html[data-theme="dark"] .tf-col .tf-no{border-color:transparent;color:#A9B6CF}
   /* ===== Müşteri takibi ===== */
   /* ===== Notlar · sesli not ===== */
+  .customer-suggestion.sb-kid{padding-left:34px !important;position:relative}
+  .customer-suggestion.sb-kid::before{content:"↳";position:absolute;left:14px;top:12px;opacity:.6;font-weight:900}
+  .sb-tag{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:6px;background:#FDE68A;color:#78350F;font-style:normal;font-size:.58rem;font-weight:900;vertical-align:2px}
+  /* Şubeler (Cari sayfası küçük bağlantılar + firma şubeler sayfası) */
+  .sb-box{display:flex;gap:14px;justify-content:center;margin:-4px 0 12px}
+  .sb-box button{border:0;background:none;padding:6px 2px;font:inherit;font-size:.76rem;font-weight:900;color:#6366F1;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .sb-box button.sb-un{color:var(--ink-soft)}.sb-box button.arm{color:var(--red)}
+  .cg-top{margin-bottom:12px;padding:18px;border-radius:20px;background:var(--oc);border:1px solid var(--line);box-shadow:0 8px 20px rgba(15,23,42,.1)}
+  .cg-k{font-size:.66rem;font-weight:900;letter-spacing:.12em;color:var(--ink-soft)}.cg-k.sm{margin-top:12px}
+  .cg-big{font-size:2.2rem;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.1}.cg-big small{margin-left:6px;font-size:1rem;color:var(--red)}
+  .cg-list{padding:6px 12px;border-radius:20px;background:var(--oc);border:1px solid var(--line)}
+  .cg-row{border-bottom:1px solid var(--line)}
+  .cg-row.open{margin:6px -4px;padding:2px 8px 10px;border:1.5px solid #818CF8;border-radius:16px;background:rgba(99,102,241,.07)}
+  .cg-head{display:flex;align-items:center;gap:12px;width:100%;padding:14px 2px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .cg-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#EF4444}.cg-dot.ok{background:#22C55E}
+  .cg-n{flex:1;min-width:0}.cg-n b{display:block;font-size:.95rem;font-weight:900;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cg-n small{display:block;font-size:.72rem;font-weight:700;color:var(--ink-soft)}
+  .cg-head strong{font-size:.95rem;font-weight:900;white-space:nowrap}.cg-head i{font-style:normal;font-weight:900;color:#8EA0D6}
+  .cg-acts{display:flex;gap:6px}
+  .cg-acts button{flex:1;min-height:42px;border:0;border-radius:12px;background:rgba(15,23,42,.08);color:var(--ink);font:inherit;font-size:.8rem;font-weight:900;cursor:pointer}
+  .cg-acts button.p{background:#1FA855;color:#fff}
+  .cg-add{display:block;width:100%;padding:14px;border:0;background:none;color:#6366F1;font:inherit;font-size:.84rem;font-weight:900;cursor:pointer}
+  html[data-theme="dark"] .cg-acts button{background:#33467A;color:#fff}html[data-theme="dark"] .cg-acts button.p{background:#1FA855}
+  html[data-theme="dark"] .cg-add,html[data-theme="dark"] .sb-box button{color:#C7D2FE}html[data-theme="dark"] .sb-box button.sb-un{color:#9FB0D4}
+  html[data-theme="dark"] .cg-big small{color:#FCA5A5}
+  /* Şubeler (Cari listesi) */
+  .cari-sube{display:inline-block;margin-left:7px;padding:2px 8px;border-radius:999px;background:rgba(99,102,241,.16);color:#4F46E5;font-size:.58rem;font-weight:900;letter-spacing:.05em;vertical-align:2px}
+  .cari-kids{margin:-2px 0 10px 14px;padding-left:12px;border-left:2px dashed #94A3D4}
+  .cari-kids[hidden]{display:none}
+  .cari-kids .cari-row{margin-bottom:6px}
+  .cari-kid .cari-open b{text-transform:uppercase;font-size:.86rem}
+  .sb-hint{margin:-4px 0 10px;font-size:.76rem;font-weight:600;color:#64748B;line-height:1.45}
+  html[data-theme="dark"] .cari-sube{background:rgba(129,140,248,.25);color:#C7D2FE}
+  html[data-theme="dark"] .cari-kids{border-color:#5B6FA8}
   .cari-row .cari-undel{display:block;margin-top:3px;font-size:.66rem;font-weight:900;letter-spacing:.03em;color:#B45309}
   .cari-undel-box{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:10px 12px;border:1px solid #FCE3C8;border-left:4px solid #F59E0B;border-radius:12px;background:#FFF7E6}
   .cari-undel-box[hidden]{display:none}
@@ -2863,7 +2896,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 135 · 26.11.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 138 · 28.11.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3436,6 +3469,11 @@
       </section>
     </div>
 
+    <div id="cariGroupView" hidden>
+      <button type="button" class="cari-back" id="cariGroupBack">← Cari hesap listesi</button>
+      <section class="cg-top" id="cgTop"></section>
+      <div class="cg-list" id="cgList"></div>
+    </div>
     <div id="cariDetailView" hidden>
       <button type="button" class="cari-back" id="cariBack">← Cari hesap listesi</button>
       <section class="cari-hero" id="cariHero">
@@ -3446,6 +3484,7 @@
       </section>
       <div class="cari-undel-box" id="cariUndel" hidden></div>
       <div class="cari-contact" id="cariContact"></div>
+      <div class="sb-box" id="cariSubeBox"></div>
       <div class="breakdown" id="cariBreakdown"></div>
       <div class="actions"><button class="btn btn-secondary" id="cariGoTahsilat">Tahsilat gir</button><button class="btn btn-primary" id="cariStatementBtn" type="button">Hesap hareketleri fişi</button></div>
       <section class="definition-card pr-detail" id="promiseDetail">
@@ -3869,7 +3908,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 135 · 26.11.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 138 · 28.11.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -4242,7 +4281,7 @@
     var STRAT = {
       siparis_orders:'rec', siparis_tahsilat:'rec', siparis_returns:'rec', siparis_giderler:'rec', siparis_debts:'rec', siparis_cabinets:'rec', siparis_promises:'rec',
       siparis_customers:'set', siparis_products:'set', siparis_product_groups:'set',
-      siparis_customer_phones:'map', siparis_customer_info:'map', siparis_group_map:'map', siparis_group_prices:'map', siparis_kdv:'map', siparis_remind_cfg:'map', siparis_vehicle_cfg:'map',
+      siparis_customer_phones:'map', siparis_customer_info:'map', siparis_subeler:'map', siparis_group_map:'map', siparis_group_prices:'map', siparis_kdv:'map', siparis_remind_cfg:'map', siparis_vehicle_cfg:'map',
       siparis_company_name:'whole', siparis_cabinet_days:'whole'
     };
     var _set = Storage.prototype.setItem, _rem = Storage.prototype.removeItem;
@@ -5461,14 +5500,24 @@
     const query=foldText(customerInput.value);
     if(!showAll&&!query){ closeCustomerSuggestions(); return; }
     customerSuggestionMatches=getCustomers().filter(name=>!query||foldText(name+' '+getCustInfo(name).address+' '+getCustInfo(name).group).includes(query));
+    // şubeler ana firmanın hemen altında
+    const six=subeIdx(), kidSet=new Set();
+    if(six.size){
+      const inM=new Set(customerSuggestionMatches.map(foldText)), out=[];
+      customerSuggestionMatches.forEach(n=>{ const pn=six.get(foldText(n)); if(pn&&inM.has(foldText(pn))) return; out.push(n); branchesOf(n).forEach(k=>{ out.push(k); kidSet.add(foldText(k)); }); });
+      customerSuggestionMatches=out;
+    }
     customerSuggestionActive=-1;
     customerSuggestionsEl.replaceChildren();
     if(customerSuggestionMatches.length){
       customerSuggestionMatches.forEach((name,index)=>{
         const option=document.createElement('button');
         option.type='button'; option.className='customer-suggestion'; option.setAttribute('role','option');
-        option.setAttribute('aria-selected','false'); option.textContent=name;
-        { const il=infoLine(name); if(il){ const sm=document.createElement('small'); sm.textContent=il; option.appendChild(sm); } }
+        option.setAttribute('aria-selected','false');
+        const isKid=kidSet.has(foldText(name)), nk=isKid?0:branchesOf(name).length;
+        option.textContent=isKid?branchLabel(name,six.get(foldText(name))):name;
+        if(isKid){ option.classList.add('sb-kid'); const t=document.createElement('em'); t.className='sb-tag'; t.textContent='ŞUBE'; option.appendChild(t); }
+        { const il=[nk?nk+' şube · şube seçin':'',infoLine(name)].filter(Boolean).join(' · '); if(il){ const sm=document.createElement('small'); sm.textContent=il; option.appendChild(sm); } }
         option.addEventListener('pointerdown',event=>event.preventDefault());
         option.addEventListener('click',()=>chooseCustomer(name));
         customerSuggestionsEl.appendChild(option);
@@ -5527,6 +5576,11 @@
       row.hidden = !show;
       if (show) matches++;
     });
+    box.querySelectorAll('.cari-kids').forEach(k => {   // arama şube adına uyarsa ana firma ve şubeleri görünür
+      const par = k.previousElementSibling, any = [...k.querySelectorAll('.definition-row')].some(r => !r.hidden);
+      if (query){ k.hidden = !any; if (any && par) par.hidden = false; }
+      else k.hidden = true;
+    });
     const status = statusId && document.getElementById(statusId);
     if (status) status.textContent = query ? (matches ? `${matches} eşleşme bulundu.` : 'Eşleşme yok. Yazımı kontrol edip tekrar deneyin.') : `${matches} kayıt listeleniyor.`;
   }
@@ -5567,6 +5621,11 @@
     let custRows = getCustomers().map((name, idx) => ({ name, idx, bal: balanceFor(name), info: getCustInfo(name) }));
     if (gf === '__none') custRows = custRows.filter(r => !r.info.group);
     else if (gf) custRows = custRows.filter(r => foldText(r.info.group) === foldText(gf));
+    // Şubeler ana firmanın altında toplanır (grup süzgeci yokken)
+    { const ix = gf ? new Map() : subeIdx(), byF = new Map(custRows.map(r => [foldText(r.name), r]));
+      custRows.forEach(r => { r.sb = r.bal; });
+      custRows = custRows.filter(r => { const pn = ix.get(foldText(r.name)), pr = pn && byF.get(foldText(pn)); if (!pr) return true; (pr.kids = pr.kids || []).push(r); return false; });
+      custRows.forEach(r => { if (r.kids){ r.kids.sort((a, b) => foldText(a.name).localeCompare(foldText(b.name), 'tr')); r.sb = r.bal + r.kids.reduce((t, k) => t + k.bal, 0); } }); }
     const byName = (a, b) => foldText(a.name).localeCompare(foldText(b.name), 'tr');
     const emptyLast = (x, y) => (!x && y) ? 1 : ((x && !y) ? -1 : 0);
     custRows.sort((a, b) => {
@@ -5581,24 +5640,28 @@
         return byName(a, b);
       }
       if (sortMode === 'name') return byName(a, b);
-      const ad = a.bal > 0.004, bd = b.bal > 0.004;
+      const ad = a.sb > 0.004, bd = b.sb > 0.004;
       if (ad !== bd) return ad ? -1 : 1;
-      if (ad && bd) return b.bal - a.bal;
+      if (ad && bd) return b.sb - a.sb;
       return byName(a, b);
     });
     let lastGrp = null;
-    customerBox.innerHTML = custRows.map(r => {
+    const rowHtml = (r, sub) => {
       const cls = r.bal > 0.004 ? 'owes' : (r.bal < -0.004 ? 'clear' : '');
       const dupN = custRows.filter(x => foldText(x.name) === foldText(r.name)).length;
       const label = (r.bal > 0.004 ? `${fmt(r.bal)} borçlu` : (r.bal < -0.004 ? `${fmt(Math.abs(r.bal))} alacaklı` : 'Bakiye yok')) + (dupN > 1 ? ' · aynı isim ' + dupN + ' kez kayıtlı (birini silebilirsiniz)' : '');
       const meta = [r.info.address ? '📍 ' + r.info.address : '', r.info.group ? '🏷 ' + r.info.group : '', cabCountFor(r.name) > 0 ? '🧊 ' + cabCountFor(r.name) + ' dolap' : ''].filter(Boolean).join(' · ');
+      return `<div class="definition-row cari-row${sub ? ' cari-kid' : ''}${r.kids ? ' cari-par' : ''}" data-definition-name="${escAttr(r.name)}" data-search-text="${escAttr(r.name + ' ' + r.info.address + ' ' + r.info.group)}"><input type="checkbox" class="cari-pick" data-pick="${escAttr(r.name)}" ${cariPicked.has(foldText(r.name)) ? 'checked' : ''} aria-label="Seç"><button type="button" class="cari-open" ${r.kids ? `data-cari-group="${escAttr(r.name)}"` : `data-cari-open="${r.idx}"`}><b>${escHtml(sub || r.name)}${r.kids ? `<span class="cari-sube">${r.kids.length} ŞUBE</span>` : ''}</b>${meta ? `<small class="cari-meta">${escHtml(meta)}</small>` : ''}<small class="${r.kids ? (r.sb > 0.004 ? 'owes' : 'clear') : cls}">${r.kids ? (r.sb > 0.004 ? fmt(r.sb) + ' borçlu' : (r.sb < -0.004 ? fmt(Math.abs(r.sb)) + ' alacaklı' : 'Bakiye yok')) + ' · tüm şubeler' : label}</small>${(u => u.n ? `<small class="cari-undel">⚠ ${u.n} TESLİM EDİLMEDİ · ${fmt(u.total)} ₺</small>` : '')(undeliveredFor(r.name))}</button><button type="button" class="cari-msg" data-cari-msg="${escAttr(r.name)}" aria-label="${escAttr(r.name)} bakiye mesajı"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 3.5h13a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3H12l-5 3.8V18H5.5a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3ZM7 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM10.65 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM14.3 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0Z"/></svg></button><div class="definition-actions"><button class="edit" data-customer-edit="${r.idx}">Düzelt</button><button class="delete" data-customer-index="${r.idx}">Sil</button></div></div>`;
+    };
+    customerBox.innerHTML = custRows.map(r => {
       let head = '';
       if (sortMode === 'group' && lastGrp !== foldText(r.info.group)){
         lastGrp = foldText(r.info.group);
         const cnt = custRows.filter(x => foldText(x.info.group) === lastGrp).length;
         head = `<div class="cari-group-head"><span>${escHtml(r.info.group || 'Grubu olmayanlar')}</span><small>${cnt} müşteri</small></div>`;
       }
-      return head + `<div class="definition-row cari-row" data-definition-name="${escAttr(r.name)}" data-search-text="${escAttr(r.name + ' ' + r.info.address + ' ' + r.info.group)}"><input type="checkbox" class="cari-pick" data-pick="${escAttr(r.name)}" ${cariPicked.has(foldText(r.name)) ? 'checked' : ''} aria-label="Seç"><button type="button" class="cari-open" data-cari-open="${r.idx}"><b>${escHtml(r.name)}</b>${meta ? `<small class="cari-meta">${escHtml(meta)}</small>` : ''}<small class="${cls}">${label}</small>${(u => u.n ? `<small class="cari-undel">⚠ ${u.n} TESLİM EDİLMEDİ · ${fmt(u.total)} ₺</small>` : '')(undeliveredFor(r.name))}</button><button type="button" class="cari-msg" data-cari-msg="${escAttr(r.name)}" aria-label="${escAttr(r.name)} bakiye mesajı"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 3.5h13a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3H12l-5 3.8V18H5.5a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3ZM7 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM10.65 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM14.3 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0Z"/></svg></button><div class="definition-actions"><button class="edit" data-customer-edit="${r.idx}">Düzelt</button><button class="delete" data-customer-index="${r.idx}">Sil</button></div></div>`;
+      const kids = r.kids ? `<div class="cari-kids" hidden>${r.kids.map(k => rowHtml(k, branchLabel(k.name, r.name))).join('')}</div>` : '';   // yalnızca aramada görünür
+      return head + rowHtml(r) + kids;
     }).join('') || '<div class="definition-empty">Henüz unvan kaydı yok.</div>';
     productBox.querySelectorAll('.definition-row').forEach(row => { row.dataset.searchText = `${row.dataset.definitionName || ''} ${row.querySelector('.definition-group-select')?.value || ''}`; });
     function customerMsg(text){
@@ -5607,6 +5670,7 @@
       setTimeout(() => { st.style.color = ''; filterDefinitionList('manageCustomerSearch', 'manageCustomerList', 'manageCustomerSearchStatus'); }, 3500);
     }
     customerBox.querySelectorAll('[data-cari-open]').forEach(btn => btn.onclick = () => { const nm = getCustomers()[Number(btn.dataset.cariOpen)]; if (nm) openCariDetail(nm); });
+    customerBox.querySelectorAll('[data-cari-group]').forEach(btn => btn.onclick = () => { const nm = storedMatch(getCustomers(), btn.dataset.cariGroup); if (nm) openCariGroup(nm); });
     customerBox.querySelectorAll('[data-cari-msg]').forEach(btn => btn.onclick = () => waOpen(btn.dataset.cariMsg, balanceMessage(btn.dataset.cariMsg, 0)));
     customerBox.querySelectorAll('[data-customer-index]').forEach(btn => btn.onclick = () => {
       const list = getCustomers(); const idx = Number(btn.dataset.customerIndex); const nm = list[idx];
@@ -5620,7 +5684,7 @@
         return;
       }
       if (hasCustomerMovements(nm)){ customerMsg(`“${nm}” için sipariş, borç, tahsilat veya dolap kaydı var; silinemez.`); return; }
-      list.splice(idx, 1); safeSet('siparis_customers', list); setCustInfo(nm, {}); cariPicked.delete(foldText(nm)); renderCustomerList(); renderDefinitions();
+      list.splice(idx, 1); safeSet('siparis_customers', list); setCustInfo(nm, {}); subeRename(nm, ''); cariPicked.delete(foldText(nm)); renderCustomerList(); renderDefinitions();
     });
     customerBox.querySelectorAll('[data-customer-edit]').forEach(btn => btn.onclick = async () => {
       const list = getCustomers(); const idx = Number(btn.dataset.customerEdit); const old = list[idx];
@@ -5907,6 +5971,76 @@
     if (phone){ setCustomerPhone(oldName, ''); setCustomerPhone(newName, phone); }
     const inf = getCustInfo(oldName);
     if (inf.address || inf.group){ setCustInfo(oldName, {}); setCustInfo(newName, inf); }
+    subeRename(oldName, newName);
+  }
+
+  // ===== Şubeler: her şube ayrı müşteri (ayrı cari), ana firmaya bağlı. siparis_subeler = { şube adı: ana firma adı } =====
+  const SUBE_K = 'siparis_subeler';
+  function subeIdx(){   // katlanmış adlarla: şube → ana firma (yalnızca ikisi de kayıtlıysa)
+    const m = safeGet(SUBE_K, {}), names = new Map(getCustomers().map(c => [foldText(c), c])), out = new Map();
+    Object.keys(m).forEach(k => { const c = names.get(foldText(k)), p = names.get(foldText(m[k])); if (c && p && foldText(c) !== foldText(p)) out.set(foldText(c), p); });
+    out.forEach((p, c) => { if (out.has(foldText(p))) out.delete(c); });   // tek kademe: şubenin şubesi olmaz
+    return out;
+  }
+  function parentOf(name){ return subeIdx().get(foldText(name)) || ''; }
+  function branchesOf(parent){ const ix = subeIdx(), f = foldText(parent); return getCustomers().filter(c => { const p = ix.get(foldText(c)); return p && foldText(p) === f; }); }
+  function branchLabel(child, parent){
+    const c = String(child || ''), fc = foldText(c), fp = foldText(parent || '');
+    if (fp && fc.indexOf(fp) === 0){ const rest = c.slice(String(parent).length).replace(/^[\s·\-–—:/,]+/, '').trim(); if (rest) return rest; }
+    return c;
+  }
+  function setParent(child, parent){
+    const m = safeGet(SUBE_K, {}), f = foldText(child);
+    Object.keys(m).forEach(k => { if (foldText(k) === f) delete m[k]; });
+    if (parent) m[child] = parent;
+    safeSet(SUBE_K, m);
+  }
+  function subeRename(oldName, newName){   // ad değişince / birleşince / silinince bağlar güncellenir
+    const m = safeGet(SUBE_K, {}), f = foldText(oldName); let ch = false;
+    Object.keys(m).forEach(k => {
+      if (foldText(k) === f){ const p = m[k]; delete m[k]; if (newName && foldText(newName) !== foldText(p)) m[newName] = p; ch = true; }
+      else if (foldText(m[k]) === f){ if (newName && foldText(newName) !== foldText(k)) m[k] = newName; else delete m[k]; ch = true; }
+    });
+    if (ch) safeSet(SUBE_K, m);
+  }
+  function groupBalance(parent){ return balanceFor(parent) + branchesOf(parent).reduce((t, b) => t + balanceFor(b), 0); }
+  // Şube ekle / ana firmaya bağla penceresi (yazılan ad kayıtlıysa o müşteri bağlanır, değilse yeni şube açılır)
+  function subeDialog(title, hint, options, placeholder){
+    return new Promise(res => {
+      const o = document.createElement('div'); o.className = 'tf-dlg';
+      o.innerHTML = `<div class="tf-box"><h3></h3><p class="sb-hint"></p><input list="sbList" autocomplete="off"><datalist id="sbList">${options.map(n => `<option value="${escAttr(n)}">`).join('')}</datalist><div class="tf-act"><button type="button" class="tf-no">Vazgeç</button><button type="button" class="tf-ok">Kaydet</button></div></div>`;
+      o.querySelector('h3').textContent = title; o.querySelector('.sb-hint').textContent = hint;
+      const i = o.querySelector('input'); i.placeholder = placeholder || ''; document.body.appendChild(o); i.focus();
+      const done = v => { o.remove(); res(v); };
+      o.querySelector('.tf-no').onclick = () => done(null); o.querySelector('.tf-ok').onclick = () => done(i.value.trim());
+      i.onkeydown = e => { if (e.key === 'Enter') done(i.value.trim()); else if (e.key === 'Escape') done(null); };
+      o.onclick = e => { if (e.target === o) done(null); };
+    });
+  }
+  async function addBranch(parent){
+    const ix = subeIdx();
+    const free = getCustomers().filter(c => foldText(c) !== foldText(parent) && !ix.has(foldText(c)) && !branchesOf(c).length);
+    const v = await subeDialog(parent + ' · şube ekle', 'Şube adını yazın (ör. Yeniyol). Kayıtlı bir müşteriyi şube yapmak için listeden seçin.', free, 'Şube adı');
+    if (!v) return '';
+    let child = storedMatch(getCustomers(), v);
+    if (child && foldText(child) === foldText(parent)) return '';
+    if (!child){
+      child = parent + ' · ' + v.toLocaleUpperCase('tr-TR');
+      const ex = storedMatch(getCustomers(), child);
+      if (ex) child = ex; else safeSet('siparis_customers', getCustomers().concat(child));
+    }
+    setParent(child, parent);
+    renderCustomerList();
+    return child;
+  }
+  async function linkToParent(child){
+    const ix = subeIdx();
+    const opts = getCustomers().filter(c => foldText(c) !== foldText(child) && !ix.has(foldText(c)));
+    const v = await subeDialog(child + ' · ana firmaya bağla', 'Bu müşteri hangi firmanın şubesi? Listeden seçin.', opts, 'Ana firma adı');
+    if (!v) return '';
+    const p = storedMatch(opts, v); if (!p) return null;
+    setParent(child, p);
+    return p;
   }
 
   // ===== Balance calculation =====
@@ -9090,6 +9224,7 @@
     renderCariDay();
     renderReminders();
     if (currentCari) renderCariDetail();
+    else if (currentGroup) renderCariGroup();
   }
 
   // ===== Günün cari hesap girişleri =====
@@ -9149,7 +9284,7 @@
   }
   function openCariDetail(name){
     currentCari = name;
-    cariListView.hidden = true;
+    cariListView.hidden = true; cariGroupView.hidden = true;
     cariDetailView.hidden = false;
     document.getElementById('cariDebtDate').value = todayStr();
     document.getElementById('cariDebtAmount').value = '';
@@ -9169,9 +9304,60 @@
     if (!currentCari) return;
     if (e.target.closest('[data-cc-wa]')){ const ph = waPhone(getCustomerPhone(currentCari)); window.open((ph ? `https://wa.me/${ph}` : 'https://wa.me/') + '?text=' + encodeURIComponent(balanceMessage(currentCari, 0)), '_blank'); }
   });
+  // Cari sayfasında küçük şube bağlantıları (şube listesi ve toplam, firmanın şubeler sayfasında)
+  function renderSubeBox(name){
+    const el = document.getElementById('cariSubeBox'), par = parentOf(name), kids = par ? 0 : branchesOf(name).length;
+    el.innerHTML = par ? `<button type="button" class="sb-un" data-sb-unlink>Şubeden çıkar</button>`
+      : `<button type="button" data-sb-add="${escAttr(name)}">+ Şube ekle</button>${kids ? '' : '<button type="button" data-sb-link>Ana firmaya bağla</button>'}`;
+  }
+  document.getElementById('cariSubeBox').addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t || !currentCari) return;
+    if (t.dataset.sbAdd != null){ const c = await addBranch(t.dataset.sbAdd); if (c){ renderDefinitions(); openCariGroup(t.dataset.sbAdd); } return; }
+    if (t.hasAttribute('data-sb-link')){ const p = await linkToParent(currentCari); if (p){ renderDefinitions(); renderCariDetail(); } return; }
+    if (t.hasAttribute('data-sb-unlink')){
+      if (!t.dataset.arm){ t.dataset.arm = '1'; t.textContent = 'Emin misiniz? Şubeden çıkar'; t.classList.add('arm'); return; }
+      setParent(currentCari, ''); renderDefinitions(); renderCariDetail();
+    }
+  });
+  // ===== Şubesi olan firmanın sayfası: toplam borç + şubeler tek liste =====
+  let currentGroup = '', cgOpen = '';
+  const cariGroupView = document.getElementById('cariGroupView');
+  function openCariGroup(parent){
+    currentGroup = parent; currentCari = ''; cgOpen = '';
+    cariListView.hidden = true; cariDetailView.hidden = true; cariGroupView.hidden = false;
+    renderCariGroup(); window.scrollTo({ top:0 });
+  }
+  function lastOrderAgo(name){
+    const f = foldText(name); let last = '';
+    liveOrders().forEach(o => { if (foldText(o.customer) === f && o.date > last) last = o.date; });
+    if (!last) return 'Henüz sipariş yok';
+    const d = Math.round((new Date(todayStr()) - new Date(last)) / 864e5);
+    return 'Son sipariş ' + (d <= 0 ? 'bugün' : d === 1 ? 'dün' : d + ' gün önce');
+  }
+  function renderCariGroup(){
+    const P = currentGroup; if (!P) return;
+    const kids = branchesOf(P);
+    if (!kids.length){ const n = P; currentGroup = ''; cariGroupView.hidden = true; return openCariDetail(n); }
+    const all = [P].concat(kids), tot = all.reduce((t, n) => t + balanceFor(n), 0);
+    const bt = b => b > 0.004 ? fmt(b) + ' ₺' : (b < -0.004 ? fmt(Math.abs(b)) + ' ₺ alacak' : '0 ₺');
+    document.getElementById('cgTop').innerHTML = `<div class="cg-k">${escHtml(P)} · ${kids.length} ŞUBE</div><div class="cg-k sm">${tot > 0.004 ? 'TOPLAM BORÇ' : 'TOPLAM BAKİYE'}</div><div class="cg-big">${fmt(Math.abs(tot))}<small>₺${tot < -0.004 ? ' alacak' : ''}</small></div>`;
+    document.getElementById('cgList').innerHTML = all.map((n, i) => {
+      const b = balanceFor(n), f = foldText(n), op = cgOpen === f;
+      return `<div class="cg-row${op ? ' open' : ''}"><button type="button" class="cg-head" data-cg-tog="${escAttr(f)}"><span class="cg-dot${b > 0.004 ? '' : ' ok'}"></span><span class="cg-n"><b>${escHtml(i ? branchLabel(n, P) : 'Merkez')}</b><small>${lastOrderAgo(n)}</small></span><strong>${bt(b)}</strong><i>${op ? '˄' : '›'}</i></button>${op ? `<div class="cg-acts"><button type="button" class="p" data-cg-pay="${escAttr(n)}">Tahsilat</button><button type="button" data-cg-wa="${escAttr(n)}">Mesaj</button><button type="button" data-cg-open="${escAttr(n)}">Detay</button></div>` : ''}</div>`;
+    }).join('') + `<button type="button" class="cg-add" data-cg-add>+ Şube ekle</button>`;
+  }
+  document.getElementById('cgList').addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cgTog != null){ cgOpen = cgOpen === t.dataset.cgTog ? '' : t.dataset.cgTog; return renderCariGroup(); }
+    if (t.dataset.cgOpen) return openCariDetail(t.dataset.cgOpen);
+    if (t.dataset.cgPay) return goTahsilat(t.dataset.cgPay);
+    if (t.dataset.cgWa){ const n = t.dataset.cgWa, ph = waPhone(getCustomerPhone(n)); window.open((ph ? `https://wa.me/${ph}` : 'https://wa.me/') + '?text=' + encodeURIComponent(balanceMessage(n, 0)), '_blank'); return; }
+    if (t.hasAttribute('data-cg-add')){ const c = await addBranch(currentGroup); if (c){ renderDefinitions(); renderCariGroup(); } }
+  });
+  document.getElementById('cariGroupBack').addEventListener('click', () => { currentGroup = ''; cariGroupView.hidden = true; cariListView.hidden = false; renderCari(); window.scrollTo({ top:0, behavior:'smooth' }); });
   function closeCariDetail(){
-    currentCari = '';
-    cariDetailView.hidden = true;
+    currentCari = ''; currentGroup = '';
+    cariDetailView.hidden = true; cariGroupView.hidden = true;
     cariListView.hidden = false;
   }
   function renderCariDetail(){
@@ -9183,9 +9369,12 @@
     const sum = kind => moves.filter(m => m.kind === kind).reduce((s, m) => s + m.amount, 0);
     const bal = balanceFor(name);
     const lb = balanceLabel(bal);
-    document.getElementById('cariDetailName').textContent = name;
+    { const par = parentOf(name), P = par || (branchesOf(name).length ? name : '');
+      document.getElementById('cariDetailName').textContent = par ? branchLabel(name, par) : name;
+      document.getElementById('cariBack').textContent = P ? `← ${P} · tüm şubeler` : '← Cari hesap listesi'; }
     document.getElementById('cariDetailMeta').textContent = infoLine(name);
     document.getElementById('cariContact').innerHTML = `<button type="button" class="cc-wa" data-cc-wa>${WA_IC}Bakiye mesajı gönder</button>`;
+    renderSubeBox(name);
     { const u = undeliveredFor(name), w = document.getElementById('cariUndel'); w.hidden = !u.n; if (u.n) w.innerHTML = `<b>⚠ ${u.n} SİPARİŞ TESLİM EDİLMEDİ</b><span>${fmt(u.total)} ₺ · cariye eklenmedi</span>`; }
     document.getElementById('cariGroupList').innerHTML = allGroups().map(g => `<option value="${escAttr(g)}">`).join('');
     document.getElementById('cariHero').className = 'cari-hero ' + lb.cls;
@@ -9356,7 +9545,11 @@
     window.open(base + '?text=' + encodeURIComponent('Cari hesap hareketleriniz ektedir.'), '_blank');
     say(`Görsel indirildi${files.length > 1 ? ' (' + files.length + ' sayfa)' : ''}${copied ? ' ve panoya kopyalandı' : ''}. WhatsApp'ta ${copied ? 'yapıştırın (Ctrl+V) veya ' : ''}ataçtan seçip gönderin.`);
   }
-  document.getElementById('cariBack').addEventListener('click', () => { closeCariDetail(); renderCari(); window.scrollTo({ top:0, behavior:'smooth' }); });
+  document.getElementById('cariBack').addEventListener('click', () => {
+    const P = currentCari && (parentOf(currentCari) || (branchesOf(currentCari).length ? currentCari : ''));
+    if (P) return openCariGroup(P);
+    closeCariDetail(); renderCari(); window.scrollTo({ top:0, behavior:'smooth' });
+  });
   document.getElementById('cariDebtSave').addEventListener('click', () => {
     const st = document.getElementById('cariDebtStatus');
     const amountEl = document.getElementById('cariDebtAmount');
@@ -9467,6 +9660,7 @@
     const sInf = getCustInfo(source), tInf = getCustInfo(target);
     setCustInfo(target, { address: tInf.address || sInf.address, group: tInf.group || sInf.group });
     setCustInfo(source, {});
+    subeRename(source, target);
     safeSet('siparis_customers', getCustomers().filter(n => foldText(n) !== k));
     if (foldText(customerInput.value) === k) customerInput.value = target;
   }
@@ -9487,15 +9681,16 @@
     flash(`“${src}” birleştirildi (${count} hareket taşındı). Kalan bakiye: ${fmt(balanceFor(target))}`, st);
   });
 
-  document.getElementById('cariGoTahsilat').addEventListener('click', () => {
-    const name = currentCari; if (!name) return;
+  document.getElementById('cariGoTahsilat').addEventListener('click', () => goTahsilat(currentCari));
+  function goTahsilat(name){
+    if (!name) return;
     document.querySelector('.tab-btn[data-tab="tahsilat"]').click();
     setTahsilatType('cari_cash');
     tahsilatCustomer.value = name;
     showBalanceHint(tahsilatBalanceHint, name);
     window.scrollTo({ top:0, behavior:'smooth' });
     tahsilatAmount.focus();
-  });
+  }
 
   // ===== Ödeme sözleri =====
   function getPromises(){ return safeGet('siparis_promises', []); }
