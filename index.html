@@ -999,6 +999,13 @@
   @media (max-width:520px){ :is(#printReceipt,.preview-paper) .print-meta > div > b{ min-width:0; padding:0 10px; font-size:10px !important; letter-spacing:.14em !important; } :is(#printReceipt,.preview-paper) .print-meta > div > .print-customer{padding:10px 12px} }
   :is(#printReceipt,.preview-paper) .print-meta > div > .print-customer{ font-size:17px !important; }
   @media (max-width:520px){ :is(#printReceipt,.preview-paper) .print-meta > div > .print-customer{ font-size:14px !important; } }
+  /* şube varsa müşteri kutusunun altında ikinci satır (kırmızı ŞUBE etiketi) */
+  :is(#printReceipt,.preview-paper) .print-meta > .pm-sube[hidden]{display:none !important}
+  :is(#printReceipt,.preview-paper) .print-meta:has(.pm-sube:not([hidden])){grid-template-columns:1fr !important;gap:0 !important}
+  :is(#printReceipt,.preview-paper) .print-meta:has(.pm-sube:not([hidden])) > div:first-child{border-radius:12px 12px 0 0 !important}
+  :is(#printReceipt,.preview-paper) .print-meta > .pm-sube{border-top:0 !important;border-radius:0 0 12px 12px !important}
+  :is(#printReceipt,.preview-paper) .print-meta > .pm-sube > b{background:#C8202F !important;border-right-color:#1E293B !important;border-top:1.5px solid #fff}
+  :is(#printReceipt,.preview-paper) .print-meta > .pm-sube > .print-customer{color:#C8202F !important;border-top:1.5px solid #E2E8F0;flex:1}
   /* Tablo: defter düzeni — sütun çizgileri, belirgin çizgili satırlar, dış çerçeve */
   :is(#printReceipt,.preview-paper) .print-table{ border-collapse:separate !important; border-spacing:0 !important; border:1.5px solid #1E293B !important; border-radius:8px !important; overflow:hidden; }
   :is(#printReceipt,.preview-paper) .print-table th{ border-right:1px solid rgba(255,255,255,.28) !important; border-radius:0 !important; }
@@ -2896,7 +2903,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 138 · 28.11.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 140 · 28.11.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3145,6 +3152,7 @@
     </div>
     <div class="print-meta">
       <div><b>Müşteri</b><span class="print-customer" id="printCustomer">-</span></div>
+      <div class="pm-sube" id="printSubeRow" hidden><b>Şube</b><span class="print-customer" id="printSube"></span></div>
     </div>
     <table class="print-table">
       <thead><tr><th>Ürün cinsi</th><th>Adet</th><th>Birim fiyat</th><th class="r-kdv">KDV</th><th>Toplam</th></tr></thead>
@@ -3908,7 +3916,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 138 · 28.11.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 140 · 28.11.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -6261,7 +6269,10 @@
     const sourceLogo = document.querySelector('.brand-logo');
     const printLogo = document.getElementById('printLogo');
     if (sourceLogo && printLogo) printLogo.src = sourceLogo.dataset.lightSrc || sourceLogo.src;   // fişte her zaman renkli logo
-    document.getElementById('printCustomer').textContent = customer;
+    { const pc = document.getElementById('printCustomer'), par = customer !== '-' ? parentOf(customer) : '';
+      pc.textContent = par || customer;
+      const sr = document.getElementById('printSubeRow');
+      sr.hidden = !par; document.getElementById('printSube').textContent = par ? branchLabel(customer, par) : ''; }
     document.getElementById('printDate').textContent = dateDisplay(date);
     document.getElementById('printTotal').textContent = fmt2(total);
     { const kb = document.getElementById('printKdv'), kd = kdvBreakdown(products);
@@ -6457,7 +6468,8 @@
     ungrouped.forEach(p => flat.push({ t:'row', p }));
     flat.push({ t:'pc', parts: orderPieces(order) });
     // yerleşim
-    const tY = 258, TH = 32, rowsTop = tY + TH;
+    const PAR = order.customer ? parentOf(order.customer) : '', EXT = PAR ? 42 : 0;   // şube varsa müşteri kutusu iki satır
+    const tY = 258 + EXT, TH = 32, rowsTop = tY + TH;
     const cariInfo = receiptCariInfo(order);
     const showCari = !!(cariInfo && (Math.abs(cariInfo.prev) > 0.004 || cariInfo.addsToCari));
     const cariH = showCari ? (cariInfo.addsToCari ? 146 : 78) : 0;
@@ -6514,17 +6526,26 @@
       c.fillStyle = RED; c.fillRect(cTop - 120, 82, 120, 3);
       // müşteri (tam genişlik)
       { // müşteri: solda lacivert etiket (beyaz "MÜŞTERİ"), araya kırmızı şerit, sağda beyaz alanda büyük müşteri adı
-        const by = 184, bh = 62, lw = 148, r = 12;
+        // şube varsa altta ikinci satır: kırmızı "ŞUBE" etiketi + kırmızı şube adı
+        const by = 184, r1 = 62, r2 = PAR ? 42 : 0, bh = r1 + r2, lw = 148, r = 12, tx = PAD + lw + 24, tw = W - PAD * 2 - lw - 44;
         c.fillStyle = '#fff'; rr(PAD, by, W - PAD * 2, bh, r); c.fill();
-        c.strokeStyle = '#CBD5E1'; c.lineWidth = 1.5; rr(PAD, by, W - PAD * 2, bh, r); c.stroke();
         c.save(); rr(PAD, by, W - PAD * 2, bh, r); c.clip();
-        c.fillStyle = SLATE; c.fillRect(PAD, by, lw, bh);
-        c.fillStyle = RED; c.fillRect(PAD + lw, by, 5, bh);
+        c.fillStyle = SLATE; c.fillRect(PAD, by, lw, r1);
+        c.fillStyle = RED; c.fillRect(PAD + lw, by, 5, r1);
+        if (PAR){
+          c.fillStyle = RED; c.fillRect(PAD, by + r1, lw, r2);
+          c.fillStyle = SLATE; c.fillRect(PAD + lw, by + r1, 5, r2);
+          c.fillStyle = LINE; c.fillRect(PAD + lw + 5, by + r1 - 0.75, W - PAD * 2 - lw - 5, 1.5);
+        }
         c.restore();
+        c.strokeStyle = '#CBD5E1'; c.lineWidth = 1.5; rr(PAD, by, W - PAD * 2, bh, r); c.stroke();
         c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `800 16px ${TITLE_FONT}`; spacing('3px');
-        c.fillText('MÜŞTERİ', PAD + lw / 2 + 1.5, by + bh / 2); spacing('0px');
+        c.fillText('MÜŞTERİ', PAD + lw / 2 + 1.5, by + r1 / 2);
+        if (PAR){ c.font = `800 15px ${TITLE_FONT}`; c.fillText('ŞUBE', PAD + lw / 2 + 1.5, by + r1 + r2 / 2); }
+        spacing('0px');
         c.textAlign = 'left'; c.fillStyle = SLATE;
-        fitText(UP(order.customer || '-'), PAD + lw + 24, by + bh / 2 + 1, W - PAD * 2 - lw - 44, 21, 900);
+        fitText(UP(PAR || order.customer || '-'), tx, by + r1 / 2 + 1, tw, 21, 900);
+        if (PAR){ c.fillStyle = RED; fitText(UP(branchLabel(order.customer, PAR)), tx, by + r1 + r2 / 2 + 1, tw, 18, 900); }
       }
       // tablo: defter düzeni — sütun çizgileri, belirgin çizgili satırlar, dış çerçeve
       const KD = kdvCfg().show, X1 = KD ? 396 : 440, X2 = KD ? 466 : 520, X3 = KD ? 580 : 644, X4 = KD ? 650 : X3, XR = W - PAD;
@@ -9482,7 +9503,9 @@
       c.textAlign = 'right'; c.font = `700 13px ${FONT}`; c.fillText('Tarih', W - PAD, y + 14); c.font = `800 14px ${FONT}`; c.fillText(dateDisplay(todayStr()), W - PAD, y + 36);
       c.fillStyle = '#111'; c.fillRect(PAD, 118, W - PAD * 2, 2);
       c.textAlign = 'left'; c.fillStyle = '#555'; c.font = `800 10px ${FONT}`; c.fillText('MÜŞTERİ', PAD, 138);
-      c.fillStyle = '#111'; c.font = `900 18px ${FONT}`; c.fillText(fit(name, `900 18px ${FONT}`, W - PAD * 2 - 130), PAD, 160);
+      { const par = parentOf(name);
+        if (par){ c.fillStyle = '#111'; c.font = `900 16px ${FONT}`; c.fillText(fit(par, `900 16px ${FONT}`, W - PAD * 2 - 130), PAD, 154); c.fillStyle = '#C8202F'; c.font = `800 11px ${FONT}`; c.fillText(fit('ŞUBE: ' + branchLabel(name, par).toLocaleUpperCase('tr-TR'), `800 11px ${FONT}`, W - PAD * 2 - 130), PAD, 170); }
+        else { c.fillStyle = '#111'; c.font = `900 18px ${FONT}`; c.fillText(fit(name, `900 18px ${FONT}`, W - PAD * 2 - 130), PAD, 160); } }
       if (pages.length > 1){ c.textAlign = 'right'; c.fillStyle = '#555'; c.font = `700 12px ${FONT}`; c.fillText(`Sayfa ${pi + 1}/${pages.length}`, W - PAD, 160); }
       const cDesc = PAD + 108, cAmt = 610, cBal = W - PAD;
       c.fillStyle = '#111'; c.fillRect(PAD, 178, W - PAD * 2, 1.5); c.fillRect(PAD, 204, W - PAD * 2, 1.5);
