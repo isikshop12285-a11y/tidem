@@ -2535,6 +2535,22 @@
   html[data-theme="dark"] .cg-add,html[data-theme="dark"] .sb-box button{color:#C7D2FE}html[data-theme="dark"] .sb-box button.sb-un{color:#9FB0D4}
   html[data-theme="dark"] .cg-big small{color:#FCA5A5}
   /* Tahsilat: şubeli firma dökümü */
+  #panel-rapor [hidden],.th-pg-b[hidden]{display:none !important}
+  .th-today{margin:6px auto 10px;max-width:520px;padding:10px 14px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff}
+  .th-today h4{margin:0 0 6px;font-size:11px;letter-spacing:1.4px;opacity:.75;font-weight:900}
+  .th-today .tt-r{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:14px}
+  .th-today .tt-r .t{font-weight:900;min-width:44px;opacity:.85}.th-today .tt-r .m{flex:1;font-weight:700}.th-today .tt-r b{font-weight:900}
+  .th-today .tt-sum{display:flex;gap:6px;margin-top:8px}.th-today .tt-sum span{flex:1;text-align:center;font-size:10px;font-weight:800;letter-spacing:.6px;opacity:.85;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.08)}
+  .th-today .tt-sum b{display:block;font-size:14px;margin-top:2px}
+  .th-today .tt-tot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;font-weight:900;letter-spacing:1px}.th-today .tt-tot b{font-size:19px;letter-spacing:0}
+  .tt-wa,.th-ex{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#25D366;color:#fff;font:inherit;font-weight:900;font-size:14px;cursor:pointer}
+  .tt-wa:disabled,.th-ex:disabled{opacity:.6}.tt-wa .wa-ico,.th-ex .wa-ico{width:20px;height:20px;flex:none}
+  .th-pg{border:1px solid var(--line,#E2E8F0);border-radius:14px;margin:6px 0;overflow:hidden;background:var(--card,#fff)}
+  .th-pg-h{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .th-pg-h span{flex:1;min-width:0}.th-pg-h b{display:block;font-weight:900}.th-pg-h small{display:block;font-size:12px;opacity:.7;font-weight:700;margin-top:2px}
+  .th-pg-h em{font-style:normal;font-weight:900;color:var(--green,#16A34A)}.th-pg-h i{font-style:normal;opacity:.6}
+  .th-pg-b{padding:0 12px 12px;border-top:1px dashed var(--line,#E2E8F0)}
+  .pg-ln{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px dashed var(--line,#E2E8F0);font-size:14px;font-weight:700}
   .th-grp{margin:6px auto 10px;max-width:520px;padding:4px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
   .th-grp[hidden]{display:none}
   .th-grp div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:.82rem;font-weight:800;color:#D6DEEF}
@@ -2958,7 +2974,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 146 · 01.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 147 · 01.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3364,6 +3380,7 @@
       </div>
       <div class="balance-hint" id="tahsilatBalanceHint"></div>
       <div class="th-grp" id="thGroup" hidden></div>
+      <div class="th-today" id="thToday" hidden></div>
       <button type="button" class="pos-send" id="posSend" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 3.5h13a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3H12l-5 3.8V18H5.5a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3ZM7 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM10.65 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM14.3 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0Z"/></svg><span>Bakiyeyi gönder</span></button>
       <div class="pos-amt"><input id="tahsilatAmount" type="text" inputmode="none" autocomplete="off" placeholder="0" aria-label="Tutar"><span>₺</span></div>
       <div class="pos-quick" id="posQuick"><button type="button" class="th-fill" id="thFill" hidden></button></div>
@@ -3977,7 +3994,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 146 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 147 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -6191,7 +6208,7 @@
   }
   function showBalanceHint(el, name){
     const th = el && el.id === 'tahsilatBalanceHint';
-    if (th){ setTimeout(() => { try{ thSyncFill(); }catch(e){} }); renderThGroup(name); }
+    if (th){ setTimeout(() => { try{ thSyncFill(); }catch(e){} }); renderThGroup(name); renderThToday(name); }
     if (!name){ el.classList.remove('show'); return; }
     const grp = th && groupMembers(name).length > 1;   // tahsilatta şubeli firma: tüm şubelerin toplam borcu
     const bal = grp ? cariTotalFor(name) : balanceFor(name);
@@ -8870,6 +8887,7 @@
   const tahsilatCustomer = document.getElementById('tahsilatCustomer');
   const tahsilatBalanceHint = document.getElementById('tahsilatBalanceHint');
   const tahsilatDate = document.getElementById('tahsilatDate');
+  tahsilatDate.addEventListener('change', () => { try{ renderThToday(tahsilatCustomer.value); }catch(e){} });
   const tahsilatAmount = document.getElementById('tahsilatAmount');
   const tahsilatNote = document.getElementById('tahsilatNote');
   const tahsilatStatus = document.getElementById('tahsilatStatus');
@@ -8923,6 +8941,98 @@
     const paid = posLast && foldText(posLast.name) === foldText(name) ? posLast.amount : 0, ph = waPhone(getCustomerPhone(name));
     window.open((ph ? `https://wa.me/${ph}` : 'https://wa.me/') + '?text=' + encodeURIComponent(balanceMessage(name, paid)), '_blank');
   });
+  // ===== Günlük ödeme ekstresi (aynı gün birden fazla ödeme: kart + nakit + EFT…) =====
+  function tStamp(t){ const m = String(t.id || '').match(/(\d{12,})/); return m ? Number(m[1]) : 0; }
+  function tTime(t){ const ms = tStamp(t); if (!ms) return ''; const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function tKind(t){ return (tMethod(t).split('_')[1]) || 'cash'; }
+  const KIND_TX = { cash:'Nakit', card:'Kredi kartı', eft:'IBAN / EFT' };
+  function payMix(list){
+    const c = { cash:0, card:0, eft:0 }; list.forEach(t => { c[tKind(t)]++; });
+    return [list.length + ' ödeme'].concat(['card', 'cash', 'eft'].filter(k => c[k]).map(k => c[k] + ' ' + (k === 'card' ? 'kart' : k === 'cash' ? 'nakit' : 'EFT'))).join(' · ');
+  }
+  function dayPayments(name, d){ const k = foldText(payerOf(name)); return getTahsilat().filter(t => t.date === d && foldText(t.customer) === k).sort((a, b) => tStamp(a) - tStamp(b)); }
+  async function buildEkstreCanvas(name, d){
+    const list = dayPayments(name, d), cust = payerOf(name), logo = await loadLogo();
+    const W = 800, PAD = 42, SC = 2.5, RH = 40, F = 'Arial, Helvetica, sans-serif', SLATE = '#1E293B', MUTE = '#64748B', RED = '#C8202F';
+    const H = 510 + list.length * RH;
+    const cv = document.createElement('canvas'); cv.width = W * SC; cv.height = H * SC;
+    const c = cv.getContext('2d'); c.scale(SC, SC); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'middle';
+    const sp = v => { try{ c.letterSpacing = v; }catch(e){} };
+    const rr = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+    const XL = PAD, XR = W - PAD, TW = XR - XL;
+    if (logo){ const r = Math.min(190 / logo.width, 72 / logo.height); c.drawImage(logo, XL, 26 + (72 - logo.height * r) / 2, logo.width * r, logo.height * r); }
+    c.textAlign = 'right'; c.fillStyle = SLATE; c.font = `800 22px ${F}`; sp('5px'); c.fillText('ÖDEME EKSTRESİ', XR, 50); sp('0px');
+    c.fillStyle = MUTE; c.font = `800 15px ${F}`; c.fillText(new Date(d + 'T12:00').toLocaleDateString('tr-TR', { day:'numeric', month:'long', year:'numeric', weekday:'long' }), XR, 82);
+    c.fillStyle = SLATE; c.fillRect(XL, 116, TW, 3); c.fillStyle = RED; c.fillRect(XL, 116, 120, 3);
+    // müşteri kutusu
+    const by = 140, bh = 56, lw = 140;
+    c.fillStyle = SLATE; rr(XL, by, TW, bh, 12); c.fill(); c.fillStyle = '#fff'; c.fillRect(XL + lw + 5, by + 1.5, TW - lw - 6.5, bh - 3);
+    c.fillStyle = RED; c.fillRect(XL + lw, by, 5, bh);
+    c.strokeStyle = '#CBD5E1'; c.lineWidth = 1.5; rr(XL, by, TW, bh, 12); c.stroke();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = `800 14px ${F}`; sp('3px'); c.fillText('MÜŞTERİ', XL + lw / 2, by + bh / 2); sp('0px');
+    c.textAlign = 'left'; c.fillStyle = SLATE; c.font = `900 21px ${F}`; c.fillText(String(cust).toLocaleUpperCase('tr-TR'), XL + lw + 22, by + bh / 2 + 1);
+    // tablo
+    let y = 222; c.fillStyle = SLATE; rr(XL, y, TW, 36, 8); c.fill(); c.fillRect(XL, y + 28, TW, 8);
+    c.fillStyle = '#fff'; c.font = `900 12px ${F}`; sp('1.6px'); c.textAlign = 'left'; c.fillText('SAAT', XL + 16, y + 18); c.fillText('ÖDEME ŞEKLİ', XL + 120, y + 18); c.textAlign = 'right'; c.fillText('TUTAR', XR - 16, y + 18); sp('0px');
+    y += 36;
+    list.forEach((t, i) => {
+      if (i % 2){ c.fillStyle = '#EDF1F7'; c.fillRect(XL, y, TW, RH); }
+      c.fillStyle = '#D3DBE6'; c.fillRect(XL, y + RH - 1, TW, 1);
+      c.fillStyle = SLATE; c.textAlign = 'left'; c.font = `800 16px ${F}`; c.fillText(tTime(t) || '—', XL + 16, y + RH / 2);
+      c.font = `700 16px ${F}`; c.fillText(KIND_TX[tKind(t)] + (t.note ? ' · ' + t.note : ''), XL + 120, y + RH / 2);
+      c.textAlign = 'right'; c.font = `900 17px ${F}`; c.fillText(fmt(t.amount), XR - 16, y + RH / 2);
+      y += RH;
+    });
+    c.strokeStyle = SLATE; c.lineWidth = 1.5; rr(XL, 222, TW, y - 222, 8); c.stroke();
+    // ara toplamlar
+    y += 16; const kinds = ['cash', 'card', 'eft'].filter(k => list.some(t => tKind(t) === k)), bw = (TW - 10 * (kinds.length - 1)) / Math.max(1, kinds.length);
+    kinds.forEach((k, i) => { const x = XL + i * (bw + 10); c.strokeStyle = '#CBD5E1'; rr(x, y, bw, 58, 10); c.stroke(); c.textAlign = 'center'; c.fillStyle = MUTE; c.font = `900 11px ${F}`; sp('1.5px'); c.fillText(KIND_TX[k].toLocaleUpperCase('tr-TR'), x + bw / 2, y + 18); sp('0px'); c.fillStyle = SLATE; c.font = `900 19px ${F}`; c.fillText(fmt(list.filter(t => tKind(t) === k).reduce((a, t) => a + num(t.amount), 0)), x + bw / 2, y + 40); });
+    y += 74;
+    const tot = list.reduce((a, t) => a + num(t.amount), 0);
+    c.fillStyle = SLATE; rr(XL, y, TW, 54, 10); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.font = `900 16px ${F}`; sp('2px'); c.fillText('TOPLAM ÖDEME', XL + 18, y + 27); sp('0px'); c.textAlign = 'right'; c.font = `900 24px ${F}`; c.fillText(fmt(tot) + ' ₺', XR - 18, y + 28);
+    y += 66; const bal = cariTotalFor(cust);
+    const neg = bal < -0.005, ok = Math.abs(bal) < 0.005;
+    c.fillStyle = neg || ok ? '#F0FDF4' : '#FEF2F2'; rr(XL, y, TW, 44, 10); c.fill(); c.strokeStyle = neg || ok ? '#BBF7D0' : '#FECACA'; rr(XL, y, TW, 44, 10); c.stroke();
+    c.fillStyle = neg || ok ? '#15803D' : '#B91C1C'; c.textAlign = 'left'; c.font = `900 15px ${F}`; c.fillText((neg ? 'FAZLA ÖDEME (ALACAK)' : 'KALAN CARİ BAKİYE') + (groupMembers(cust).length > 1 ? ' · TÜM ŞUBELER' : ''), XL + 18, y + 22); c.textAlign = 'right'; c.font = `900 18px ${F}`; c.fillText(fmt(Math.abs(bal)) + ' ₺', XR - 18, y + 23);
+    c.fillStyle = MUTE; c.textAlign = 'left'; c.font = `700 11px ${F}`; c.fillText('Tidem Gıda · Ödeme ekstresi', XL, H - 16);
+    return cv;
+  }
+  const ekCache = { key:'', file:null };
+  const ekWa = () => ((document.getElementById('bkWaIco') || {}).innerHTML || '');
+  async function sendEkstre(name, d, btn){
+    const cust = payerOf(name), list = dayPayments(cust, d); if (!list.length) return;
+    const key = JSON.stringify([cust, d, list.map(t => [t.id, t.amount, t.method]), cariTotalFor(cust)]);
+    let file = ekCache.key === key ? ekCache.file : null, waited = false;
+    const old = btn ? btn.innerHTML : '';
+    if (!file){
+      waited = true; if (btn){ btn.disabled = true; btn.textContent = 'Hazırlanıyor…'; }
+      try{ const cv = await buildEkstreCanvas(cust, d), blob = await canvasToBlob(cv); file = new File([blob], `odeme-ekstresi-${d}.png`, { type:'image/png' }); ekCache.key = key; ekCache.file = file; }
+      catch(e){ if (btn){ btn.disabled = false; btn.innerHTML = old; } return; }
+      if (btn){ btn.disabled = false; btn.innerHTML = old; }
+    }
+    const txt = `${cust} · ${dateDisplay(d)} ödeme ekstresi`;
+    if (canWebShare([file])){
+      const r = await shareFilesNow([file], txt);
+      if (r === 'ok' || r === 'cancel') return;
+      if (btn && waited){ btn.textContent = 'Hazır · tekrar dokunun'; setTimeout(() => { if (btn.isConnected) btn.innerHTML = old; }, 2500); }
+      return;
+    }
+    const url = URL.createObjectURL(file), a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  // A: Tahsilat ekranında "Bugün alınanlar"
+  function renderThToday(name){
+    const box = document.getElementById('thToday'); if (!box) return;
+    const ex = name && storedMatch(getCustomers(), name), d = tahsilatDate.value || todayStr();
+    const list = ex ? dayPayments(ex, d) : [];
+    if (!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+    const tot = list.reduce((a, t) => a + num(t.amount), 0), kinds = ['cash', 'card', 'eft'].filter(k => list.some(t => tKind(t) === k));
+    box.innerHTML = `<h4><span>${d === todayStr() ? 'BUGÜN' : dateDisplay(d)} ALINANLAR · ${list.length} ÖDEME</span></h4>` +
+      list.map(t => `<div class="tt-r"><span class="t">${tTime(t) || '—'}</span><span class="m">${tKind(t) === 'card' ? '💳' : tKind(t) === 'eft' ? '🏦' : '💵'} ${KIND_TX[tKind(t)]}</span><b>${fmt(t.amount)}</b></div>`).join('') +
+      (kinds.length > 1 ? `<div class="tt-sum">${kinds.map(k => `<span>${KIND_TX[k]}<b>${fmt(list.filter(t => tKind(t) === k).reduce((a, t) => a + num(t.amount), 0))}</b></span>`).join('')}</div>` : '') +
+      `<div class="tt-tot"><span>${d === todayStr() ? 'BUGÜN' : 'GÜN'} TOPLAM</span><b>${fmt(tot)} ₺</b></div><button type="button" class="tt-wa" id="thTodayWa">${ekWa()}Günlük ödeme ekstresini gönder</button>`;
+    box.hidden = false;
+    document.getElementById('thTodayWa').onclick = e => sendEkstre(ex, d, e.currentTarget);
+  }
   // Tahsilat: şubeli firmada her şubenin fiş borcu + Merkez'den alınan tahsilat + toplam
   function renderThGroup(name){
     const box = document.getElementById('thGroup'); if (!box) return;
@@ -9009,6 +9119,7 @@
   function renderTahsilatHistory(){
     const list = getTahsilat();
     try{ thSyncFill(); }catch(e){}
+    try{ renderThToday(tahsilatCustomer.value); }catch(e){}
     if (list.length === 0){ tahsilatListEl.innerHTML = '<p class="hist-empty">Henüz kayıtlı tahsilat yok.</p>'; return; }
     tahsilatListEl.innerHTML = '';
     // Sipariş ve Arşiv ile aynı katlama: yıl → ay → gün (personelde yıl/ay toplam tutarı gizli)
@@ -9040,14 +9151,14 @@
           const db = document.createElement('div'); db.hidden = !dOpen;
           toggler(dh, db, d, openTahsilatDates, null);
           mb.appendChild(dh); mb.appendChild(db);
-          dRows.forEach(t => {
+          const makeItem = t => {
       const item = document.createElement('div');
       item.className = 'hist-item';
       item.innerHTML = `
         <div class="hist-top">
           <div class="hist-info">
             <span class="hist-name">${escHtml(t.customer || 'Liste tahsilatı')}</span>
-            <span class="hist-date">${dateDisplay(t.date)}${t.note ? ' · ' + escHtml(t.note) : ''}</span>
+            <span class="hist-date">${dateDisplay(t.date)}${tTime(t) ? ' · ' + tTime(t) : ''}${t.note ? ' · ' + escHtml(t.note) : ''}</span>
           </div>
           <div class="hist-right">
             <span class="hist-total th-amt">+${fmt(t.amount)} ₺</span>
@@ -9056,7 +9167,22 @@
         </div>
         <div class="badge-row" style="align-items:center;"><span class="badge static ${tAffectsCari(t) ? 'account' : 'paid'}">${T_LABELS[tMethod(t)]}</span>${t.orderId ? '' : `<span class="hist-actions"><button class="hist-edit" data-id="${t.id}">Düzenle</button></span>`}</div>
       `;
-      db.appendChild(item);
+      return item;
+          };
+          // aynı gün aynı müşterinin birden fazla ödemesi tek kartta
+          const units = [], byC = new Map();
+          dRows.forEach(t => { const k = t.customer ? foldText(t.customer) : ''; if (k && byC.has(k)) byC.get(k).push(t); else { const u = [t]; if (k) byC.set(k, u); units.push(u); } });
+          units.forEach(u => {
+            if (u.length < 2){ db.appendChild(makeItem(u[0])); return; }
+            const g = document.createElement('div'); g.className = 'th-pg';
+            const open = openTahsilatDates.has('pg:' + d + ':' + foldText(u[0].customer));
+            g.innerHTML = `<button type="button" class="th-pg-h" aria-expanded="${open}"><span><b>${escHtml(u[0].customer)}</b><small>${payMix(u)}</small></span><em>+${fmt(sum(u))} ₺</em><i>${open ? '▾' : '▸'}</i></button>`;
+            const body = document.createElement('div'); body.className = 'th-pg-b'; body.hidden = !open;
+            u.slice().sort((a, b) => tStamp(a) - tStamp(b)).forEach(t => body.appendChild(makeItem(t)));
+            const ex = document.createElement('button'); ex.type = 'button'; ex.className = 'th-ex'; ex.innerHTML = ekWa() + 'Ödeme ekstresini gönder'; ex.addEventListener('click', () => sendEkstre(u[0].customer, d, ex)); body.appendChild(ex);
+            g.appendChild(body);
+            g.querySelector('.th-pg-h').addEventListener('click', e => { const h = e.currentTarget, k = 'pg:' + d + ':' + foldText(u[0].customer), o = body.hidden; body.hidden = !o; h.setAttribute('aria-expanded', o); h.querySelector('i').textContent = o ? '▾' : '▸'; if (o) openTahsilatDates.add(k); else openTahsilatDates.delete(k); });
+            db.appendChild(g);
           });
         });
       });
@@ -10076,17 +10202,21 @@
       .forEach(o => rows.push({ n:o.customer || 'Müşteri', src:'Sipariş · teslimatta', a:num(o.total) }));
     getTahsilat().filter(t => t.date === d && !t.orderId && (tMethod(t) === 'liste_' + m || tMethod(t) === 'cari_' + m))
       .forEach(t => rows.push({ n:t.customer || 'Liste tahsilatı', src:tMethod(t).indexOf('liste') === 0 ? 'Liste tahsilatı' : 'Cari hesaptan', a:num(t.amount), note:t.note || '' }));
-    return rows.sort((x, y) => y.a - x.a);
+    // aynı müşteri tek satır: "3 ödeme · 7.000"
+    const by = new Map(), out = [];
+    rows.forEach(r => { const k = foldText(r.n); if (by.has(k)){ const g = by.get(k); g.a += r.a; g.k++; } else { const g = Object.assign({ k:1 }, r); by.set(k, g); out.push(g); } });
+    out.forEach(g => { if (g.k > 1){ g.src = g.k + ' ödeme'; g.note = ''; } });
+    return out.sort((x, y) => y.a - x.a);
   }
   let raporPayOpen = '';
   function renderPayList(){
     const box = document.getElementById('raporPayList'), d = raporDate.value || todayStr();
     document.querySelectorAll('#panel-rapor .rp-pay').forEach(b => { const on = b.dataset.pay === raporPayOpen; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.querySelector('.rp-more').textContent = on ? 'KAPAT ˄' : 'LİSTE ›'; });
     if (!raporPayOpen){ box.hidden = true; box.innerHTML = ''; return; }
-    const m = raporPayOpen, rows = payersFor(d, m), tot = rows.reduce((t, r) => t + r.a, 0);
+    const m = raporPayOpen, rows = payersFor(d, m), tot = rows.reduce((t, r) => t + r.a, 0), cnt = rows.reduce((t, r) => t + (r.k || 1), 0);
     box.hidden = false; box.className = 'rp-list ' + m;
     box.innerHTML = (rows.length ? rows.map(r => `<div class="rp-it"><span><b>${escHtml(r.n)}</b><small>${escHtml(r.src)}${r.note ? ' · ' + escHtml(r.note) : ''}</small></span><strong>${fmt(r.a)} ₺</strong></div>`).join('') : `<p class="rp-none">Bu tarihte ${PAY_NM[m].toLocaleLowerCase('tr-TR')} ödeme yok.</p>`) +
-      `<div class="rp-tot"><span>${rows.length ? rows.length + ' ÖDEME · ' : ''}${PAY_NM[m].toLocaleUpperCase('tr-TR')} TOPLAM</span><b>${fmt(tot)} ₺</b></div>`;
+      `<div class="rp-tot"><span>${cnt ? cnt + ' ÖDEME · ' : ''}${PAY_NM[m].toLocaleUpperCase('tr-TR')} TOPLAM</span><b>${fmt(tot)} ₺</b></div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('#panel-rapor .rp-pay'); if (!b) return;
@@ -10157,6 +10287,9 @@
     document.getElementById('raporTahsilatTotal').textContent = fmt(f.collected);
     document.getElementById('raporIadeTotal').textContent = fmt(f.refunds);
     document.getElementById('raporGiderTotal').textContent = fmt(f.gider);
+    // tutarı 0 olan kutular gizli (toplam tahsilat hep görünür)
+    [['raporCashTotal', f.cash], ['raporCardTotal', f.card], ['raporEftTotal', f.eft], ['raporIadeTotal', f.refunds], ['raporGiderTotal', f.gider]].forEach(([id, v]) => { const k = document.getElementById(id).closest('.report-kpi'); if (k) k.hidden = Math.abs(num(v)) < 0.005; });
+    if (raporPayOpen && Math.abs(num(f[raporPayOpen])) < 0.005) raporPayOpen = '';
     renderPayList();
     document.getElementById('raporCashInHand').textContent = fmt(f.cashInHand);
     document.getElementById('raporCashInHand').closest('.report-cash-card').classList.toggle('negative', f.cashInHand < 0);
@@ -10164,11 +10297,14 @@
     netEl.textContent = fmt(f.net);
     netEl.closest('.report-net-card').classList.toggle('negative', f.net < 0);
 
-    document.getElementById('raporBreakdown').innerHTML = breakdownRows(f).map(([label, val, neg]) =>
-      `<div class="breakdown-row${val ? '' : ' zero'}"><span>${label}</span><b${neg && val ? ' style="color:var(--red);"' : ''}>${neg && val ? '− ' : ''}${fmt(val)}</b></div>`
-    ).join('');
+    document.getElementById('raporBreakdown').innerHTML = breakdownRows(f).filter(([, val]) => Math.abs(num(val)) >= 0.005).map(([label, val, neg]) =>
+      `<div class="breakdown-row"><span>${label}</span><b${neg ? ' style="color:var(--red);"' : ''}>${neg ? '− ' : ''}${fmt(val)}</b></div>`
+    ).join('') || '<p class="hist-empty">Bu tarihte kasa hareketi yok.</p>';
+    const secOf = id => { const el = document.getElementById(id), h = el && el.previousElementSibling; return [el, h && h.classList.contains('report-section-heading') ? h : null]; };
+    const showSec = (id, on) => secOf(id).forEach(x => { if (x) x.hidden = !on; });
     const productSummary = document.getElementById('raporProductSummary');
     productSummary.innerHTML = soldProductSummaryHtml(d);
+    showSec('raporProductSummary', getSoldProductSummary(d).length > 0);
     productSummary.querySelectorAll('[data-sold-group]').forEach(card => {
       const open = () => openReportDocument(buildSoldGroupDoc(d, card.dataset.soldGroup));
       card.addEventListener('click', open);
@@ -10179,9 +10315,19 @@
     const tahsilat = getTahsilat().filter(t => t.date === d);
     const teslimatlar = liveOrders().filter(o => (o.deliveryDate || (o.delivered ? o.date : '')) === d && o.delivered && !['card','eft','account'].includes(o.paymentType)); // kart/EFT otomatik tahsilat kaydıyla zaten listede
     tList.innerHTML = '';
-    if (tahsilat.length === 0 && teslimatlar.length === 0){ tList.innerHTML = '<p class="hist-empty">Bu tarihte tahsilat veya teslimat yok.</p>'; }
-    tahsilat.forEach(t => {
-      tList.appendChild(raporRow(t.customer || 'Liste tahsilatı', `${dateDisplay(t.date)} · ${T_LABELS[tMethod(t)]}${t.note ? ' · ' + t.note : ''}`, fmt(t.amount), 'var(--green)'));
+    showSec('raporTahsilatList', tahsilat.length + teslimatlar.length > 0);
+    // aynı müşterinin birden fazla ödemesi tek kartta (dokununca saat saat + ekstre)
+    const tUnits = [], tByC = new Map();
+    tahsilat.forEach(t => { const k = t.customer ? foldText(t.customer) : ''; if (k && tByC.has(k)) tByC.get(k).push(t); else { const u = [t]; if (k) tByC.set(k, u); tUnits.push(u); } });
+    tUnits.forEach(u => {
+      if (u.length < 2){ const t = u[0]; tList.appendChild(raporRow(t.customer || 'Liste tahsilatı', `${dateDisplay(t.date)}${tTime(t) ? ' · ' + tTime(t) : ''} · ${T_LABELS[tMethod(t)]}${t.note ? ' · ' + t.note : ''}`, fmt(t.amount), 'var(--green)')); return; }
+      const g = document.createElement('div'); g.className = 'th-pg rp-pg';
+      const rows = u.slice().sort((a, b) => tStamp(a) - tStamp(b));
+      g.innerHTML = `<button type="button" class="th-pg-h" aria-expanded="false"><span><b>${escHtml(u[0].customer)}</b><small>${payMix(u)}</small></span><em>${fmt(u.reduce((a, t) => a + num(t.amount), 0))}</em><i>▸</i></button><div class="th-pg-b" hidden>${rows.map(t => `<div class="pg-ln"><span>${tTime(t) || '—'} · ${KIND_TX[tKind(t)]}</span><b>${fmt(t.amount)}</b></div>`).join('')}<button type="button" class="th-ex">${ekWa()}Ödeme ekstresini gönder</button></div>`;
+      const b = g.querySelector('.th-pg-b');
+      g.querySelector('.th-pg-h').addEventListener('click', e => { const o = b.hidden; b.hidden = !o; e.currentTarget.setAttribute('aria-expanded', o); e.currentTarget.querySelector('i').textContent = o ? '▾' : '▸'; });
+      g.querySelector('.th-ex').addEventListener('click', e => sendEkstre(u[0].customer, d, e.currentTarget));
+      tList.appendChild(g);
     });
     teslimatlar.forEach(o => {
       const method = o.paymentType === 'account' ? 'Cari hesap' : (o.paymentType === 'eft' ? 'IBAN / EFT' : 'Nakit');
@@ -10191,7 +10337,7 @@
     const iList = document.getElementById('raporIadeList');
     const returns = getReturns().filter(r => r.date === d);
     iList.innerHTML = '';
-    if (returns.length === 0){ iList.innerHTML = '<p class="hist-empty">Bu tarihte iade yok.</p>'; }
+    showSec('raporIadeList', returns.length > 0);
     returns.forEach(r => {
       iList.appendChild(raporRow(r.customer, `${dateDisplay(r.date)} · ${R_LABELS[r.refundType]} · ${r.products.length} ürün${r.note ? ' · ' + r.note : ''}`, '− ' + fmt(r.total), 'var(--red)'));
     });
@@ -10199,7 +10345,7 @@
     const gList = document.getElementById('raporGiderList');
     const giderler = getGiderler().filter(g => g.date === d);
     gList.innerHTML = '';
-    if (giderler.length === 0){ gList.innerHTML = '<p class="hist-empty">Bu tarihte gider yok.</p>'; }
+    showSec('raporGiderList', giderler.length > 0);
     giderler.forEach(g => {
       gList.appendChild(raporRow(g.description, `${dateDisplay(g.date)} · Gider${g.fromCash === true ? ' · nakitten düştü' : ''}`, fmt(g.amount), 'var(--gold)'));
     });
