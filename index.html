@@ -2931,7 +2931,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 142 · 01.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 143 · 01.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3948,7 +3948,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 142 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 143 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -6127,11 +6127,24 @@
     return [foldText(o.customer), o.date || '', Math.round(num(o.total) * 100),
       (o.products || []).filter(p => p.name || p.adet || p.fiyat).map(p => [foldText(p.name), num(p.adet), num(p.fiyat)].join(':')).sort().join('|')].join('#');
   }
+  // Fişler ZİNCİR gibi bağlıdır: bir fişin GENEL TOPLAMI = sonraki fişin ESKİ CARİ BAKİYESİ.
+  // Eski bakiye = Cari bakiye (tahsilat, iade, eski borç dahil)
+  //   − bu fiş (cariye yazılmışsa) − bu fişten SONRA gelen ve cariye yazılmış fişler
+  //   + bu fişten ÖNCE gelen ama henüz teslim edilmediği için cariye yazılmamış fişler (askıdakiler hariç).
   function prevBalanceFor(name, order){
     const key = foldText(name); if (!key) return 0;
+    const mine = getOrders().filter(o => o.paymentType === 'account' && !o.onHold && foldText(o.customer) === key);
     const sig = !order.id ? orderSig(order) : null;
-    const saved = cariOrders().find(o => o.paymentType === 'account' && foldText(o.customer) === key && (order.id ? o.id === order.id : orderSig(o) === sig));
-    return balanceFor(name) - (saved ? num(saved.total) : 0);
+    const self = mine.find(o => order.id ? o.id === order.id : orderSig(o) === sig);
+    const refDate = String((self || order).date || todayStr()), refId = self ? idStamp(self.id) : Infinity;
+    const isAfter = o => String(o.date || '') > refDate || (String(o.date || '') === refDate && idStamp(o.id) > refId);
+    let prev = balanceFor(name);
+    mine.forEach(o => {
+      if (self && o.id === self.id){ if (o.delivered) prev -= num(o.total); return; }
+      if (o.delivered){ if (isAfter(o)) prev -= num(o.total); }
+      else if (!isAfter(o)) prev += num(o.total);
+    });
+    return prev;
   }
   // Fişin altında gösterilecek: {prev, grand} — müşteri yoksa null
   function receiptCariInfo(order){
