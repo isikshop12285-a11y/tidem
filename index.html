@@ -2539,7 +2539,7 @@
   .th-today{margin:6px auto 10px;max-width:520px;padding:10px 14px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff}
   .th-today h4{margin:0 0 6px;font-size:11px;letter-spacing:1.4px;opacity:.75;font-weight:900}
   .th-today .tt-r{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:14px}
-  .th-today .tt-r .t{font-weight:900;min-width:44px;opacity:.85}.th-today .tt-r .m{flex:1;font-weight:700}.th-today .tt-r b{font-weight:900}
+  .th-today .tt-r .t{font-weight:900;min-width:22px;opacity:.7}.th-today .tt-r .m{flex:1;font-weight:700}.th-today .tt-r b{font-weight:900}
   .th-today .tt-sum{display:flex;gap:6px;margin-top:8px}.th-today .tt-sum span{flex:1;text-align:center;font-size:10px;font-weight:800;letter-spacing:.6px;opacity:.85;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.08)}
   .th-today .tt-sum b{display:block;font-size:14px;margin-top:2px}
   .th-today .tt-tot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;font-weight:900;letter-spacing:1px}.th-today .tt-tot b{font-size:19px;letter-spacing:0}
@@ -2974,7 +2974,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 147 · 01.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 148 · 01.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3994,7 +3994,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 147 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 148 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -8943,7 +8943,6 @@
   });
   // ===== Günlük ödeme ekstresi (aynı gün birden fazla ödeme: kart + nakit + EFT…) =====
   function tStamp(t){ const m = String(t.id || '').match(/(\d{12,})/); return m ? Number(m[1]) : 0; }
-  function tTime(t){ const ms = tStamp(t); if (!ms) return ''; const d = new Date(ms); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function tKind(t){ return (tMethod(t).split('_')[1]) || 'cash'; }
   const KIND_TX = { cash:'Nakit', card:'Kredi kartı', eft:'IBAN / EFT' };
   function payMix(list){
@@ -8973,13 +8972,12 @@
     c.textAlign = 'left'; c.fillStyle = SLATE; c.font = `900 21px ${F}`; c.fillText(String(cust).toLocaleUpperCase('tr-TR'), XL + lw + 22, by + bh / 2 + 1);
     // tablo
     let y = 222; c.fillStyle = SLATE; rr(XL, y, TW, 36, 8); c.fill(); c.fillRect(XL, y + 28, TW, 8);
-    c.fillStyle = '#fff'; c.font = `900 12px ${F}`; sp('1.6px'); c.textAlign = 'left'; c.fillText('SAAT', XL + 16, y + 18); c.fillText('ÖDEME ŞEKLİ', XL + 120, y + 18); c.textAlign = 'right'; c.fillText('TUTAR', XR - 16, y + 18); sp('0px');
+    c.fillStyle = '#fff'; c.font = `900 12px ${F}`; sp('1.6px'); c.textAlign = 'left'; c.fillText('ÖDEME ŞEKLİ', XL + 16, y + 18); c.textAlign = 'right'; c.fillText('TUTAR', XR - 16, y + 18); sp('0px');
     y += 36;
     list.forEach((t, i) => {
       if (i % 2){ c.fillStyle = '#EDF1F7'; c.fillRect(XL, y, TW, RH); }
       c.fillStyle = '#D3DBE6'; c.fillRect(XL, y + RH - 1, TW, 1);
-      c.fillStyle = SLATE; c.textAlign = 'left'; c.font = `800 16px ${F}`; c.fillText(tTime(t) || '—', XL + 16, y + RH / 2);
-      c.font = `700 16px ${F}`; c.fillText(KIND_TX[tKind(t)] + (t.note ? ' · ' + t.note : ''), XL + 120, y + RH / 2);
+      c.fillStyle = SLATE; c.textAlign = 'left'; c.font = `700 16px ${F}`; c.fillText((i + 1) + '.  ' + KIND_TX[tKind(t)] + (t.note ? ' · ' + t.note : ''), XL + 16, y + RH / 2);
       c.textAlign = 'right'; c.font = `900 17px ${F}`; c.fillText(fmt(t.amount), XR - 16, y + RH / 2);
       y += RH;
     });
@@ -9027,7 +9025,7 @@
     if (!list.length){ box.hidden = true; box.innerHTML = ''; return; }
     const tot = list.reduce((a, t) => a + num(t.amount), 0), kinds = ['cash', 'card', 'eft'].filter(k => list.some(t => tKind(t) === k));
     box.innerHTML = `<h4><span>${d === todayStr() ? 'BUGÜN' : dateDisplay(d)} ALINANLAR · ${list.length} ÖDEME</span></h4>` +
-      list.map(t => `<div class="tt-r"><span class="t">${tTime(t) || '—'}</span><span class="m">${tKind(t) === 'card' ? '💳' : tKind(t) === 'eft' ? '🏦' : '💵'} ${KIND_TX[tKind(t)]}</span><b>${fmt(t.amount)}</b></div>`).join('') +
+      list.map((t, i) => `<div class="tt-r"><span class="t">${i + 1}.</span><span class="m">${tKind(t) === 'card' ? '💳' : tKind(t) === 'eft' ? '🏦' : '💵'} ${KIND_TX[tKind(t)]}</span><b>${fmt(t.amount)}</b></div>`).join('') +
       (kinds.length > 1 ? `<div class="tt-sum">${kinds.map(k => `<span>${KIND_TX[k]}<b>${fmt(list.filter(t => tKind(t) === k).reduce((a, t) => a + num(t.amount), 0))}</b></span>`).join('')}</div>` : '') +
       `<div class="tt-tot"><span>${d === todayStr() ? 'BUGÜN' : 'GÜN'} TOPLAM</span><b>${fmt(tot)} ₺</b></div><button type="button" class="tt-wa" id="thTodayWa">${ekWa()}Günlük ödeme ekstresini gönder</button>`;
     box.hidden = false;
@@ -9158,7 +9156,7 @@
         <div class="hist-top">
           <div class="hist-info">
             <span class="hist-name">${escHtml(t.customer || 'Liste tahsilatı')}</span>
-            <span class="hist-date">${dateDisplay(t.date)}${tTime(t) ? ' · ' + tTime(t) : ''}${t.note ? ' · ' + escHtml(t.note) : ''}</span>
+            <span class="hist-date">${dateDisplay(t.date)}${t.note ? ' · ' + escHtml(t.note) : ''}</span>
           </div>
           <div class="hist-right">
             <span class="hist-total th-amt">+${fmt(t.amount)} ₺</span>
@@ -10320,10 +10318,10 @@
     const tUnits = [], tByC = new Map();
     tahsilat.forEach(t => { const k = t.customer ? foldText(t.customer) : ''; if (k && tByC.has(k)) tByC.get(k).push(t); else { const u = [t]; if (k) tByC.set(k, u); tUnits.push(u); } });
     tUnits.forEach(u => {
-      if (u.length < 2){ const t = u[0]; tList.appendChild(raporRow(t.customer || 'Liste tahsilatı', `${dateDisplay(t.date)}${tTime(t) ? ' · ' + tTime(t) : ''} · ${T_LABELS[tMethod(t)]}${t.note ? ' · ' + t.note : ''}`, fmt(t.amount), 'var(--green)')); return; }
+      if (u.length < 2){ const t = u[0]; tList.appendChild(raporRow(t.customer || 'Liste tahsilatı', `${dateDisplay(t.date)} · ${T_LABELS[tMethod(t)]}${t.note ? ' · ' + t.note : ''}`, fmt(t.amount), 'var(--green)')); return; }
       const g = document.createElement('div'); g.className = 'th-pg rp-pg';
       const rows = u.slice().sort((a, b) => tStamp(a) - tStamp(b));
-      g.innerHTML = `<button type="button" class="th-pg-h" aria-expanded="false"><span><b>${escHtml(u[0].customer)}</b><small>${payMix(u)}</small></span><em>${fmt(u.reduce((a, t) => a + num(t.amount), 0))}</em><i>▸</i></button><div class="th-pg-b" hidden>${rows.map(t => `<div class="pg-ln"><span>${tTime(t) || '—'} · ${KIND_TX[tKind(t)]}</span><b>${fmt(t.amount)}</b></div>`).join('')}<button type="button" class="th-ex">${ekWa()}Ödeme ekstresini gönder</button></div>`;
+      g.innerHTML = `<button type="button" class="th-pg-h" aria-expanded="false"><span><b>${escHtml(u[0].customer)}</b><small>${payMix(u)}</small></span><em>${fmt(u.reduce((a, t) => a + num(t.amount), 0))}</em><i>▸</i></button><div class="th-pg-b" hidden>${rows.map((t, i) => `<div class="pg-ln"><span>${i + 1}. ${KIND_TX[tKind(t)]}</span><b>${fmt(t.amount)}</b></div>`).join('')}<button type="button" class="th-ex">${ekWa()}Ödeme ekstresini gönder</button></div>`;
       const b = g.querySelector('.th-pg-b');
       g.querySelector('.th-pg-h').addEventListener('click', e => { const o = b.hidden; b.hidden = !o; e.currentTarget.setAttribute('aria-expanded', o); e.currentTarget.querySelector('i').textContent = o ? '▾' : '▸'; });
       g.querySelector('.th-ex').addEventListener('click', e => sendEkstre(u[0].customer, d, e.currentTarget));
