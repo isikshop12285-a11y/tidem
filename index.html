@@ -2534,6 +2534,33 @@
   html[data-theme="dark"] .cg-acts button{background:#33467A;color:#fff}html[data-theme="dark"] .cg-acts button.p{background:#1FA855}
   html[data-theme="dark"] .cg-add,html[data-theme="dark"] .sb-box button{color:#C7D2FE}html[data-theme="dark"] .sb-box button.sb-un{color:#9FB0D4}
   html[data-theme="dark"] .cg-big small{color:#FCA5A5}
+  /* Tahsilat: şubeli firma dökümü */
+  .th-grp{margin:6px auto 10px;max-width:520px;padding:4px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+  .th-grp[hidden]{display:none}
+  .th-grp div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:.82rem;font-weight:800;color:#D6DEEF}
+  .th-grp div:last-child{border-bottom:0}
+  .th-grp b{white-space:nowrap;color:#fff}.th-grp .pd b{color:#6EE7A0}
+  .th-grp .tt{font-size:.9rem;color:#fff}.th-grp .tt b{color:#FCA5A5}
+  /* Araç: eksik kalanlar (koyu mercan kırmızı) */
+  .ek-box{margin:0 0 12px;padding:12px 12px 10px;border-radius:18px;background:linear-gradient(135deg,#D13B36,#A81E22);color:#fff;box-shadow:0 10px 24px rgba(168,30,34,.4)}
+  .ek-box[hidden]{display:none}
+  .ek-box h4{margin:0 0 2px;font-size:.95rem;font-weight:900;display:flex;align-items:center;gap:8px}
+  .ek-box h4 i{font-style:normal;background:#fff;color:#9B1A1D;border-radius:999px;padding:1px 8px;font-size:.74rem}
+  .ek-box>p{margin:0 0 8px;font-size:.72rem;font-weight:700;color:#FFD2CE}
+  .ek-it{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:6px;padding:9px 10px;border:0;border-radius:12px;background:rgba(255,255,255,.96);font:inherit;text-align:left;cursor:pointer}
+  .ek-cb{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #9B1A1D;display:grid;place-items:center;font-size:.8rem;font-weight:900;color:transparent}
+  .ek-cb.on{background:#9B1A1D;color:#fff}
+  .ek-n{flex:1;min-width:0}.ek-n b{display:block;font-size:.85rem;font-weight:900;color:#1E293B !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ek-n small{font-size:.7rem;font-weight:800;color:#9B1A1D !important}
+  .ek-it strong{font-size:.88rem;font-weight:900;color:#1E293B !important;white-space:nowrap}
+  .ek-box .ek-it{color:#1E293B !important;background:rgba(255,255,255,.96) !important}
+  .ek-add{display:block;width:100%;margin-top:4px;padding:11px;border:0;border-radius:12px;background:#fff;color:#9B1A1D;font:inherit;font-size:.84rem;font-weight:900;cursor:pointer}
+  .ek-add:disabled{opacity:.6;cursor:default}
+  .ek-in{margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.18)}
+  .ek-in small{display:block;font-size:.6rem;font-weight:900;letter-spacing:.12em;color:#FFD2CE;margin-bottom:4px}
+  .ek-in div{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.76rem;font-weight:700}
+  .ek-in div span{flex:1;min-width:0}
+  .ek-in button{flex:none;width:28px;height:28px;border:0;border-radius:8px;background:rgba(255,255,255,.2);color:#fff;font-weight:900;cursor:pointer}
+  .ek-badge{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:7px;background:#A81E22;color:#fff;font-style:normal;font-size:.6rem;font-weight:900;vertical-align:1px}
   /* Sipariş tarihi: Bugün / Yarın / Başka gün */
   .od-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .od-chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:6px 4px;border:1.5px solid var(--line);border-radius:14px;background:var(--oc);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,box-shadow .15s}
@@ -2903,7 +2930,7 @@
     <div class="lock-id" id="lockId">
       <i class="li-glow" aria-hidden="true"></i>
       <div class="li-top">
-        <div class="lock-logo-wrap" id="lockLogoWrap"><img class="lock-logo" id="lockLogo" alt="Tidem Gıda" src="data:image/png;base64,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" decoding="sync" fetchpriority="high"><i class="lock-shine"></i><i class="lock-ring"></i></div>
+        <div class="lock-logo-wrap" id="lockLogoWrap"><img class="lock-logo" id="lockLogo" alt="Tidem Gıda" src="data:image/png;base64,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" decoding="sync" fetchpriority="high"><i class="lock-shine"></i><i class="lock-ring"></i></div>
         <span class="li-badge m" id="liBadge">YÖNETİCİ</span>
       </div>
       <div class="li-body">
@@ -2931,7 +2958,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 143 · 01.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 146 · 01.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3336,6 +3363,7 @@
         <div class="pos-sug" id="posSug" hidden></div>
       </div>
       <div class="balance-hint" id="tahsilatBalanceHint"></div>
+      <div class="th-grp" id="thGroup" hidden></div>
       <button type="button" class="pos-send" id="posSend" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5.5 3.5h13a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3H12l-5 3.8V18H5.5a3 3 0 0 1-3-3V6.5a3 3 0 0 1 3-3ZM7 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM10.65 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0ZM14.3 10.75a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0Z"/></svg><span>Bakiyeyi gönder</span></button>
       <div class="pos-amt"><input id="tahsilatAmount" type="text" inputmode="none" autocomplete="off" placeholder="0" aria-label="Tutar"><span>₺</span></div>
       <div class="pos-quick" id="posQuick"><button type="button" class="th-fill" id="thFill" hidden></button></div>
@@ -3707,6 +3735,7 @@
       <label><input type="radio" name="aracBasis" value="delivery"> Teslimat tarihi</label>
     </div>
     <label class="arac-check"><input type="checkbox" id="aracInclDelivered"> Teslim edilmiş siparişleri de dahil et</label>
+    <section class="ek-box" id="aracEksik" hidden></section>
     <div class="arac-stats" id="aracStats"></div>
     <div class="status-msg" id="aracStatus"></div>
     <div class="actions arac-acts"><button type="button" class="btn btn-primary" id="aracPrintBtn">📄 Listeyi aç</button><button type="button" class="btn arac-print" id="aracDirectPrintBtn">🖨️ Yazdır</button><button type="button" class="btn btn-whatsapp" id="aracShareBtn"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp</button></div>
@@ -3948,7 +3977,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 143 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 146 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -6063,6 +6092,11 @@
     if (ch) safeSet(SUBE_K, m);
   }
   function groupBalance(parent){ return balanceFor(parent) + branchesOf(parent).reduce((t, b) => t + balanceFor(b), 0); }
+  // Şubeli firmada tahsilat MERKEZ'den yapılır: ödeme ana firmaya yazılır, borç tüm şubelerin toplamından düşer.
+  function payerOf(name){ return parentOf(name) || name; }
+  function groupMembers(name){ const P = payerOf(name), k = branchesOf(P); return k.length ? [P].concat(k) : [name]; }
+  function cariTotalFor(name){ return groupMembers(name).reduce((t, n) => t + balanceFor(n), 0); }
+  function paidFor(name){ const k = foldText(name); return getTahsilat().filter(t => tAffectsCari(t) && foldText(t.customer) === k).reduce((s, t) => s + num(t.amount), 0); }
   // Şube ekle / ana firmaya bağla penceresi (yazılan ad kayıtlıysa o müşteri bağlanır, değilse yeni şube açılır)
   function subeDialog(title, hint, options, placeholder){
     return new Promise(res => {
@@ -6133,12 +6167,13 @@
   //   + bu fişten ÖNCE gelen ama henüz teslim edilmediği için cariye yazılmamış fişler (askıdakiler hariç).
   function prevBalanceFor(name, order){
     const key = foldText(name); if (!key) return 0;
-    const mine = getOrders().filter(o => o.paymentType === 'account' && !o.onHold && foldText(o.customer) === key);
+    const mem = groupMembers(name), keys = new Set(mem.map(foldText));   // şubeli firmada zincir tüm şubeler birlikte
+    const mine = getOrders().filter(o => o.paymentType === 'account' && !o.onHold && keys.has(foldText(o.customer)));
     const sig = !order.id ? orderSig(order) : null;
     const self = mine.find(o => order.id ? o.id === order.id : orderSig(o) === sig);
     const refDate = String((self || order).date || todayStr()), refId = self ? idStamp(self.id) : Infinity;
     const isAfter = o => String(o.date || '') > refDate || (String(o.date || '') === refDate && idStamp(o.id) > refId);
-    let prev = balanceFor(name);
+    let prev = mem.reduce((t, n) => t + balanceFor(n), 0);
     mine.forEach(o => {
       if (self && o.id === self.id){ if (o.delivered) prev -= num(o.total); return; }
       if (o.delivered){ if (isAfter(o)) prev -= num(o.total); }
@@ -6155,12 +6190,15 @@
     return { prev, grand, addsToCari };
   }
   function showBalanceHint(el, name){
-    if (el && el.id === 'tahsilatBalanceHint') setTimeout(() => { try{ thSyncFill(); }catch(e){} });
+    const th = el && el.id === 'tahsilatBalanceHint';
+    if (th){ setTimeout(() => { try{ thSyncFill(); }catch(e){} }); renderThGroup(name); }
     if (!name){ el.classList.remove('show'); return; }
-    const bal = balanceFor(name);
+    const grp = th && groupMembers(name).length > 1;   // tahsilatta şubeli firma: tüm şubelerin toplam borcu
+    const bal = grp ? cariTotalFor(name) : balanceFor(name);
+    if (grp) name = payerOf(name) + ' · tüm şubeler toplam borç';
     el.classList.add('show');
     if (bal > 0.004){
-      el.textContent = `${name} cari hesap borcu: ${fmt(bal)}`;
+      el.textContent = th && name.endsWith(' · tüm şubeler toplam borç') ? `${name}: ${fmt(bal)}` : `${name} cari hesap borcu: ${fmt(bal)}`;
       el.className = 'balance-hint show owes';
     } else if (bal < -0.004){
       el.textContent = `${name} hesabında ${fmt(Math.abs(bal))} alacağı var.`;
@@ -6926,8 +6964,8 @@
       if (prev.systemAdded && prev.paymentType === 'account' && paymentType === 'account' && num(prev.total) === num(total)) order.systemAdded = true;
       order.id = editingOrderId; orders[editIdx] = order;
       if (prev.byId){ order.byId = prev.byId; order.byName = prev.byName; }
-      const ek = {}; (prev.products || []).forEach(p => { if (num(p.eksik) > 0) ek[foldText(p.name)] = num(p.eksik); });
-      order.products.forEach(p => { const e = ek[foldText(p.name)]; if (e) p.eksik = Math.min(e, num(p.adet)); });
+      const ek = {}, ey = {}; (prev.products || []).forEach(p => { if (num(p.eksik) > 0){ ek[foldText(p.name)] = num(p.eksik); if (p.eksikYuk) ey[foldText(p.name)] = p.eksikYuk; } });
+      order.products.forEach(p => { const e = ek[foldText(p.name)]; if (e){ p.eksik = Math.min(e, num(p.adet)); if (ey[foldText(p.name)]) p.eksikYuk = ey[foldText(p.name)]; } });
     } else { const ses = sesNow(); if (ses.role === 'personel'){ order.byId = ses.id; order.byName = ses.name; } orders.unshift(order); }
     saveOrders(orders);
     openDates.add(order.date);
@@ -7255,6 +7293,44 @@
 
   // ===== Araç irsaliyesi =====
   function aracBasis(){ const r = document.querySelector('input[name="aracBasis"]:checked'); return r ? r.value : 'order'; }
+  // ===== Eksik kalanlar → araç yükleme =====
+  // Eksik işaretli ürün (p.eksik) yüklemeye eklenince p.eksikYuk = yükleme günü olur; kutudan çıkar, kartta "EKSİK TAMAMLANDI" yazar.
+  function eksikPending(){
+    const out = [];
+    liveOrders().filter(o => o.delivered).forEach(o => (o.products || []).forEach((p, i) => { if (num(p.eksik) > 0 && !p.eksikYuk) out.push({ oid:o.id, i, customer:o.customer, name:(p.name || 'Ürün').trim(), group:(p.group || '').trim() || 'Grupsuz', qty:num(p.eksik), from:o.deliveryDate || o.date }); }));
+    return out.sort((a, b) => String(a.from).localeCompare(String(b.from)));
+  }
+  function eksikLoads(d){
+    const out = [];
+    liveOrders().forEach(o => (o.products || []).forEach((p, i) => { if (num(p.eksik) > 0 && p.eksikYuk === d) out.push({ oid:o.id, i, customer:o.customer, name:(p.name || 'Ürün').trim(), group:(p.group || '').trim() || 'Grupsuz', qty:num(p.eksik), from:o.deliveryDate || o.date }); }));
+    return out;
+  }
+  function setEksikYuk(list, d){
+    const orders = getOrders();
+    list.forEach(e => { const o = orders.find(x => x.id === e.oid), p = o && o.products && o.products[e.i]; if (!p) return; if (d) p.eksikYuk = d; else delete p.eksikYuk; });
+    saveOrders(orders);
+  }
+  const ekPicked = new Set();   // kutuda seçili olanlar (varsayılan: hepsi)
+  let ekSeen = new Set();
+  function renderEksikBox(d){
+    const box = $id('aracEksik'), pend = eksikPending(), loads = eksikLoads(d), key = e => e.oid + '~' + e.i;
+    pend.forEach(e => { if (!ekSeen.has(key(e))){ ekSeen.add(key(e)); ekPicked.add(key(e)); } });
+    if (!pend.length && !loads.length){ box.hidden = true; box.innerHTML = ''; return; }
+    const sd = x => x ? new Date(x + 'T12:00').toLocaleDateString('tr-TR', { day:'numeric', month:'short' }) : '';
+    const sel = pend.filter(e => ekPicked.has(key(e))).length;
+    box.hidden = false;
+    box.innerHTML = (pend.length ? `<h4>⚠ Eksik kalanlar <i>${pend.length}</i></h4><p>Önceki teslimatlarda eksik giden ürünler</p>` +
+      pend.map(e => `<button type="button" class="ek-it" data-ek="${escAttr(key(e))}"><span class="ek-cb${ekPicked.has(key(e)) ? ' on' : ''}">✓</span><span class="ek-n"><b>${escHtml(e.customer)}</b><small>${escHtml(e.name)} · ${sd(e.from)}</small></span><strong>${fmt(e.qty)} koli</strong></button>`).join('') +
+      `<button type="button" class="ek-add" data-ek-add${sel ? '' : ' disabled'}>${sel ? `Seçilen ${sel} eksiği yüklemeye ekle` : 'Eklenecek eksiği seçin'}</button>` : `<h4>✓ Eksikler yüklemede</h4>`) +
+      (loads.length ? `<div class="ek-in"><small>BU YÜKLEMEDE · ${dateDisplay(d)}</small>${loads.map(e => `<div><span><b>${escHtml(e.customer)}</b> · ${escHtml(e.name)} · ${fmt(e.qty)} koli</span><button type="button" data-ek-rm="${escAttr(key(e))}" aria-label="Çıkar">✕</button></div>`).join('')}</div>` : '');
+  }
+  $id('aracEksik').addEventListener('click', e => {
+    const d = $id('aracDate').value || todayStr(), t = e.target.closest('button'); if (!t || t.disabled) return;
+    if (t.dataset.ek){ if (ekPicked.has(t.dataset.ek)) ekPicked.delete(t.dataset.ek); else ekPicked.add(t.dataset.ek); return renderEksikBox(d); }
+    if (t.hasAttribute('data-ek-add')){ const list = eksikPending().filter(x => ekPicked.has(x.oid + '~' + x.i)); if (!list.length) return; setEksikYuk(list, d); flash(`${list.length} eksik ${dateDisplay(d)} yüklemesine eklendi.`, $id('aracStatus')); renderArac(); try{ renderHistory(); }catch(_){} return; }
+    if (t.dataset.ekRm){ const x = eksikLoads(d).find(y => y.oid + '~' + y.i === t.dataset.ekRm); if (x){ setEksikYuk([x], ''); renderArac(); try{ renderHistory(); }catch(_){} } }
+  });
+  function hasAracWork(d, inc){ return vehicleOrders(d, inc).length > 0 || eksikLoads(d).length > 0; }
   function vehicleOrders(d, includeDelivered, basis){
     const b = basis || aracBasis();
     return liveOrders().filter(o => (b === 'delivery' ? (o.deliveryDate || o.date) : o.date) === d && (includeDelivered || !o.delivered));
@@ -7273,6 +7349,17 @@
     gl.forEach(g => g.total = g.items.reduce((t, x) => t + x.qty, 0));
     const stops = orders.map(o => ({ customer:o.customer, address:getCustInfo(o.customer).address, qty:(o.products || []).reduce((t, p) => t + num(p.adet), 0), total:num(o.total), delivered:!!o.delivered,
       items:(o.products || []).filter(p => num(p.adet) > 0).map(p => `${p.name} × ${fmt(p.adet)}`) }));
+    // Yüklemeye eklenen eksikler: ürün grubuna "+N EKSİK" olarak, teslimat listesinde müşterinin altına
+    eksikLoads(d).forEach(e => {
+      let g = gl.find(x => x.group === e.group);
+      if (!g){ g = { group:e.group, items:[], total:0 }; gl.push(g); }
+      let it = g.items.find(x => x.name === e.name);
+      if (!it){ it = { name:e.name, qty:0 }; g.items.push(it); }
+      it.qty += e.qty; it.ek = (it.ek || 0) + e.qty; g.total += e.qty;
+      let st = stops.find(x => foldText(x.customer) === foldText(e.customer));
+      if (!st){ st = { customer:e.customer, address:getCustInfo(e.customer).address, qty:0, total:0, delivered:false, items:[] }; stops.push(st); }
+      st.qty += e.qty; st.ek = (st.ek || 0) + e.qty; st.items.push(`${e.name} × ${fmt(e.qty)} (eksik)`);
+    });
     return { orders, groups:gl, stops, totalQty: gl.reduce((t, g) => t + g.total, 0) };
   }
   function renderArac(){
@@ -7281,22 +7368,23 @@
     const v = vehicleCfg();
     if (!$id('aracPlate').value) $id('aracPlate').value = v.plate;
     if (!$id('aracDriver').value) $id('aracDriver').value = v.driver;
+    renderEksikBox(dEl.value);
     const s = vehicleSummary(dEl.value, $id('aracInclDelivered').checked);
     $id('aracStats').innerHTML = `<div><span>Sipariş</span><b>${s.orders.length}</b></div><div><span>Müşteri</span><b>${new Set(s.stops.map(x => foldText(x.customer))).size}</b></div><div><span>Toplam koli</span><b>${fmt(s.totalQty)}</b></div>`;
-    if (!s.orders.length){
+    if (!s.orders.length && !s.stops.length){
       const other = aracBasis() === 'order' ? 'delivery' : 'order', n = vehicleOrders(dEl.value, $id('aracInclDelivered').checked, other).length;
       $id('aracList').innerHTML = `<p class="hist-empty">${dateDisplay(dEl.value)} için ${aracBasis() === 'order' ? 'sipariş tarihine' : 'teslimat tarihine'} göre sipariş yok.${n ? ` <b>${other === 'order' ? 'Sipariş' : 'Teslimat'} tarihine göre ${n} sipariş var</b> — yukarıdan değiştirebilirsiniz.` : ''}</p>`;
       return;
     }
-    $id('aracList').innerHTML = s.groups.map(g => `<div class="arac-group"><div class="arac-gh"><b>${escHtml(g.group)}</b><span>${fmt(g.total)} koli</span></div>${g.items.map(x => `<div class="arac-row"><span>${escHtml(x.name)}</span><b>${fmt(x.qty)}</b></div>`).join('')}</div>`).join('')
+    $id('aracList').innerHTML = s.groups.map(g => `<div class="arac-group"><div class="arac-gh"><b>${escHtml(g.group)}</b><span>${fmt(g.total)} koli</span></div>${g.items.map(x => `<div class="arac-row"><span>${escHtml(x.name)}${x.ek ? `<em class="ek-badge">+${fmt(x.ek)} EKSİK</em>` : ''}</span><b>${fmt(x.qty)}</b></div>`).join('')}</div>`).join('')
       + `<div class="arac-stops-h">Teslimat listesi</div>` + s.stops.map((x, i) => `<div class="arac-stop"><span class="arac-no">${i + 1}</span><div><b>${escHtml(x.customer)}</b>${x.address ? `<small>📍 ${escHtml(x.address)}</small>` : ''}<small>${x.items.map(escHtml).join(' · ')}</small></div><span class="arac-q">${fmt(x.qty)} koli${x.delivered ? '<i>teslim ✓</i>' : ''}</span></div>`).join('');
   }
   function buildIrsaliyeDoc(d, includeDelivered){
     const s = vehicleSummary(d, includeDelivered);
     const plate = ($id('aracPlate').value || '').trim().toLocaleUpperCase('tr-TR'), driver = ($id('aracDriver').value || '').trim();
     const logo = (document.querySelector('.brand-logo')?.dataset.lightSrc || document.getElementById('lockLogo')?.dataset.lightSrc || document.querySelector('.brand-logo')?.src || '');
-    const rows = s.groups.map(g => `<tr class="gh"><td colspan="2">${escHtml(g.group)}</td><td class="n">${fmt(g.total)}</td></tr>` + g.items.map((x, i) => `<tr${i % 2 ? ' class="z"' : ''}><td class="no"></td><td>${escHtml(x.name.toLocaleUpperCase('tr-TR'))}</td><td class="n">${fmt(x.qty)}</td></tr>`).join('')).join('');
-    const stops = s.stops.map((x, i) => `<tr${i % 2 ? ' class="z"' : ''}><td class="n0">${i + 1}</td><td><b>${escHtml(x.customer.toLocaleUpperCase('tr-TR'))}</b>${x.address ? `<br><small>${escHtml(x.address)}</small>` : ''}</td><td class="n">${fmt(x.qty)}</td><td class="sig"></td></tr>`).join('');
+    const rows = s.groups.map(g => `<tr class="gh"><td colspan="2">${escHtml(g.group)}</td><td class="n">${fmt(g.total)}</td></tr>` + g.items.map((x, i) => `<tr${i % 2 ? ' class="z"' : ''}><td class="no"></td><td>${escHtml(x.name.toLocaleUpperCase('tr-TR'))}${x.ek ? ` <b style="color:#9B1A1D">(+${fmt(x.ek)} EKSİK)</b>` : ''}</td><td class="n">${fmt(x.qty)}</td></tr>`).join('')).join('');
+    const stops = s.stops.map((x, i) => `<tr${i % 2 ? ' class="z"' : ''}><td class="n0">${i + 1}</td><td><b>${escHtml(x.customer.toLocaleUpperCase('tr-TR'))}</b>${x.ek ? ` <b style="color:#9B1A1D">(${fmt(x.ek)} KOLİ EKSİK TAMAMLAMA)</b>` : ''}${x.address ? `<br><small>${escHtml(x.address)}</small>` : ''}</td><td class="n">${fmt(x.qty)}</td><td class="sig"></td></tr>`).join('');
     const css = `@page{size:A4;margin:12mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,Helvetica,sans-serif;color:#1E293B;margin:0;padding:18px;font-size:13px}.sheet{max-width:760px;margin:0 auto}
       .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:3px solid #1E293B}.head img{height:60px}.ttl{text-align:right}.ttl h1{margin:0;font-size:22px;letter-spacing:.18em}.ttl div{color:#64748B;font-weight:700;margin-top:4px}
       .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.meta div{border:1.5px solid #CBD5E1;border-radius:8px;padding:7px 10px}.meta span{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#64748B}.meta b{font-size:15px}
@@ -7318,7 +7406,7 @@
   { const c = safeGet('siparis_vehicle_cfg', {}); if (c.basis === 'delivery'){ const r = document.querySelector('input[name="aracBasis"][value="delivery"]'); if (r) r.checked = true; } }
   $id('aracPrintBtn').addEventListener('click', () => {
     const d = $id('aracDate').value || todayStr();
-    if (!vehicleOrders(d, $id('aracInclDelivered').checked).length){ flashError('Bu gün için sipariş yok.', $id('aracStatus')); return; }
+    if (!hasAracWork(d, $id('aracInclDelivered').checked)){ flashError('Bu gün için sipariş yok.', $id('aracStatus')); return; }
     openReportDocument(buildIrsaliyeDoc(d, $id('aracInclDelivered').checked));
   });
   // ---- İrsaliye görseli (A4 PNG) — WhatsApp'a görsel olarak gider, metin yok ----
@@ -7417,7 +7505,7 @@
         } else if (f.k === 'it'){
           if (f.z){ c.fillStyle = ZB; c.fillRect(XL, y, TW, f.h); }
           c.fillStyle = RL; c.fillRect(XL, y + f.h - 1, TW, 1); c.fillRect(K1, y, 1, f.h);
-          c.fillStyle = SLATE; c.textAlign = 'left'; fit(UP(f.x.name), XL + 26, y + f.h / 2, K1 - XL - 40, 14.5, 700);
+          c.fillStyle = SLATE; c.textAlign = 'left'; fit(UP(f.x.name) + (f.x.ek ? `  (+${fmt(f.x.ek)} EKSİK)` : ''), XL + 26, y + f.h / 2, K1 - XL - 40, 14.5, 700);
           c.textAlign = 'right'; c.font = `900 16px ${FONT}`; c.fillText(fmt(f.x.qty), XR - 16, y + f.h / 2);
         } else if (f.k === 'tot'){
           c.fillStyle = SLATE; rr(XL, y + 4, TW, f.h - 4, 8); c.fill(); c.fillRect(XL, y + 4, TW, 8);
@@ -7478,13 +7566,13 @@
   var irsPrepT = null;
   function prepIrsaliye(){
     clearTimeout(irsPrepT);
-    irsPrepT = setTimeout(() => { const d = $id('aracDate').value || todayStr(), inc = $id('aracInclDelivered').checked; if (vehicleOrders(d, inc).length) getIrsaliyeFiles(d, inc).catch(() => {}); }, 500);
+    irsPrepT = setTimeout(() => { const d = $id('aracDate').value || todayStr(), inc = $id('aracInclDelivered').checked; if (hasAracWork(d, inc)) getIrsaliyeFiles(d, inc).catch(() => {}); }, 500);
   }
   ['aracPlate','aracDriver'].forEach(id => $id(id).addEventListener('input', prepIrsaliye));
   document.querySelector('.tab-btn[data-tab="arac"]')?.addEventListener('click', prepIrsaliye);
   $id('aracShareBtn').addEventListener('click', async () => {
     const st = $id('aracStatus'), d = $id('aracDate').value || todayStr(), inc = $id('aracInclDelivered').checked;
-    if (!vehicleOrders(d, inc).length){ flashError('Bu gün için sipariş yok.', st); return; }
+    if (!hasAracWork(d, inc)){ flashError('Bu gün için sipariş yok.', st); return; }
     const key = irsKey(d, inc);
     let files = (irsCache.key === key) ? irsCache.files : null, waited = false;
     if (!files){
@@ -7504,7 +7592,7 @@
   });
   $id('aracDirectPrintBtn').addEventListener('click', () => {
     const d = $id('aracDate').value || todayStr(), st = $id('aracStatus');
-    if (!vehicleOrders(d, $id('aracInclDelivered').checked).length){ flashError('Bu gün için sipariş yok.', st); return; }
+    if (!hasAracWork(d, $id('aracInclDelivered').checked)){ flashError('Bu gün için sipariş yok.', st); return; }
     const frame = document.getElementById('reportFrame');
     let done = false;
     const go = () => {
@@ -8709,6 +8797,7 @@
     const ek = (o.products || []).filter(p => num(p.eksik) > 0);
     if (!ek.length) return `<div class="tl-it done"><i class="tl-dot"></i><div class="tl-tx"><b>EKSİK YOK</b></div><button type="button" class="tl-link" data-eksik-open="${o.id}">EKSİK VAR</button></div>`;
     const k = ek.reduce((t, p) => t + num(p.eksik), 0);
+    if (ek.every(p => p.eksikYuk)){ const last = ek.map(p => p.eksikYuk).sort().pop(); return `<div class="tl-it done"><i class="tl-dot"></i><div class="tl-tx"><b>EKSİK TAMAMLANDI</b><small>${fmt(k)} KOLİ · ${new Date(last + 'T12:00').toLocaleDateString('tr-TR', { day:'numeric', month:'short' })} yüklemesinde</small></div><button type="button" class="tl-link" data-eksik-open="${o.id}">DÜZENLE</button></div>`; }
     return `<div class="tl-it eks"><i class="tl-dot"></i><div class="tl-tx"><b>EKSİK GİTTİ</b><small>${ek.length} ÜRÜN · ${fmt(k)} KOLİ</small></div><button type="button" class="tl-link" data-eksik-open="${o.id}">DÜZENLE</button></div>`;
   }
   function openEksikSheet(id){
@@ -8730,7 +8819,7 @@
     draw();
     ov.querySelector('#ekSave').onclick = () => {
       const orders = getOrders(), o = orders.find(x => x.id === id); if (!o) return;
-      prods.forEach(p => { const t = o.products[p.i]; if (!t) return; if (p.ek > 0) t.eksik = p.ek; else delete t.eksik; });
+      prods.forEach(p => { const t = o.products[p.i]; if (!t) return; if (p.ek > 0) t.eksik = p.ek; else { delete t.eksik; delete t.eksikYuk; } });
       saveOrders(orders);
       ov.classList.remove('open');
       renderHistory();
@@ -8814,10 +8903,11 @@
   // Müşteriye hazır bakiye mesajı (tahsilattan sonra: alınan tutar + kalan bakiye)
   let posLast = null;
   function balanceMessage(name, paid){
-    const company = (document.getElementById('companyName')?.value || 'Tidem Gıda').trim(), bal = balanceFor(name), d = dateDisplay(todayStr());
+    const grp = groupMembers(name).length > 1; if (grp) name = payerOf(name);
+    const company = (document.getElementById('companyName')?.value || 'Tidem Gıda').trim(), bal = grp ? cariTotalFor(name) : balanceFor(name), d = dateDisplay(todayStr());
     let m = `Merhaba ${name}, iyi günler dileriz.\n\n`;
     if (paid) m += `${d} tarihinde ${moneyTxt(paid)} tahsilatınız alınmıştır, teşekkür ederiz.\n`;
-    m += bal > 0.004 ? `Cari hesabınızda ${d} itibarıyla ${paid ? 'kalan ' : ''}bakiye ${moneyTxt(bal)}'dir.` : `Cari hesabınızda ${d} itibarıyla borç bulunmamaktadır.`;
+    m += bal > 0.004 ? `Cari hesabınızda ${d} itibarıyla ${grp ? 'tüm şubeleriniz için ' : ''}${paid ? 'kalan ' : ''}bakiye ${moneyTxt(bal)}'dir.` : `Cari hesabınızda ${d} itibarıyla borç bulunmamaktadır.`;
     if (bal > 0.004) m += `\n\nIBAN: ${IBAN_TXT}`;
     return m + `\n\nİyi çalışmalar.\n${company}`;
   }
@@ -8833,10 +8923,20 @@
     const paid = posLast && foldText(posLast.name) === foldText(name) ? posLast.amount : 0, ph = waPhone(getCustomerPhone(name));
     window.open((ph ? `https://wa.me/${ph}` : 'https://wa.me/') + '?text=' + encodeURIComponent(balanceMessage(name, paid)), '_blank');
   });
+  // Tahsilat: şubeli firmada her şubenin fiş borcu + Merkez'den alınan tahsilat + toplam
+  function renderThGroup(name){
+    const box = document.getElementById('thGroup'); if (!box) return;
+    const mem = name ? groupMembers(name) : [];
+    if (mem.length < 2){ box.hidden = true; box.innerHTML = ''; return; }
+    const P = mem[0], paid = mem.reduce((t, n) => t + paidFor(n), 0), tot = cariTotalFor(P);
+    box.innerHTML = mem.map((n, i) => `<div><span>${escHtml(i ? branchLabel(n, P) : 'Merkez')}</span><b>${fmt(balanceFor(n) + paidFor(n))}</b></div>`).join('') +
+      `<div class="pd"><span>Merkez'den alınan tahsilat</span><b>${paid > 0.004 ? '−' + fmt(paid) : '0'}</b></div><div class="tt"><span>TOPLAM</span><b>${fmt(tot)} ₺</b></div>`;
+    box.hidden = false;
+  }
   function thSyncFill(){
     posSyncSend();
     const f = document.getElementById('thFill'); if (!f) return;
-    const name = (tahsilatCustomer.value || '').trim(), bal = name ? balanceFor(name) : 0;
+    const name = (tahsilatCustomer.value || '').trim(), bal = name ? cariTotalFor(name) : 0;
     f.hidden = !(tahsilatType.startsWith('cari') && bal > 0.004);
     if (!f.hidden){ f.textContent = 'Tüm borç · ' + fmt(bal) + ' ₺'; f.dataset.v = fmtAmountValue(bal); }
   }
@@ -8858,9 +8958,9 @@
   function posSuggest(){
     const q = foldText(tahsilatCustomer.value.trim());
     if (!q){ posSug.hidden = true; return; }
-    const hits = getCustomers().filter(n => foldText(n).includes(q) && foldText(n) !== q).slice(0, 6);
+    const seen = new Set(), hits = getCustomers().filter(n => foldText(n).includes(q)).map(payerOf).filter(n => { const k = foldText(n); if (k === q || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
     if (!hits.length){ posSug.hidden = true; return; }
-    posSug.innerHTML = hits.map(n => { const bal = balanceFor(n); return `<button type="button" data-n="${escAttr(n)}"><b>${escHtml(n)}</b><small class="${bal > 0.004 ? 'owe' : ''}">${bal > 0.004 ? fmt(bal) + ' ₺ borç' : 'borç yok'}</small></button>`; }).join('');
+    posSug.innerHTML = hits.map(n => { const bal = cariTotalFor(n), g = groupMembers(n).length > 1; return `<button type="button" data-n="${escAttr(n)}"><b>${escHtml(n)}${g ? ' · tüm şubeler' : ''}</b><small class="${bal > 0.004 ? 'owe' : ''}">${bal > 0.004 ? fmt(bal) + ' ₺ borç' : 'borç yok'}</small></button>`; }).join('');
     posSug.hidden = false;
   }
   tahsilatCustomer.addEventListener('input', posSuggest);
@@ -8871,9 +8971,11 @@
   setTahsilatType('cari_cash');
 
   tahsilatCustomer.addEventListener('input', () => { showBalanceHint(tahsilatBalanceHint, tahsilatCustomer.value.trim()); thSyncFill(); });
+  tahsilatCustomer.addEventListener('change', () => { const v = tahsilatCustomer.value.trim(), ex = v && storedMatch(getCustomers(), v), p = ex && parentOf(ex); if (p){ tahsilatCustomer.value = p; tahsilatCustomer.dispatchEvent(new Event('input')); } });
 
   document.getElementById('tahsilatSaveBtn').addEventListener('click', () => {
-    const customer = tahsilatCustomer.value.trim();
+    const typed = tahsilatCustomer.value.trim(), typedEx = typed && storedMatch(getCustomers(), typed);
+    const customer = typedEx && tahsilatType.startsWith('cari') ? payerOf(typedEx) : typed;   // şube yazılsa da tahsilat Merkez'e
     const amount = parseMoneyInput(tahsilatAmount.value);
     if (!customer && tahsilatType.startsWith('cari')){ flashError('Cari hesaptan tahsilat için müşteri adını yazın.', tahsilatStatus); tahsilatCustomer.focus(); return; }
     if (amount <= 0){ flashError('Lütfen geçerli bir tutar girin.', tahsilatStatus); tahsilatAmount.focus(); return; }
