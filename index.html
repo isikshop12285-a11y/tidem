@@ -643,12 +643,38 @@
   .archive-order-receipt:hover{border-color:var(--red);box-shadow:0 5px 14px rgba(200,32,47,.11)}
   .archive-receipt-hint{align-self:flex-start;min-height:34px;margin:1px 0 -3px;padding:5px 0;border:0;background:none;color:var(--red);font:inherit;font-size:.75rem;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .archive-receipt-hint:hover,.archive-receipt-hint:focus-visible{text-decoration:underline;outline:none}
-  #panel-rapor .rp-pay{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s}
-  .rp-more{display:block;margin-top:3px;font-size:.58rem;font-weight:900;letter-spacing:.06em;color:#16A34A}
-  #panel-rapor .rp-pay.card .rp-more{color:#2563EB}#panel-rapor .rp-pay.eft .rp-more{color:#7C3AED}
-  #panel-rapor .rp-pay.on{border:2px solid #16A34A !important;box-shadow:0 0 0 3px rgba(22,163,74,.16) !important}
-  #panel-rapor .rp-pay.card.on{border-color:#2563EB !important;box-shadow:0 0 0 3px rgba(37,99,235,.16) !important}
-  #panel-rapor .rp-pay.eft.on{border-color:#7C3AED !important;box-shadow:0 0 0 3px rgba(124,58,237,.16) !important}
+  /* Gün sonu raporu · koyu üst kart, teslim edilecek nakit en büyük */
+  #panel-rapor .g2-top{position:relative;overflow:hidden;margin:3px 0 4px;padding:18px;border-radius:24px;color:#fff;background:linear-gradient(160deg,#1E293B,#0B1220);box-shadow:0 14px 30px rgba(11,18,32,.25)}
+  #panel-rapor .g2-top:after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,32,47,.35),transparent 70%);pointer-events:none}
+  .g2-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .g2-row h1{margin:0;font-family:var(--font-display);font-size:1.45rem;font-weight:900;letter-spacing:-.02em;color:#fff}
+  html body #panel-rapor #raporDate{width:auto !important;max-width:none !important;min-height:38px !important;margin:0 !important;padding:6px 10px !important;border-radius:11px !important;border:1px solid rgba(255,255,255,.22) !important;background:rgba(255,255,255,.1) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;box-shadow:none !important;font:inherit;font-weight:800 !important;font-size:.85rem !important;color-scheme:dark}
+  .g2-cash{position:relative;z-index:1;margin-top:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#16A34A,#0F7A35);box-shadow:0 10px 20px rgba(22,163,74,.3)}
+  .g2-cash.neg{background:linear-gradient(135deg,#DC2626,#991B1B);box-shadow:0 10px 20px rgba(220,38,38,.3)}
+  .g2-cash small{font-size:.7rem;font-weight:900;letter-spacing:.14em;opacity:.92}
+  .g2-big{display:flex;align-items:baseline;gap:4px;margin:2px 0 2px}.g2-big b{font-family:var(--font-display);font-size:2.7rem;font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.g2-big i{font-style:normal;font-size:1.3rem;font-weight:800;opacity:.7}
+  .g2-calc{margin-top:6px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.38);font-size:.78rem;font-weight:700;opacity:.95}
+  .g2-two{position:relative;z-index:1;display:flex;gap:8px;margin-top:10px}
+  .g2-two>div{flex:1;min-width:0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:.64rem;font-weight:800;letter-spacing:.1em}
+  .g2-two b{display:block;margin-top:3px;font-family:var(--font-display);font-size:1.15rem;font-weight:900;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .g2-two .neg b{color:#FCA5A5}
+  .g2-sec{display:flex;align-items:center;gap:10px;margin:22px 4px 10px;font-size:.72rem;font-weight:900;letter-spacing:.16em;color:#64748B}
+  .g2-sec:after{content:'';flex:1;height:1px;background:#D8DEE8}
+  .g2-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:9px;margin-bottom:8px}
+  .g2-t{display:block;min-width:0;padding:13px;border:0;border-radius:17px;color:#fff;text-align:left;font:inherit;background:linear-gradient(135deg,#16A34A,#15803D);box-shadow:0 8px 16px rgba(22,163,74,.25)}
+  .g2-t.card{background:linear-gradient(135deg,#2563EB,#1D4ED8);box-shadow:0 8px 16px rgba(37,99,235,.25)}
+  .g2-t.eft{background:linear-gradient(135deg,#7C3AED,#6D28D9);box-shadow:0 8px 16px rgba(124,58,237,.25)}
+  .g2-t small{display:block;font-size:.64rem;font-weight:800;letter-spacing:.12em;opacity:.88}
+  .g2-t b{display:block;margin:5px 0 3px;font-family:var(--font-display);font-size:1.35rem;font-weight:900;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .g2-t .rp-more{display:block;font-size:.62rem;font-weight:900;letter-spacing:.08em;opacity:.9}
+  .g2-t.out{background:#fff;color:#B91C1C;border:1px solid #FECACA;box-shadow:none}
+  #panel-rapor .rp-pay{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .15s}
+  #panel-rapor .rp-pay:active{transform:scale(.97)}
+  #panel-rapor .rp-pay.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #16A34A}#panel-rapor .rp-pay.card.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #2563EB}#panel-rapor .rp-pay.eft.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #7C3AED}
+  .g2-none{margin:0 4px 8px;font-size:.82rem;font-weight:700;color:var(--ink-soft)}
+  html[data-theme="dark"] .g2-sec{color:#94A3B8}html[data-theme="dark"] .g2-sec:after{background:rgba(255,255,255,.12)}
+  html[data-theme="dark"] .g2-t.out{background:rgba(255,255,255,.06);border-color:rgba(252,165,165,.35);color:#FCA5A5}
+  html[data-theme="dark"] #panel-rapor .rp-pay.on{box-shadow:0 0 0 3px #0F172A,0 0 0 5px #fff}
   .rp-list{margin:4px 0 14px;padding:6px 14px 14px;border-radius:18px;background:var(--oc);border:2px solid #16A34A;animation:rpIn .18s ease-out}
   .rp-list.card{border-color:#2563EB}.rp-list.eft{border-color:#7C3AED}
   @keyframes rpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -660,27 +686,13 @@
   .rp-tot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:#16A34A;color:#fff}
   .rp-list.card .rp-tot{background:#2563EB}.rp-list.eft .rp-tot{background:#7C3AED}
   .rp-tot span{font-size:.64rem;font-weight:900;letter-spacing:.08em}.rp-tot b{font-size:1.15rem;font-weight:900;white-space:nowrap}
-  html[data-theme="dark"] .rp-more{color:#6EE7A0}html[data-theme="dark"] #panel-rapor .rp-pay.card .rp-more{color:#93C5FD}html[data-theme="dark"] #panel-rapor .rp-pay.eft .rp-more{color:#C4B5FD}
   .rp-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .rp-wa{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#1FA855;color:#fff;font:inherit;font-size:.82rem;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(31,168,85,.3)}
   .rp-wa:disabled{opacity:.6}.rp-wa .wa-ico{width:19px;height:19px}
   .rp-msg{margin:-12px 2px 18px;font-size:.76rem;font-weight:800;color:#16A34A;text-align:right}.rp-msg:empty{display:none}.rp-msg.bad{color:var(--red)}
   @media(max-width:520px){.report-print-action{flex-direction:column;align-items:stretch}.rp-acts{justify-content:stretch}.rp-acts>*{flex:1;justify-content:center}}
-  /* Gün sonu raporu: ayrı bir görsel dil, hızlı okunur finans özeti */
-  #panel-rapor .report-hero{position:relative;overflow:hidden;margin:3px 0 24px;padding:22px;border-radius:20px;color:#fff}
-  #panel-rapor .report-hero:after{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-126px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025);pointer-events:none}
-  .report-hero-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-  .report-title-lockup{min-width:0}.report-kicker{font-size:.64rem;font-weight:900;letter-spacing:.14em;color:#d4c88f}.report-title-lockup h1{margin:8px 0 3px;font-family:var(--font-display);font-size:2rem;line-height:1;font-weight:900;letter-spacing:-.04em}.report-title-lockup p{margin:7px 0 0;color:rgba(255,255,255,.76);font-size:.76rem;font-weight:600}
-  .report-date-field{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;gap:5px}.report-date-field label{font-size:.6rem;font-weight:900;letter-spacing:.1em;color:rgba(255,255,255,.7)}.report-date-field input{max-width:170px;min-height:42px;padding:8px 10px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:rgba(8,30,25,.32);color:#fff;font:inherit;font-size:.78rem;color-scheme:dark}
-  .report-net-card{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:14px 16px;border:1px solid rgba(255,255,255,.18);border-radius:13px;background:rgba(9,34,28,.42)}.report-net-card>div{display:flex;flex-direction:column;gap:4px}.report-net-card>div span{font-size:.67rem;font-weight:900;letter-spacing:.13em;color:#e4dba9}.report-net-card>div small{font-size:.7rem;color:rgba(255,255,255,.72)}.report-net-card>strong{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}.report-net-card>strong b{font-family:var(--font-display);font-size:1.9rem;line-height:1;font-weight:900;letter-spacing:-.04em}.report-net-card>strong small{font-size:.78rem;font-weight:800;color:rgba(255,255,255,.7)}.report-net-card.negative{background:rgba(111,36,48,.72);border-color:rgba(255,210,207,.26)}
-  .report-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:23px 1px 10px}.report-section-heading>div>span{display:block;margin-bottom:3px;color:var(--red);font-size:.59rem;font-weight:900;letter-spacing:.12em}.report-section-heading h2{margin:0;font-family:var(--font-display);font-size:1.12rem;line-height:1.1;font-weight:900;letter-spacing:-.02em}.report-section-heading p{margin:0;color:var(--ink-soft);font-size:.68rem;font-weight:600;text-align:right}
-  #panel-rapor .report-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0;margin:0 0 8px;background:transparent}
-  #panel-rapor .report-kpi{min-width:0;display:flex;align-items:center;gap:9px;padding:12px 10px;border:1px solid rgba(217,205,180,.82);border-radius:13px;background:rgba(255,253,248,.94);box-shadow:0 3px 9px rgba(15,23,42,.035);text-align:left}
-  #panel-rapor .report-kpi div{text-align:left;flex:initial;min-width:0}.report-kpi-icon{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--paper-2);color:var(--ink);font-size:.9rem;font-weight:900}.report-kpi .s-label{margin:0 0 3px;font-size:.62rem;font-weight:800;line-height:1.15}.report-kpi .s-value{font-family:var(--font-display);font-size:.96rem;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.report-kpi .s-value:after{content:" ₺";color:var(--ink-soft);font-size:.7em}
-  .report-kpi.cash .report-kpi-icon,.report-kpi.collected .report-kpi-icon{background:#e3f0e9;color:#246448}.report-kpi.card .report-kpi-icon,.report-kpi.returned .report-kpi-icon{background:#f8e5e1;color:#a42a35}.report-kpi.eft .report-kpi-icon{background:#e8edf3;color:#3c5770}.report-kpi.expense .report-kpi-icon{background:#f7edd5;color:#936515}
   #panel-rapor #raporBreakdown{padding:7px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,253,248,.8);box-shadow:none}#panel-rapor #raporBreakdown .breakdown-row b:after{content:" ₺";font-size:.75em;color:var(--ink-soft)}.report-history{margin:0 0 15px;padding:0;border:0}.report-history .hist-item{flex-direction:row;align-items:center;min-height:60px;margin-bottom:7px;padding:11px 13px;border:1px solid rgba(217,205,180,.82);border-radius:12px;background:rgba(255,253,248,.92);box-shadow:0 2px 8px rgba(15,23,42,.035)}.report-history .hist-name{font-size:.82rem}.report-history .hist-date{font-size:.68rem;line-height:1.35}.report-history .hist-total{font-size:.86rem;font-weight:900;white-space:nowrap}.report-history .hist-total:after{content:" ₺";font-size:.78em}
   #panel-rapor #raporProductSummary{padding:0;border:0;background:transparent;box-shadow:none}.report-print-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 22px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#E9EDF3}.report-print-action>span{color:var(--ink-soft);font-size:.72rem;font-weight:700;line-height:1.35}.report-print-action .btn{flex:none;min-height:44px;padding:10px 16px;border-radius:10px;font-size:.82rem}
-  @media(max-width:520px){#panel-rapor .report-hero{padding:17px;border-radius:16px}.report-hero-top{flex-direction:column;gap:12px}.report-title-lockup h1{font-size:1.72rem}.report-title-lockup p{max-width:260px;font-size:.7rem}.report-date-field{width:100%}.report-date-field input{width:100%;max-width:none;min-height:42px;font-size:.78rem}.report-net-card{margin-top:16px;padding:12px}.report-net-card>strong b{font-size:1.58rem}#panel-rapor .report-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#panel-rapor .report-kpi{gap:7px;padding:10px 8px}#panel-rapor .report-kpi .s-value{font-size:.86rem}.report-section-heading{align-items:flex-start;flex-direction:column;gap:4px}.report-section-heading p{text-align:left}.report-print-action{align-items:flex-start;flex-direction:column}.report-print-action .btn{width:100%}}
   @media(max-width:520px){.wrap{padding-left:12px;padding-right:12px}.summary-strip{gap:8px;padding:11px 7px}.summary-strip .s-value{font-size:.98rem}.tab-btn{padding:8px 7px}}
   /* ===== Giriş ekranı ===== */
   html.locked,html.locked body{overflow:hidden;height:100%}
@@ -1059,11 +1071,6 @@
   .gider-cash span{display:flex;flex-direction:column;gap:2px}.gider-cash b{font-size:.88rem}.gider-cash small{font-size:.72rem;color:var(--ink-soft);font-weight:600;line-height:1.35}
   .gider-cash-tag{border:0;padding:2px 8px;border-radius:999px;font:inherit;font-size:.7rem;font-weight:800;cursor:pointer;background:var(--paper-2);color:var(--ink-soft)}
   .gider-cash-tag.on{background:#E3F3EA;color:var(--green)}
-  .report-cash-card{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:14px 16px;border-radius:14px;background:#E3F3EA;color:#14532D}
-  .report-cash-card span{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em}
-  .report-cash-card small{font-size:.7rem;font-weight:600;opacity:.8}
-  .report-cash-card strong{font-size:1.5rem;font-weight:900;white-space:nowrap}.report-cash-card strong small{font-size:.8rem;margin-left:3px}
-  .report-cash-card.negative{background:#FDE8EA;color:#9B1C28}
   /* Kapsamlı arama */
   #megaSearch{position:fixed;inset:0;z-index:1200;display:none;background:rgba(15,23,42,.55)}
   #megaSearch.open{display:block}
@@ -1205,7 +1212,7 @@
   .tab-btn{border-radius:12px !important;font-weight:700}
   .tab-btn.active{background:#14213F !important;color:#fff !important;box-shadow:0 4px 10px rgba(20,33,63,.25) !important}
   /* Kartlar */
-  .definition-card,.hist-item,.summary-strip,.breakdown,.arac-stats div,.arac-stop,.ms-row,.backup-card,.report-kpi,.cari-row,.definition-row{
+  .definition-card,.hist-item,.summary-strip,.breakdown,.arac-stats div,.arac-stop,.ms-row,.backup-card,.cari-row,.definition-row{
     background:#fff !important;border-color:#E2E8F0 !important;border-radius:16px !important;box-shadow:var(--shadow-card)}
   .definition-row,.cari-row{border-radius:12px !important;box-shadow:none}
   .hist-item{border-width:1px !important}
@@ -1236,8 +1243,6 @@
   .lock-key:active,.lock-key.down{background:rgba(255,255,255,.22) !important}
   .lock-key.fn{background:transparent !important;border-color:transparent !important;color:rgba(255,255,255,.7) !important}
   .segmented button.active-account,.seg-grid button.active-account{background:#14213F !important;color:#fff !important}
-  #panel-rapor .report-hero{background:radial-gradient(90% 70% at 100% 0%,rgba(200,32,47,.28) 0%,rgba(200,32,47,0) 60%),linear-gradient(150deg,#0B1530 0%,#14213F 55%,#1E2D4F 100%) !important;box-shadow:0 14px 30px rgba(11,21,48,.22) !important}
-  #panel-rapor .report-net-card{background:rgba(255,255,255,.08) !important;border-color:rgba(255,255,255,.12) !important}
   /* Ayarlar · görünüm seçici */
   .theme-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .theme-pick label{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;text-align:center}
@@ -1252,7 +1257,7 @@
   @media screen{
   html[data-theme="dark"]{--paper:#2C3E68;--paper-2:#3B5082;--ink:#E6EBF4;--ink-soft:#A3B1C6;--line:#4A5F96;--gold:#FBBF24;color-scheme:dark}
   html[data-theme="dark"] body{color:#E6EBF4}
-  html[data-theme="dark"] :is(.definition-card,.hist-item,.summary-strip,.breakdown,.arac-stats div,.arac-stop,.ms-row,.backup-card,.report-kpi,.cari-row,.definition-row,.brand-row,.tabbar,.list-head.archive-date-heading.date-toggle,.pk-panel,.arac-group,.gider-cash,.arac-basis,.theme-pick label,.ms-prod,.ms-merge-top button){
+  html[data-theme="dark"] :is(.definition-card,.hist-item,.summary-strip,.breakdown,.arac-stats div,.arac-stop,.ms-row,.backup-card,.cari-row,.definition-row,.brand-row,.tabbar,.list-head.archive-date-heading.date-toggle,.pk-panel,.arac-group,.gider-cash,.arac-basis,.theme-pick label,.ms-prod,.ms-merge-top button){
     background:#354A78 !important;border-color:rgba(255,255,255,.08) !important;color:#E6EBF4;box-shadow:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.22) !important}
   html[data-theme="dark"] .brand-logo{background:#fff;padding:6px 12px;border-radius:12px;box-sizing:content-box;height:48px !important}
   html[data-theme="dark"] .mega-bar{border-color:#566CA4 !important}
@@ -1293,7 +1298,7 @@
   html[data-theme="dark"] .brand-row .brand-logo{box-sizing:content-box}
   html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .btn-primary *{color:#fff !important}
   html[data-theme="dark"] .theme-pick label:has(input:checked){border-color:#EF4444 !important;box-shadow:0 0 0 3px rgba(239,68,68,.25) !important}
-  html[data-theme="dark"] .cari-hero, html[data-theme="dark"] .report-hero{color:#fff}
+  html[data-theme="dark"] .cari-hero{color:#fff}
   }
   @media screen{
   html[data-theme="dark"] #selBar,html[data-theme="dark"] .cab-step button,html[data-theme="dark"] .cari-mini[open] > summary,html[data-theme="dark"] .definition-search button,html[data-theme="dark"] .pk-step button,html[data-theme="dark"] .sold-chart-grand-total{background:#4A619A !important;color:#fff !important;border-color:#5E73AA !important}
@@ -1356,7 +1361,7 @@
   html:not([data-theme="dark"]) .mega-bar{position:relative;z-index:1;background:#F3F5F9 !important;border:1px solid rgba(20,33,63,.12) !important}
   html:not([data-theme="dark"]) .mega-bar svg{color:#C8202F !important}
   /* kartlar: yumuşak gölge, ince lacivert kenar */
-  html:not([data-theme="dark"]) :is(.definition-card,.hist-item,.summary-strip,.breakdown,.arac-stats div,.arac-stop,.backup-card,.report-kpi,.tabbar,.pk-panel,.arac-group){border-color:rgba(20,33,63,.08) !important;box-shadow:0 1px 2px rgba(20,33,63,.04),0 10px 26px rgba(20,33,63,.07) !important}
+  html:not([data-theme="dark"]) :is(.definition-card,.hist-item,.summary-strip,.breakdown,.arac-stats div,.arac-stop,.backup-card,.tabbar,.pk-panel,.arac-group){border-color:rgba(20,33,63,.08) !important;box-shadow:0 1px 2px rgba(20,33,63,.04),0 10px 26px rgba(20,33,63,.07) !important}
   html:not([data-theme="dark"]) .tab-btn.active{background:linear-gradient(135deg,#22335A,#2F4475) !important;box-shadow:0 6px 14px rgba(20,33,63,.25) !important}
   html:not([data-theme="dark"]) .month-head{background:linear-gradient(90deg,#22335A,#34487A 70%,#5A3A5E) !important}
   html:not([data-theme="dark"]) .list-head.archive-date-heading.date-toggle{box-shadow:0 1px 2px rgba(20,33,63,.04),0 4px 12px rgba(20,33,63,.05)}
@@ -2974,7 +2979,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 148 · 01.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 151 · 02.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3673,41 +3678,38 @@
 
   <!-- RAPOR TAB -->
   <div class="panel" id="panel-rapor">
-    <section class="report-hero">
-      <div class="report-hero-top">
-        <div class="report-title-lockup"><span class="report-kicker">TEKLİF FİŞİ · GÜNLÜK KONTROL</span><h1>Gün sonu</h1><p>Tahsilat, iade, gider ve ürün özeti</p></div>
-        <div class="report-date-field"><label for="raporDate">RAPOR TARİHİ</label><input type="date" id="raporDate"></div>
-      </div>
-      <div class="report-net-card"><div><span>NET KAPANIŞ</span><small>Tahsilat − iadeler − giderler</small></div><strong><b id="raporNetTotal">0</b><small>₺</small></strong></div>
-      <div class="report-cash-card"><div><span>KASADAKİ NAKİT</span><small>Nakit tahsilat − nakit iade − nakitten ödenen gider</small></div><strong><b id="raporCashInHand">0</b><small>₺</small></strong></div>
+    <section class="g2-top">
+      <div class="g2-row"><h1>Gün sonu</h1><input type="date" id="raporDate" aria-label="Rapor tarihi"></div>
+      <div class="g2-cash"><small>TESLİM EDİLECEK NAKİT</small><div class="g2-big"><b id="raporCashInHand">0</b><i>₺</i></div><div class="g2-calc" id="raporCashCalc" hidden></div></div>
+      <div class="g2-two"><div>TOPLAM TAHSİLAT<b><span id="raporTahsilatTotal">0</span> ₺</b></div><div class="g2-net">NET KAPANIŞ<b><span id="raporNetTotal">0</span> ₺</b></div></div>
     </section>
 
-    <div class="report-section-heading"><div><span>01 · FİNANS</span><h2>Günün özeti</h2></div><p>Ödeme türüne göre toplamlar</p></div>
-    <div class="summary-strip grid3 report-kpis">
-      <button type="button" class="report-kpi cash rp-pay" data-pay="cash" aria-expanded="false"><span class="report-kpi-icon">₺</span><div><div class="s-label">Nakit</div><div class="s-value" id="raporCashTotal">0</div><span class="rp-more">LİSTE ›</span></div></button>
-      <button type="button" class="report-kpi card rp-pay" data-pay="card" aria-expanded="false"><span class="report-kpi-icon">▤</span><div><div class="s-label">Kredi kartı</div><div class="s-value" id="raporCardTotal">0</div><span class="rp-more">LİSTE ›</span></div></button>
-      <button type="button" class="report-kpi eft rp-pay" data-pay="eft" aria-expanded="false"><span class="report-kpi-icon">↗</span><div><div class="s-label">IBAN / EFT</div><div class="s-value" id="raporEftTotal">0</div><span class="rp-more">LİSTE ›</span></div></button>
-      <div class="report-kpi collected"><span class="report-kpi-icon">✓</span><div><div class="s-label">Toplam tahsilat</div><div class="s-value" id="raporTahsilatTotal">0</div></div></div>
-      <div class="report-kpi returned"><span class="report-kpi-icon">↩</span><div><div class="s-label">İade</div><div class="s-value" id="raporIadeTotal">0</div></div></div>
-      <div class="report-kpi expense"><span class="report-kpi-icon">−</span><div><div class="s-label">Gider</div><div class="s-value" id="raporGiderTotal">0</div></div></div>
+    <div class="g2-sec">ÖDEMELER</div>
+    <div class="g2-tiles">
+      <button type="button" class="g2-t cash rp-pay" data-pay="cash" aria-expanded="false"><small>NAKİT</small><b class="s-value" id="raporCashTotal">0</b><span class="rp-more">LİSTE ›</span></button>
+      <button type="button" class="g2-t card rp-pay" data-pay="card" aria-expanded="false"><small>KREDİ KARTI</small><b class="s-value" id="raporCardTotal">0</b><span class="rp-more">LİSTE ›</span></button>
+      <button type="button" class="g2-t eft rp-pay" data-pay="eft" aria-expanded="false"><small>IBAN / EFT</small><b class="s-value" id="raporEftTotal">0</b><span class="rp-more">LİSTE ›</span></button>
+      <div class="g2-t out"><small>İADE</small><b>− <span id="raporIadeTotal">0</span></b></div>
+      <div class="g2-t out"><small>GİDER</small><b>− <span id="raporGiderTotal">0</span></b></div>
     </div>
+    <p class="g2-none" id="raporNoPay" hidden>Bu tarihte ödeme yok.</p>
     <div class="rp-list" id="raporPayList" hidden></div>
 
-    <div class="report-section-heading"><div><span>02 · KIRILIM</span><h2>Günlük döküm</h2></div><p>Kasa hareketlerinin kaynağı</p></div>
+    <div class="g2-sec">GÜNLÜK DÖKÜM</div>
     <div class="breakdown" id="raporBreakdown"></div>
-    <div class="report-section-heading"><div><span>03 · ÜRÜN PERFORMANSI</span><h2>Satılan ürünler</h2></div><p>Gruba dokunup koli belgesini açın</p></div>
+    <div class="g2-sec">SATILAN ÜRÜNLER</div>
     <div class="breakdown" id="raporProductSummary"><p class="hist-empty">Bu tarihte teslim edilmiş ürün yok.</p></div>
 
     <div class="report-print-action"><span>Günün özeti · aç, yazdır veya WhatsApp'tan gönder</span><div class="rp-acts"><button class="btn btn-primary" id="reportPrintBtn">Raporu aç&nbsp; ↗</button><button type="button" class="rp-wa" id="reportWaBtn"></button></div></div>
     <div class="rp-msg" id="reportWaMsg" aria-live="polite"></div>
 
-    <div class="report-section-heading"><div><span>04 · HAREKETLER</span><h2>Tahsilatlar</h2></div></div>
+    <div class="g2-sec">TAHSİLATLAR</div>
     <div id="raporTahsilatList" class="history report-history"></div>
 
-    <div class="report-section-heading"><div><span>05 · HAREKETLER</span><h2>İadeler</h2></div></div>
+    <div class="g2-sec">İADELER</div>
     <div id="raporIadeList" class="history report-history"></div>
 
-    <div class="report-section-heading"><div><span>06 · HAREKETLER</span><h2>Giderler</h2></div></div>
+    <div class="g2-sec">GİDERLER</div>
     <div id="raporGiderList" class="history report-history"></div>
   </div>
 
@@ -3994,7 +3996,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 148 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 151 · 02.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -10286,19 +10288,26 @@
     document.getElementById('raporIadeTotal').textContent = fmt(f.refunds);
     document.getElementById('raporGiderTotal').textContent = fmt(f.gider);
     // tutarı 0 olan kutular gizli (toplam tahsilat hep görünür)
-    [['raporCashTotal', f.cash], ['raporCardTotal', f.card], ['raporEftTotal', f.eft], ['raporIadeTotal', f.refunds], ['raporGiderTotal', f.gider]].forEach(([id, v]) => { const k = document.getElementById(id).closest('.report-kpi'); if (k) k.hidden = Math.abs(num(v)) < 0.005; });
+    [['raporCashTotal', f.cash], ['raporCardTotal', f.card], ['raporEftTotal', f.eft], ['raporIadeTotal', f.refunds], ['raporGiderTotal', f.gider]].forEach(([id, v]) => { const k = document.getElementById(id).closest('.g2-t'); if (k) k.hidden = Math.abs(num(v)) < 0.005; });
+    document.getElementById('raporNoPay').hidden = [f.cash, f.card, f.eft, f.refunds, f.gider].some(v => Math.abs(num(v)) >= 0.005);
     if (raporPayOpen && Math.abs(num(f[raporPayOpen])) < 0.005) raporPayOpen = '';
     renderPayList();
     document.getElementById('raporCashInHand').textContent = fmt(f.cashInHand);
-    document.getElementById('raporCashInHand').closest('.report-cash-card').classList.toggle('negative', f.cashInHand < 0);
+    document.getElementById('raporCashInHand').closest('.g2-cash').classList.toggle('neg', f.cashInHand < 0);
+    // teslim edilecek nakdin kısa hesabı (nakit iade / nakitten gider varsa)
+    const calc = document.getElementById('raporCashCalc');
+    if (Math.abs(f.retCash) >= 0.005 || Math.abs(f.giderCash) >= 0.005){
+      calc.textContent = [`Nakit tahsilat ${fmt(f.cash)}`].concat(Math.abs(f.retCash) >= 0.005 ? [`nakit iade ${fmt(f.retCash)}`] : [], Math.abs(f.giderCash) >= 0.005 ? [`gider ${fmt(f.giderCash)}`] : []).join(' − ') + ` = ${fmt(f.cashInHand)}`;
+      calc.hidden = false;
+    } else { calc.hidden = true; calc.textContent = ''; }
     const netEl = document.getElementById('raporNetTotal');
     netEl.textContent = fmt(f.net);
-    netEl.closest('.report-net-card').classList.toggle('negative', f.net < 0);
+    netEl.closest('.g2-net').classList.toggle('neg', f.net < 0);
 
     document.getElementById('raporBreakdown').innerHTML = breakdownRows(f).filter(([, val]) => Math.abs(num(val)) >= 0.005).map(([label, val, neg]) =>
       `<div class="breakdown-row"><span>${label}</span><b${neg ? ' style="color:var(--red);"' : ''}>${neg ? '− ' : ''}${fmt(val)}</b></div>`
     ).join('') || '<p class="hist-empty">Bu tarihte kasa hareketi yok.</p>';
-    const secOf = id => { const el = document.getElementById(id), h = el && el.previousElementSibling; return [el, h && h.classList.contains('report-section-heading') ? h : null]; };
+    const secOf = id => { const el = document.getElementById(id), h = el && el.previousElementSibling; return [el, h && h.classList.contains('g2-sec') ? h : null]; };
     const showSec = (id, on) => secOf(id).forEach(x => { if (x) x.hidden = !on; });
     const productSummary = document.getElementById('raporProductSummary');
     productSummary.innerHTML = soldProductSummaryHtml(d);
