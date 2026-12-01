@@ -2534,6 +2534,16 @@
   html[data-theme="dark"] .cg-acts button{background:#33467A;color:#fff}html[data-theme="dark"] .cg-acts button.p{background:#1FA855}
   html[data-theme="dark"] .cg-add,html[data-theme="dark"] .sb-box button{color:#C7D2FE}html[data-theme="dark"] .sb-box button.sb-un{color:#9FB0D4}
   html[data-theme="dark"] .cg-big small{color:#FCA5A5}
+  /* Sipariş tarihi: Bugün / Yarın / Başka gün */
+  .od-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .od-chip{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:6px 4px;border:1.5px solid var(--line);border-radius:14px;background:var(--oc);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,box-shadow .15s}
+  .od-field label.od-chip{color:var(--ink);font-size:inherit;font-weight:inherit}.od-field label.od-chip.on{color:#fff}
+  .od-chip b{font-size:.86rem;font-weight:900}
+  .od-chip small{font-size:.66rem;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .od-chip.on{border-color:transparent;background:linear-gradient(135deg,#C8202F,#E0453F);color:#fff;box-shadow:0 8px 18px rgba(200,32,47,.28)}
+  .od-chip.on small{color:rgba(255,255,255,.9)}
+  .od-other input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+  html[data-theme="dark"] .od-chip:not(.on){border-color:#3A4E80}
   /* Kapsamlı arama: tarih → günün satışı */
   .ms-cal{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(99,102,241,.12);color:#4F46E5;cursor:pointer;overflow:hidden}
   .ms-cal input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
@@ -2921,7 +2931,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 141 · 30.11.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 142 · 01.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3227,9 +3237,13 @@
       <div class="balance-hint" id="balanceHint"></div>
       <div class="balance-hint" id="cabHint"></div>
       <div class="dup-hint" id="orderDupHint" role="alert"></div>
-      <div class="field">
-        <label for="orderDate">Tarih</label>
-        <input type="date" id="orderDate">
+      <div class="field od-field">
+        <label for="orderDate">Sipariş tarihi</label>
+        <div class="od-row">
+          <button type="button" class="od-chip" data-od="0"><b>Bugün</b><small></small></button>
+          <button type="button" class="od-chip" data-od="1"><b>Yarın</b><small></small></button>
+          <label class="od-chip od-other"><b>Başka gün</b><small></small><input type="date" id="orderDate"></label>
+        </div>
       </div>
       <div class="field">
         <label for="deliveryDate">Teslimat tarihi</label>
@@ -3934,7 +3948,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 141 · 30.11.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 142 · 01.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -5093,6 +5107,25 @@
   const balanceHint = document.getElementById('balanceHint');
   const orderDate = document.getElementById('orderDate');
   const deliveryDate = document.getElementById('deliveryDate');
+  // Sipariş tarihi: Bugün / Yarın / Başka gün. Sipariş bugün alınır, yarın teslim edilir → yeni siparişte "Yarın" seçili gelir.
+  // Gece 05:00'e kadar girilen sipariş bir önceki güne sayılır (gece yarısını geçince "yarın" şaşmasın).
+  function odDay(n){ const d = new Date(); if (d.getHours() < 5) d.setDate(d.getDate() - 1); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function defaultOrderDate(){ return odDay(1); }
+  function syncOrderDateChips(){
+    const v = orderDate.value, t0 = odDay(0), t1 = odDay(1), fmtD = x => x ? new Date(x + 'T12:00').toLocaleDateString('tr-TR', { day:'numeric', month:'short', weekday:'short' }) : '';
+    document.querySelectorAll('.od-chip').forEach(c => {
+      const n = c.dataset.od, on = n === '0' ? v === t0 : n === '1' ? v === t1 : (!!v && v !== t0 && v !== t1);
+      c.classList.toggle('on', on);
+      c.querySelector('small').textContent = n === '0' ? fmtD(t0) : n === '1' ? fmtD(t1) : (on ? fmtD(v) : 'Takvimden seç');
+    });
+  }
+  document.querySelectorAll('.od-chip[data-od]').forEach(c => c.addEventListener('click', () => {
+    orderDate.value = odDay(Number(c.dataset.od));
+    orderDate.dispatchEvent(new Event('change', { bubbles:true }));
+  }));
+  ['input', 'change'].forEach(ev => orderDate.addEventListener(ev, syncOrderDateChips));
+  { const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');   // tarih koddan değişince (taslak, düzenleme) düğmeler de güncellensin
+    Object.defineProperty(orderDate, 'value', { get(){ return d.get.call(this); }, set(x){ d.set.call(this, x); syncOrderDateChips(); }, configurable:true }); }
   const orderNote = document.getElementById('orderNote');
   const companyName = document.getElementById('companyName');
   const statusMsg = document.getElementById('statusMsg');
@@ -5220,7 +5253,7 @@
       if (!o || sig(o.customer, o.date, o.products) === sig(draft.customer, draft.date, draft.products)){ clearDraft(); return false; }
     }
     customerInput.value = draft.customer || '';
-    orderDate.value = draft.date || todayStr();
+    orderDate.value = draft.date || defaultOrderDate();
     deliveryDate.value = draft.deliveryDate || (draft.delivered ? (draft.date || todayStr()) : '');
     orderNote.value = draft.note || '';
     companyName.value = draft.company || 'Tidem Gıda';
@@ -6804,7 +6837,7 @@
   }
   function resetOrderForm(){
     customerInput.value = '';
-    orderDate.value = todayStr();
+    orderDate.value = defaultOrderDate();
     deliveryDate.value = '';
     orderNote.value = '';
     deliveredCheck.checked = false;
@@ -6897,7 +6930,7 @@
     else {
       const keepDate = orderDate.value, keepDelivery = deliveryDate.value;
       resetOrderForm();
-      orderDate.value = keepDate || todayStr(); deliveryDate.value = keepDelivery;
+      orderDate.value = keepDate || defaultOrderDate(); deliveryDate.value = keepDelivery;
       flash('✓ Sipariş kaydedildi, yeni sipariş için form temizlendi.' + duplicateMessage + (talepN ? ` ${talepN} ürün listede yok; yöneticiye talep olarak gitti.` : ''));
     }
   });
@@ -10508,7 +10541,7 @@ ${dokum ? `<section class="section"><h2>Günlük döküm</h2><table class="detai
   });
 
   // ===== Init =====
-  orderDate.value = todayStr();
+  if (!orderDate.value) orderDate.value = defaultOrderDate();
   tahsilatDate.value = todayStr();
   giderDate.value = todayStr();
   document.getElementById('iadeDate').value = todayStr();
