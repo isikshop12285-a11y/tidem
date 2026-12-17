@@ -353,7 +353,7 @@
 <title>TİDEM GIDA</title>
 <meta name="application-name" content="TİDEM GIDA">
 <meta name="apple-mobile-web-app-title" content="TİDEM GIDA">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest-v2.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -675,6 +675,44 @@
   html[data-theme="dark"] .g2-sec{color:#94A3B8}html[data-theme="dark"] .g2-sec:after{background:rgba(255,255,255,.12)}
   html[data-theme="dark"] .g2-t.out{background:rgba(255,255,255,.06);border-color:rgba(252,165,165,.35);color:#FCA5A5}
   html[data-theme="dark"] #panel-rapor .rp-pay.on{box-shadow:0 0 0 3px #0F172A,0 0 0 5px #fff}
+  /* ===== İade · koyu üst kart (rapor ile aynı dil) ===== */
+  #panel-iade .ia-top{position:relative;overflow:hidden;margin:3px 0 4px;padding:16px;border-radius:24px;color:#fff;background:linear-gradient(160deg,#1E293B,#0B1220);box-shadow:0 14px 30px rgba(11,18,32,.25)}
+  #panel-iade .ia-top:after{content:'';position:absolute;right:-60px;top:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(200,32,47,.35),transparent 70%);pointer-events:none}
+  .ia-r1{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .ia-r1 h2{margin:0;font-family:var(--font-display);font-size:1.45rem;font-weight:900;letter-spacing:-.02em;color:#fff}
+  html body #panel-iade .ia-top input{position:relative;z-index:1;width:100%;min-height:46px;margin:0;padding:0 12px !important;border:1px solid rgba(255,255,255,.2) !important;border-radius:13px !important;background:rgba(255,255,255,.09) !important;color:#fff !important;-webkit-text-fill-color:#fff;font:inherit;font-size:1rem;font-weight:800;box-shadow:none !important;color-scheme:dark}
+  html body #panel-iade .ia-top input::placeholder{color:rgba(255,255,255,.55);-webkit-text-fill-color:rgba(255,255,255,.55);font-weight:600}
+  html body #panel-iade .ia-r1 input{width:auto;min-height:38px;font-size:.85rem}
+  #panel-iade .ia-top .balance-hint{display:none !important}
+  .ia-sum{position:relative;z-index:1;display:flex;gap:8px;margin-top:10px}
+  .ia-sum>div{flex:1;min-width:0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:.64rem;font-weight:800;letter-spacing:.1em}
+  .ia-sum b{display:block;margin-top:3px;font-family:var(--font-display);font-size:1.25rem;font-weight:900;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ia-sum .r b{color:#FCA5A5}.ia-sum .g b{color:#86EFAC}
+  #iadeRows{display:flex;flex-direction:column;gap:7px}
+  #panel-iade .ia-row{padding:0;border:1px solid #E2E8F0;border-radius:14px;background:#fff;overflow:hidden;box-shadow:none}
+  .ia-sumrow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .ia-nm{flex:1;min-width:0}.ia-nm b{display:block;font-size:.92rem;font-weight:800;color:#0F172A;word-break:break-word}.ia-nm small{font-size:.76rem;font-weight:700;color:#64748B}
+  .ia-am{font-family:var(--font-display);font-size:1.05rem;font-weight:900;color:#B91C1C;white-space:nowrap}
+  .ia-sumrow i{font-style:normal;font-weight:900;color:#CBD5E1;transition:transform .15s}
+  .ia-ed{display:none;padding:0 12px 12px;border-top:1px dashed #E2E8F0}
+  .ia-row.open .ia-ed{display:block}.ia-row.open .ia-sumrow i{transform:rotate(90deg)}.ia-row.open{border-color:#C8202F !important}
+  #panel-iade .ia-ed .row-top{margin-top:10px}
+  .ia-add{display:block;width:100%;margin-top:8px;padding:12px;border:1.5px dashed #CBD5E1;border-radius:14px;background:transparent;color:#475569;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer}
+  .ia-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ia-ways button{padding:11px 4px;border:1px solid #E2E8F0;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
+  .ia-ways button i{display:block;font-style:normal;font-size:1.15rem;margin-bottom:2px}
+  .ia-ways button.active-account,.ia-ways button.active-return{background:#1E293B;border-color:#1E293B;color:#fff}
+  #panel-iade .type-hint{display:block;margin:7px 4px 0;font-size:.74rem;font-weight:600;color:#64748B}
+  html body #panel-iade .ia-note{width:100%;min-height:46px;padding:0 12px !important;font:inherit;font-size:.92rem;font-weight:600}
+  .ia-btns{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:12px}
+  .ia-btns button{min-height:50px;border-radius:14px;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer}
+  .ia-clear{border:1px solid #E2E8F0;background:#fff;color:#0F172A}.ia-save{border:0;background:#C8202F;color:#fff;box-shadow:0 8px 18px rgba(200,32,47,.25)}
+  .ia-hist{margin-top:8px}
+  html[data-theme="dark"] #panel-iade .ia-row,html[data-theme="dark"] .ia-ways button,html[data-theme="dark"] .ia-clear{background:#1C2A4F;border-color:#2E4070;color:#F1F5F9}
+  html[data-theme="dark"] .ia-nm b{color:#F1F5F9}html[data-theme="dark"] .ia-nm small,html[data-theme="dark"] #panel-iade .type-hint{color:#A9B6CF}
+  html[data-theme="dark"] .ia-am{color:#FCA5A5}html[data-theme="dark"] .ia-ed{border-top-color:#2E4070}
+  html[data-theme="dark"] .ia-ways button.active-account,html[data-theme="dark"] .ia-ways button.active-return{background:#F1F5F9;border-color:#F1F5F9;color:#0F172A}
+  html[data-theme="dark"] .ia-add{border-color:#3A4C7E;color:#DCE4F5}
   .rp-list{margin:4px 0 14px;padding:6px 14px 14px;border-radius:18px;background:var(--oc);border:2px solid #16A34A;animation:rpIn .18s ease-out}
   .rp-list.card{border-color:#2563EB}.rp-list.eft{border-color:#7C3AED}
   @keyframes rpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -2975,7 +3013,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 153 · 18.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 155 · 18.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3405,48 +3443,31 @@
 
   <!-- İADE TAB -->
   <div class="panel" id="panel-iade">
-    <div class="meta">
-      <div class="field">
-        <label for="iadeCustomer">Müşteri</label>
-        <input id="iadeCustomer" list="customerList" placeholder="İade eden müşteri" autocomplete="off">
-      </div>
+    <section class="ia-top">
+      <div class="ia-r1"><h2>İade</h2><input type="date" id="iadeDate" aria-label="İade tarihi"></div>
+      <input id="iadeCustomer" list="customerList" placeholder="👤 İade eden müşteri" autocomplete="off" aria-label="Müşteri">
       <div class="balance-hint" id="iadeBalanceHint"></div>
-      <div class="field">
-        <label for="iadeDate">Tarih</label>
-        <input type="date" id="iadeDate">
-      </div>
-      <div class="field">
-        <label for="iadeNote">İade nedeni / açıklama (opsiyonel)</label>
-        <input id="iadeNote" placeholder="Örn. hasarlı, son kullanma tarihi geçmiş">
-      </div>
-    </div>
-    <div class="list-head">
-      <h2>İade edilen ürünler</h2>
-      <button type="button" class="add-btn add-pro" id="addIadeRowBtn"><i class="ap-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>ÜRÜN EKLE</span></button>
-    </div>
+      <div class="ia-sum"><div class="r">İADE TOPLAMI<b><span id="iadeTotal">0</span> ₺</b></div><div class="g" id="iadeCariBox"><span id="iadeCariLbl">CARİ</span><b id="iadeCariVal">—</b></div></div>
+    </section>
+    <div class="g2-sec">ÜRÜNLER</div>
     <div class="rows" id="iadeRows"></div>
-    <div class="option-block">
-      <div class="field">
-        <label>İade şekli</label>
-        <div class="segmented" id="iadeTypeSeg">
-          <button type="button" data-val="account" class="active-account">Cariden düş</button>
-          <button type="button" data-val="cash">Nakit iade</button>
-          <button type="button" data-val="card">Kredi kartı iade</button>
-        </div>
-        <span class="type-hint" id="iadeTypeHint"></span>
-      </div>
+    <button type="button" class="ia-add" id="addIadeRowBtn">＋ Ürün ekle</button>
+    <div class="g2-sec">İADE ŞEKLİ</div>
+    <div class="ia-ways" id="iadeTypeSeg">
+      <button type="button" data-val="account" class="active-account"><i>📒</i>Cariden düş</button>
+      <button type="button" data-val="cash"><i>💵</i>Nakit</button>
+      <button type="button" data-val="card"><i>💳</i>Kart</button>
     </div>
-    <div class="total-strip">
-      <span class="label">İade Toplamı</span>
-      <span class="value" id="iadeTotal">0</span>
-    </div>
+    <span class="type-hint" id="iadeTypeHint"></span>
+    <div class="g2-sec">NEDEN</div>
+    <input id="iadeNote" class="ia-note" placeholder="Örn. hasarlı, SKT geçmiş" aria-label="İade nedeni">
     <div class="status-msg" id="iadeStatus"></div>
-    <div class="actions">
-      <button class="btn btn-secondary" id="iadeClearBtn">Formu temizle</button>
-      <button class="btn btn-primary" id="iadeSaveBtn">İadeyi kaydet</button>
+    <div class="ia-btns">
+      <button type="button" class="ia-clear" id="iadeClearBtn">Temizle</button>
+      <button type="button" class="ia-save" id="iadeSaveBtn">İadeyi kaydet</button>
     </div>
-    <div class="history">
-      <h2>İade geçmişi</h2>
+    <div class="history ia-hist">
+      <div class="g2-sec">İADE GEÇMİŞİ</div>
       <div id="iadeList"><p class="hist-empty">Henüz kayıtlı iade yok.</p></div>
     </div>
   </div>
@@ -3988,7 +4009,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 153 · 18.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 155 · 18.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -9344,6 +9365,7 @@
       if (b.dataset.val === v) b.classList.add(v === 'account' ? 'active-account' : 'active-return');
     });
     iadeTypeHint.textContent = IADE_HINTS[v];
+    try{ updateIadeTotal(); }catch(e){}
   }
   iadeTypeSeg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setIadeType(b.dataset.val)));
   setIadeType('account');
@@ -9366,12 +9388,24 @@
       total += (parseFloat(card.querySelector('.row-adet').value) || 0) * (parseFloat(card.querySelector('.row-fiyat').value) || 0);
     });
     iadeTotalEl.textContent = fmt(total);
+    iadeCariInfo(total);
     return total;
+  }
+  // Üst kartta: iade sonrası cari (cariden düşülürse) ya da mevcut cari borç
+  function iadeCariInfo(total){
+    const lbl = document.getElementById('iadeCariLbl'), val = document.getElementById('iadeCariVal'); if (!lbl || !val) return;
+    const c = storedMatch(getCustomers(), iadeCustomer.value || '');
+    if (!c){ lbl.textContent = 'CARİ'; val.textContent = '—'; return; }
+    const bal = balanceFor(c), acc = typeof iadeType === 'undefined' || iadeType === 'account';
+    lbl.textContent = acc && total > 0 ? 'YENİ CARİ' : 'CARİ BORÇ';
+    val.textContent = fmt(acc ? bal - total : bal) + ' ₺';
   }
   function makeIadeRow(name, adet, fiyat){
     const card = document.createElement('div');
-    card.className = 'row-card';
+    card.className = 'row-card ia-row';
     card.innerHTML = `
+      <button type="button" class="ia-sumrow"><span class="ia-nm"><b>Ürün seçin</b><small>Dokunup düzenleyin</small></span><span class="ia-am">0</span><i>›</i></button>
+      <div class="ia-ed">
       <div class="row-top">
         <input class="row-name" list="productList" value="${escAttr(name)}" placeholder="Ürün adı">
         <button class="row-del" title="Satırı sil">✕</button>
@@ -9381,24 +9415,35 @@
         <div class="sub"><label>Birim fiyat</label><input class="row-fiyat" type="number" inputmode="decimal" min="0" step="0.01" value="${fiyat ?? ''}" placeholder="0"></div>
         <div class="sub"><label>Tutar</label><div class="tutar-box">0</div></div>
       </div>
+      </div>
     `;
+    iadeRowsEl.querySelectorAll('.ia-row.open').forEach(c => { if (c.querySelector('.row-name').value.trim()) c.classList.remove('open'); });
+    card.classList.add('open');
     iadeRowsEl.appendChild(card);
     const nameInput = card.querySelector('.row-name');
     const adetInput = card.querySelector('.row-adet');
     const fiyatInput = card.querySelector('.row-fiyat');
     const tutarBox = card.querySelector('.tutar-box');
+    const sNm = card.querySelector('.ia-nm b'), sSub = card.querySelector('.ia-nm small'), sAm = card.querySelector('.ia-am');
     function recalc(){
-      tutarBox.textContent = fmt((parseFloat(adetInput.value) || 0) * (parseFloat(fiyatInput.value) || 0));
+      const a = parseFloat(adetInput.value) || 0, f = parseFloat(fiyatInput.value) || 0;
+      tutarBox.textContent = fmt(a * f);
+      sNm.textContent = nameInput.value.trim() || 'Ürün seçin';
+      sSub.textContent = a || f ? `${fmt(a)} × ${fmt(f)} ₺` : 'Dokunup düzenleyin';
+      sAm.textContent = fmt(a * f);
       updateIadeTotal();
     }
+    card.querySelector('.ia-sumrow').addEventListener('click', () => { const o = !card.classList.contains('open'); card.classList.toggle('open', o); if (o) setTimeout(() => nameInput.focus(), 30); });
+    nameInput.addEventListener('input', () => { sNm.textContent = nameInput.value.trim() || 'Ürün seçin'; });
     nameInput.addEventListener('blur', () => {
       const v = nameInput.value.trim();
       if (!v) return;
       nameInput.value = storedMatch(getProducts(), v) || v;
       if (!fiyatInput.value){
         const p = lastPriceFor(iadeCustomer.value, nameInput.value);
-        if (p){ fiyatInput.value = p; recalc(); }
+        if (p){ fiyatInput.value = p; }
       }
+      recalc();
     });
     adetInput.addEventListener('input', recalc);
     fiyatInput.addEventListener('input', recalc);
@@ -9419,7 +9464,7 @@
   function resetIadeRows(){ iadeRowsEl.innerHTML = ''; makeIadeRow('', '', ''); updateIadeTotal(); }
 
   document.getElementById('addIadeRowBtn').addEventListener('click', () => makeIadeRow('', '', ''));
-  iadeCustomer.addEventListener('input', () => showBalanceHint(iadeBalanceHint, iadeCustomer.value.trim()));
+  iadeCustomer.addEventListener('input', () => { showBalanceHint(iadeBalanceHint, iadeCustomer.value.trim()); updateIadeTotal(); });
 
   document.getElementById('iadeSaveBtn').addEventListener('click', () => {
     const customer = storedMatch(getCustomers(), iadeCustomer.value) || iadeCustomer.value.trim();
