@@ -924,7 +924,7 @@
   .print-receipt .print-table th:first-child,.preview-paper .print-table th:first-child{ border-radius:8px 0 0 8px; }:is(.print-receipt,.preview-paper) .print-table th:first-child{ border-radius:8px 0 0 8px; } .print-receipt .print-table th:last-child{ border-radius:0 8px 8px 0; }
   .print-receipt .print-table td,.preview-paper .print-table td{padding:9px 8px;border-bottom:1px solid #e3e8f0}:is(.print-receipt,.preview-paper) .print-table td{padding:9px 8px;border-bottom:1px solid #e3e8f0}
   #printReceipt .print-table .r-kdv,.preview-paper .print-table .r-kdv{text-align:center !important}:is(#printReceipt,.preview-paper) .print-table .r-kdv{text-align:center !important}
-  #printReceipt .print-table th.r-kdv[hidden],.preview-paper .print-table th.r-kdv[hidden]{display:none}:is(#printReceipt,.preview-paper) .print-table th.r-kdv[hidden]{display:none}
+  #printReceipt .print-table th.r-kdv[hidden],.preview-paper .print-table th.r-kdv[hidden],#printReceipt .print-table th.r-bf[hidden],.preview-paper .print-table th.r-bf[hidden]{display:none}:is(#printReceipt,.preview-paper) .print-table th.r-kdv[hidden]{display:none}
   .print-receipt .print-table tbody tr:nth-child(even):not([style]) td,.preview-paper .print-table tbody tr:nth-child(even):not([style]) td{ background:#f5f7fb; }:is(.print-receipt,.preview-paper) .print-table tbody tr:nth-child(even):not([style]) td{ background:#f5f7fb; }
   .print-receipt .print-total,.preview-paper .print-total{ width:fit-content; margin:14px 0 0 auto; padding:12px 18px; gap:32px; border:0; border-radius:10px; background:#0f2d5c; color:#fff; font-size:18px; font-weight:900; }:is(.print-receipt,.preview-paper) .print-total{ width:fit-content; margin:14px 0 0 auto; padding:12px 18px; gap:32px; border:0; border-radius:10px; background:#0f2d5c; color:#fff; font-size:18px; font-weight:900; }
   .print-receipt .print-total span:first-child,.preview-paper .print-total span:first-child{ font-size:11px; letter-spacing:.16em; color:#e8c77a; align-self:center; }:is(.print-receipt,.preview-paper) .print-total span:first-child{ font-size:11px; letter-spacing:.16em; color:#e8c77a; align-self:center; }
@@ -3040,7 +3040,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 156 · 18.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 159 · 18.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3292,7 +3292,7 @@
       <div class="pm-sube" id="printSubeRow" hidden><b>Şube</b><span class="print-customer" id="printSube"></span></div>
     </div>
     <table class="print-table">
-      <thead><tr><th>Ürün cinsi</th><th>Adet</th><th>Birim fiyat</th><th class="r-kdv">KDV</th><th>Toplam</th></tr></thead>
+      <thead><tr><th>Ürün cinsi</th><th>Koli</th><th class="r-bf">Birim fiyat</th><th class="r-kdv">KDV</th><th>Toplam</th></tr></thead>
       <tbody id="printRows"></tbody>
     </table>
     <div class="print-kdv" id="printKdv"></div>
@@ -3854,9 +3854,10 @@
       </div>
     </section>
     <section class="definition-card" id="kdvCard">
-      <h3>KDV</h3>
+      <h3>Teklif fişi ve KDV</h3>
       <p>Fiyatlar <b>KDV dahil</b> kabul edilir; toplam değişmez. Teklif fişinde genel toplamın üstünde KDV hariç tutar ve oranlara göre KDV gösterilir. Oranı ürün ya da grup bazında <b>Ürünler ve Gruplar</b> sekmesinden ayarlayın; ayarlanmayanlarda aşağıdaki varsayılan oran kullanılır.</p>
       <label class="pin-show"><input type="checkbox" id="kdvShow"> Teklif fişinde KDV dökümünü göster</label>
+      <label class="pin-show"><input type="checkbox" id="fisBirim"> Teklif fişinde ürünlerin birim fiyatını göster</label>
       <div class="field"><label for="kdvDef">Varsayılan KDV oranı</label><select id="kdvDef"><option value="0">%0</option><option value="1">%1</option><option value="10">%10</option><option value="20">%20</option></select></div>
       <div class="status-msg" id="kdvStatus"></div>
     </section>
@@ -4036,7 +4037,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 156 · 18.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 159 · 18.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -4047,7 +4048,7 @@
   try{ localStorage.removeItem(DEAD_KEY); }catch(e){}
   var LABELS = {
     siparis_orders:'sipariş', siparis_tahsilat:'tahsilat', siparis_returns:'iade', siparis_giderler:'gider',
-    siparis_debts:'eski borç', siparis_customers:'müşteri', siparis_products:'ürün', siparis_product_groups:'grup', siparis_urun_sira:'ürün sırası',
+    siparis_debts:'eski borç', siparis_customers:'müşteri', siparis_products:'ürün', siparis_product_groups:'grup', siparis_urun_sira:'ürün sırası', siparis_fis_birim:'fiş ayarı',
     siparis_customer_phones:'müşteri telefonu', siparis_customer_info:'müşteri adres/grup', siparis_group_map:'ürün-grup eşleşmesi', siparis_group_prices:'grup fiyatı',
     siparis_cabinets:'dolap kaydı', siparis_cabinet_days:'dolap ayarı', siparis_company_name:'firma adı', siparis_fisi_form_taslagi:'fiş taslağı', siparis_remind_cfg:'hatırlatma ayarı', siparis_vehicle_cfg:'araç bilgisi', siparis_kdv:'KDV ayarı', siparis_promises:'ödeme sözleri', siparis_theme:'görünüm'
   };
@@ -4410,7 +4411,7 @@
       siparis_orders:'rec', siparis_tahsilat:'rec', siparis_returns:'rec', siparis_giderler:'rec', siparis_debts:'rec', siparis_cabinets:'rec', siparis_promises:'rec',
       siparis_customers:'set', siparis_products:'set', siparis_product_groups:'set',
       siparis_customer_phones:'map', siparis_customer_info:'map', siparis_subeler:'map', siparis_group_map:'map', siparis_group_prices:'map', siparis_kdv:'map', siparis_remind_cfg:'map', siparis_vehicle_cfg:'map',
-      siparis_company_name:'whole', siparis_cabinet_days:'whole', siparis_urun_sira:'whole'
+      siparis_company_name:'whole', siparis_cabinet_days:'whole', siparis_urun_sira:'whole', siparis_fis_birim:'whole'
     };
     var _set = Storage.prototype.setItem, _rem = Storage.prototype.removeItem;
     function lg(k, d){ try{ var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
@@ -4501,7 +4502,7 @@
     function pj(x){ try{ return x == null ? null : JSON.parse(x); }catch(e){ return null; } }
     var PAY = { cash:'Nakit', card:'Kredi kartı', eft:'IBAN/EFT', account:'Cari hesap' };
     var KIND = { siparis_orders:'Sipariş', siparis_tahsilat:'Tahsilat', siparis_returns:'İade', siparis_giderler:'Gider', siparis_debts:'Eski borç', siparis_cabinets:'Dolap', siparis_promises:'Ödeme sözü',
-      siparis_customers:'Müşteri', siparis_products:'Ürün', siparis_product_groups:'Ürün grubu', siparis_urun_sira:'Ürün sırası', siparis_customer_phones:'Telefon', siparis_customer_info:'Müşteri bilgisi', siparis_group_map:'Ürün grubu eşleşmesi', siparis_group_prices:'Grup fiyatı', siparis_kdv:'KDV ayarı', siparis_remind_cfg:'Hatırlatma ayarı', siparis_vehicle_cfg:'Araç bilgisi', siparis_company_name:'Firma adı', siparis_cabinet_days:'Dolap ayarı' };
+      siparis_customers:'Müşteri', siparis_products:'Ürün', siparis_product_groups:'Ürün grubu', siparis_urun_sira:'Ürün sırası', siparis_fis_birim:'Fiş ayarı', siparis_customer_phones:'Telefon', siparis_customer_info:'Müşteri bilgisi', siparis_group_map:'Ürün grubu eşleşmesi', siparis_group_prices:'Grup fiyatı', siparis_kdv:'KDV ayarı', siparis_remind_cfg:'Hatırlatma ayarı', siparis_vehicle_cfg:'Araç bilgisi', siparis_company_name:'Firma adı', siparis_cabinet_days:'Dolap ayarı' };
     // bir değişikliği okunur cümleye çevir
     function describe(e){
       var v = pj(e.v), b = pj(e.before), r = v || b || {}, kind = KIND[e.k] || (LABELS[e.k] || e.k), icon = e.op === 'del' ? '🗑️' : (e.before == null ? '➕' : '✏️');
@@ -5585,6 +5586,8 @@
 
   // ===== Products =====
   function getProducts(){ return safeGet('siparis_products', []); }
+  // Teklif fişinde birim fiyat sütunu (Ayarlar → Teklif fişi). Varsayılan: göster.
+  function fisBirimOn(){ try{ return localStorage.getItem('siparis_fis_birim') !== '0'; }catch(e){ return true; } }
   // Kayıtlı ürün sırası (Ürünler ve Gruplar → Sırala). Kayıt yoksa alfabetik.
   const PSIRA_KEY = 'siparis_urun_sira'; let psiraRaw = null, psiraMap = new Map();
   function prodRank(name){
@@ -6443,7 +6446,7 @@
     const prevBox = document.getElementById('printPrev');
     if (prevBox){
       const info = receiptCariInfo(o ? o : { customer, date, total, products, id: editingOrderId || '', paymentType });
-      if (info && (Math.abs(info.prev) > 0.004 || info.addsToCari)){
+      if (info && Math.abs(info.prev) > 0.004){   // eski cari yoksa cari özeti gösterilmez
         const lbl = info.prev < -0.004 ? 'ESKİ CARİ (ALACAK)' : 'ESKİ CARİ BAKİYE';
         prevBox.innerHTML = `<div class="cr-head">CARİ HESAP ÖZETİ</div><div class="cr-row"><span>${lbl}</span><b>${fmt2(info.prev)}</b></div>` + (info.addsToCari ? `<div class="cr-row"><span>BU FİŞ (CARİYE EKLENİR)</span><b>${fmt2(total)}</b></div><div class="grand"><span>GENEL TOPLAM</span><b>${fmt2(info.grand)}</b></div>` : '');
         prevBox.classList.add('show');
@@ -6463,10 +6466,12 @@
       return GROUP_TEXT[(idx >= 0 ? idx : groupsOrder.length) % GROUP_TEXT.length];
     }
     const KDV_ON = kdvCfg().show;   // KDV sütunu sadece Ayarlar'da "KDV dökümünü göster" işaretliyse
+    const BF_ON = fisBirimOn();
     document.querySelectorAll('.print-table thead th.r-kdv').forEach(th => { th.hidden = !KDV_ON; });
+    document.querySelectorAll('.print-table thead th.r-bf').forEach(th => { th.hidden = !BF_ON; });
     function plainRow(p){
       const row = document.createElement('tr');
-      row.innerHTML = `<td>${escHtml(p.name || '-')}</td><td>${p.adet || 0}</td><td>${fmt2(p.fiyat || 0)}</td>${KDV_ON ? `<td class="r-kdv">%${kdvRateFor(p)}</td>` : ''}<td>${fmt2((p.adet || 0) * (p.fiyat || 0))}</td>`;
+      row.innerHTML = `<td>${escHtml(p.name || '-')}</td><td>${p.adet || 0}</td>${BF_ON ? `<td>${fmt2(p.fiyat || 0)}</td>` : ''}${KDV_ON ? `<td class="r-kdv">%${kdvRateFor(p)}</td>` : ''}<td>${fmt2((p.adet || 0) * (p.fiyat || 0))}</td>`;
       return row;
     }
     const rawItems = products.filter(p => p.name || p.adet || p.fiyat);
@@ -6499,18 +6504,18 @@
       const qty = rowsForGroup.reduce((sum, p) => sum + num(p.adet), 0);
       const groupTotal = rowsForGroup.reduce((sum, p) => sum + num(p.adet) * (p.fiyat || 0), 0);
       const distinctPrices = [...new Set(rowsForGroup.filter(p => p.fiyat > 0).map(p => p.fiyat))];
-      const label = distinctPrices.length === 1
+      const label = distinctPrices.length === 1 && BF_ON
         ? `${g}: ${qty} × ${fmt2(distinctPrices[0])} =`
-        : `${g}: ${qty} adet · toplam`;
+        : `${g}: ${qty} koli · toplam`;
       const totalRow = document.createElement('tr');
       totalRow.className = 'gt-row';
       totalRow.style.fontWeight = '900';
-      totalRow.innerHTML = `<td colspan="${KDV_ON ? 4 : 3}" style="text-align:right;">${escHtml(label.toLocaleUpperCase('tr-TR'))}</td><td>${fmt2(groupTotal)}</td>`;
+      totalRow.innerHTML = `<td colspan="${2 + (BF_ON ? 1 : 0) + (KDV_ON ? 1 : 0)}" style="text-align:right;">${escHtml(label.toLocaleUpperCase('tr-TR'))}</td><td>${fmt2(groupTotal)}</td>`;
       body.appendChild(totalRow);
     });
     ungrouped.sort(receiptOrder).forEach(p => body.appendChild(plainRow(p)));
     const partsRow = document.createElement('tr'); partsRow.className = 'parts-row';
-    partsRow.innerHTML = `<td colspan="${KDV_ON ? 4 : 3}">TOPLAM PARÇA</td><td>${fmt(items.reduce((t, p) => t + num(p.adet), 0))}</td>`; body.appendChild(partsRow);
+    partsRow.innerHTML = `<td colspan="${2 + (BF_ON ? 1 : 0) + (KDV_ON ? 1 : 0)}">TOPLAM KOLİ</td><td>${fmt(items.reduce((t, p) => t + num(p.adet), 0))}</td>`; body.appendChild(partsRow);
   }
   const previewOverlay = document.getElementById('previewOverlay');
   const previewPaper = document.getElementById('previewPaper');
@@ -6594,7 +6599,7 @@
       const qty = rows.reduce((t, p) => t + num(p.adet), 0);
       const total = rows.reduce((t, p) => t + num(p.adet) * num(p.fiyat), 0);
       const prices = [...new Set(rows.filter(p => p.fiyat > 0).map(p => p.fiyat))];
-      const label = prices.length === 1 ? `${g}: ${qty} × ${fmt2(prices[0])} =` : `${g}: ${qty} adet · toplam`;
+      const label = prices.length === 1 && fisBirimOn() ? `${g}: ${qty} × ${fmt2(prices[0])} =` : `${g}: ${qty} koli · toplam`;
       const ci = (idx >= 0 ? idx : groupsOrder.length) % GROUP_PALETTE.length;
       return { rows, color:GROUP_PALETTE[ci], tcolor:GROUP_TEXT[ci], label, total };
     });
@@ -6631,7 +6636,7 @@
     const PAR = order.customer ? parentOf(order.customer) : '', EXT = PAR ? 42 : 0;   // şube varsa müşteri kutusu iki satır
     const tY = 258 + EXT, TH = 32, rowsTop = tY + TH;
     const cariInfo = receiptCariInfo(order);
-    const showCari = !!(cariInfo && (Math.abs(cariInfo.prev) > 0.004 || cariInfo.addsToCari));
+    const showCari = !!(cariInfo && Math.abs(cariInfo.prev) > 0.004);   // eski cari yoksa cari özeti yok
     const cariH = showCari ? (cariInfo.addsToCari ? 146 : 78) : 0;
     const kd = kdvBreakdown(order.products);
     const kdvH = kd.show ? 16 + (kd.rates.length + 1) * 23 + 10 : 0;
@@ -6708,27 +6713,28 @@
         if (PAR){ c.fillStyle = RED; fitText(UP(branchLabel(order.customer, PAR)), tx, by + r1 + r2 / 2 + 1, tw, 18, 900); }
       }
       // tablo: defter düzeni — sütun çizgileri, belirgin çizgili satırlar, dış çerçeve
-      const KD = kdvCfg().show, X1 = KD ? 396 : 440, X2 = KD ? 466 : 520, X3 = KD ? 580 : 644, X4 = KD ? 650 : X3, XR = W - PAD;
+      const KD = kdvCfg().show, BF = fisBirimOn();
+      const X1 = BF ? (KD ? 396 : 440) : (KD ? 470 : 530), X2 = BF ? (KD ? 466 : 520) : (KD ? 560 : 630), X3 = BF ? (KD ? 580 : 644) : X2, X4 = KD ? (BF ? 650 : 640) : X3, XR = W - PAD;
       const ZB = '#EDF1F7', RL = '#D3DBE6', VL = '#C3CCD9', GT = '#E2E8F0', PC = '#D9E1EC';
       const vlines = (y0, h, xs, col) => { c.fillStyle = col; xs.forEach(x => c.fillRect(x - 0.5, y0, 1, h)); };
       c.fillStyle = SLATE; rr(PAD, tY, W - PAD * 2, TH, 8); c.fill(); c.fillRect(PAD, tY + TH - 8, W - PAD * 2, 8);
-      vlines(tY + 7, TH - 14, [X1, X2, X3, X4], 'rgba(255,255,255,.28)');
+      vlines(tY + 7, TH - 14, [...new Set([X1, X2, X3, X4])], 'rgba(255,255,255,.28)');
       c.fillStyle = '#fff'; c.font = `bold 12px ${FONT}`; c.textAlign = 'left'; spacing('1px');
       c.fillText('ÜRÜN CİNSİ', PAD + 14, tY + TH / 2);
-      c.textAlign = 'center'; c.fillText('ADET', (X1 + X2) / 2, tY + TH / 2);
-      c.textAlign = 'right'; c.fillText('BİRİM FİYAT', X3 - 10, tY + TH / 2); if (KD){ c.textAlign = 'center'; c.fillText('KDV', (X3 + X4) / 2, tY + TH / 2); } c.textAlign = 'right'; c.fillText('TOPLAM', XR - 12, tY + TH / 2); spacing('0px');
+      c.textAlign = 'center'; c.fillText('KOLİ', (X1 + X2) / 2, tY + TH / 2);
+      if (BF){ c.textAlign = 'right'; c.fillText('BİRİM FİYAT', X3 - 10, tY + TH / 2); } if (KD){ c.textAlign = 'center'; c.fillText('KDV', (X3 + X4) / 2, tY + TH / 2); } c.textAlign = 'right'; c.fillText('TOPLAM', XR - 12, tY + TH / 2); spacing('0px');
       let y = rowsTop; let zi = 0;
       const nameMax = X1 - (PAD + 14) - 10;
       pg.items.forEach(it => {
         const my = y + RH / 2;
         if (it.t === 'row'){
           c.fillStyle = (zi++ % 2) ? ZB : '#fff'; c.fillRect(PAD, y, W - PAD * 2, RH);
-          vlines(y, RH, [X1, X2, X3, X4], VL);
+          vlines(y, RH, [...new Set([X1, X2, X3, X4])], VL);
           c.fillStyle = SLATE; c.textAlign = 'left';
           fitText(UP(it.p.name || '-'), PAD + 14, my, nameMax, FS, 900);
           c.font = `900 ${FS}px ${FONT}`;
           c.textAlign = 'center'; c.fillText(String(it.p.adet || 0), (X1 + X2) / 2, my);
-          c.textAlign = 'right'; c.fillText(fmt2(it.p.fiyat || 0), X3 - 10, my);
+          if (BF){ c.textAlign = 'right'; c.fillText(fmt2(it.p.fiyat || 0), X3 - 10, my); }
           if (KD){ c.textAlign = 'center'; c.fillText('%' + kdvRateFor(it.p), (X3 + X4) / 2, my); } c.textAlign = 'right';
           c.fillText(fmt2(num(it.p.adet) * num(it.p.fiyat)), XR - 12, my);
           hline(y + RH - 1, 1, RL);
@@ -6744,7 +6750,7 @@
           c.fillStyle = PC; c.fillRect(PAD, y, W - PAD * 2, RH);
           hline(y, 2, SLATE); vlines(y, RH, [X4], VL);
           c.textAlign = 'left'; c.fillStyle = SLATE; c.font = `900 ${FS - 1}px ${FONT}`; spacing('1.5px');
-          c.fillText('TOPLAM PARÇA', PAD + 14, my); spacing('0px');
+          c.fillText('TOPLAM KOLİ', PAD + 14, my); spacing('0px');
           c.textAlign = 'right'; c.font = `900 ${FS + 2}px ${FONT}`; c.fillText(fmt(it.parts), XR - 12, my);
         }
         y += RH;
@@ -6819,7 +6825,7 @@
     return blobCache.get(key);
   }
   const readyBlobMap = new Map();
-  function receiptKey(o){ let k = ''; try{ k = localStorage.getItem('siparis_kdv') || ''; }catch(e){} return JSON.stringify([o.id, o.customer, o.date, o.total, o.note, o.products, o.paymentType, k, !!o.delivered, o.deliveryDate || '']); }
+  function receiptKey(o){ let k = ''; try{ k = (localStorage.getItem('siparis_kdv') || '') + '|' + (localStorage.getItem('siparis_fis_birim') || ''); }catch(e){} return JSON.stringify([o.id, o.customer, o.date, o.total, o.note, o.products, o.paymentType, k, !!o.delivered, o.deliveryDate || '']); }
   function readyBlobs(o){ return readyBlobMap.get(receiptKey(o)) || null; }
   // Paylaşım: Chrome bir seferde en fazla 10 dosya kabul eder ve dokunuştan sonra birkaç saniye içinde açılmalıdır
   const SHARE_MAX = 10;
@@ -7889,7 +7895,7 @@
       c.textAlign = 'right'; c.font = `900 16px ${FONT}`; c.fillText(dateTxt, W - PAD, 70);
       c.fillRect(PAD, 98, W - PAD * 2, 2);
       c.font = `bold 11px ${FONT}`; c.textAlign = 'left'; c.fillText('MÜŞTERİ', PAD + 6, 124);
-      c.textAlign = 'right'; c.fillText('PARÇA', 560, 124); c.fillText('TUTAR', W - PAD - 6, 124);
+      c.textAlign = 'right'; c.fillText('KOLİ', 560, 124); c.fillText('TUTAR', W - PAD - 6, 124);
       c.fillRect(PAD, 140, W - PAD * 2, 1.5);
       let y = 142;
       rows.slice(pi * PER, pi * PER + PER).forEach((r, i) => {
@@ -7904,7 +7910,7 @@
         y += 10; c.fillStyle = '#111'; c.fillRect(PAD, y, W - PAD * 2, 2);
         c.font = `900 20px ${FONT}`; c.textAlign = 'left'; c.fillText(`${rows.length} SİPARİŞ`, PAD + 6, y + 30);
         c.textAlign = 'right'; c.fillText(fmt(gPcs), 560, y + 30); c.fillText(fmt2(gTotal), W - PAD - 6, y + 30);
-        c.font = `bold 11px ${FONT}`; c.fillStyle = '#555'; c.fillText('TOPLAM PARÇA / GENEL TOPLAM', W - PAD - 6, y + 56);
+        c.font = `bold 11px ${FONT}`; c.fillStyle = '#555'; c.fillText('TOPLAM KOLİ / GENEL TOPLAM', W - PAD - 6, y + 56);
       }
       if (n > 1){ c.fillStyle = '#777'; c.font = `12px ${FONT}`; c.textAlign = 'center'; c.fillText(`Özet ${pi + 1} / ${n}`, W / 2, H - 28); }
       out.push(cv);
@@ -7992,7 +7998,7 @@
       getReceiptBlobs(o).then(() => { if (queueIdx === idx){ sb.disabled = false; sb.textContent = "WHATSAPP'TA GÖNDER"; } }).catch(() => { if (queueIdx === idx){ sb.disabled = false; sb.textContent = "WHATSAPP'TA GÖNDER"; } }); }
     document.getElementById('queueCount').textContent = `FİŞ ${queueIdx + 1} / ${queue.length}`;
     document.getElementById('queueName').textContent = o.customer;
-    document.getElementById('queueTotal').textContent = fmt2(o.total) + ' ₺ · ' + fmt(orderPieces(o)) + ' parça';
+    document.getElementById('queueTotal').textContent = fmt2(o.total) + ' ₺ · ' + fmt(orderPieces(o)) + ' koli';
     document.getElementById('queueBarFill').style.width = (queueIdx / queue.length * 100) + '%';
     msg.textContent = '';
   }
@@ -11138,10 +11144,11 @@ ${dokum ? `<section class="section"><h2>Günlük döküm</h2><table class="detai
   const $ = id => document.getElementById(id); if (!$('kdvShow')) return;
   const get = () => { try{ return JSON.parse(localStorage.getItem('siparis_kdv') || '{}') || {}; }catch(e){ return {}; } };
   const put = c => { try{ localStorage.setItem('siparis_kdv', JSON.stringify(c)); }catch(e){} };
-  const load = () => { const c = get(); $('kdvShow').checked = c.show === true; $('kdvDef').value = String(c.def == null ? 1 : c.def); };
+  const load = () => { const c = get(); $('kdvShow').checked = c.show === true; $('kdvDef').value = String(c.def == null ? 1 : c.def); let bf = true; try{ bf = localStorage.getItem('siparis_fis_birim') !== '0'; }catch(e){} $('fisBirim').checked = bf; };
   load();
   const ok = t => { const el = $('kdvStatus'); el.textContent = t; el.style.color = 'var(--green)'; };
   $('kdvShow').addEventListener('change', e => { const c = get(); c.show = e.target.checked; put(c); ok(e.target.checked ? '✓ Fişte KDV dökümü gösterilecek.' : '✓ Fişte KDV dökümü gösterilmeyecek.'); });
+  $('fisBirim').addEventListener('change', e => { try{ localStorage.setItem('siparis_fis_birim', e.target.checked ? '1' : '0'); }catch(_){} ok(e.target.checked ? '✓ Fişte birim fiyat gösterilecek.' : '✓ Fişte birim fiyat gösterilmeyecek; adet ve toplam görünür.'); });
   $('kdvDef').addEventListener('change', e => { const c = get(); c.def = Number(e.target.value); put(c); ok('✓ Varsayılan KDV oranı %' + e.target.value); });
   document.querySelectorAll('.tab-btn[data-tab="ayarlar"]').forEach(b => b.addEventListener('click', load));
 })();
