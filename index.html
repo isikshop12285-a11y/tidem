@@ -688,15 +688,42 @@
   .ia-sum>div{flex:1;min-width:0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:.64rem;font-weight:800;letter-spacing:.1em}
   .ia-sum b{display:block;margin-top:3px;font-family:var(--font-display);font-size:1.25rem;font-weight:900;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
   .ia-sum .r b{color:#FCA5A5}.ia-sum .g b{color:#86EFAC}
-  #iadeRows{display:flex;flex-direction:column;gap:7px}
-  #panel-iade .ia-row{padding:0;border:1px solid #E2E8F0;border-radius:14px;background:#fff;overflow:hidden;box-shadow:none}
-  .ia-sumrow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
-  .ia-nm{flex:1;min-width:0}.ia-nm b{display:block;font-size:.92rem;font-weight:800;color:#0F172A;word-break:break-word}.ia-nm small{font-size:.76rem;font-weight:700;color:#64748B}
-  .ia-am{font-family:var(--font-display);font-size:1.05rem;font-weight:900;color:#B91C1C;white-space:nowrap}
-  .ia-sumrow i{font-style:normal;font-weight:900;color:#CBD5E1;transition:transform .15s}
-  .ia-ed{display:none;padding:0 12px 12px;border-top:1px dashed #E2E8F0}
-  .ia-row.open .ia-ed{display:block}.ia-row.open .ia-sumrow i{transform:rotate(90deg)}.ia-row.open{border-color:#C8202F !important}
-  #panel-iade .ia-ed .row-top{margin-top:10px}
+  #panel-iade,#panel-iade input,#panel-iade button,#panel-iade label{text-transform:uppercase}
+  #panel-iade input[type=date]{text-transform:none}
+  #panel-iade .ia-sum b.empty{font-family:var(--font-body);font-size:.82rem;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.6);padding-top:5px}
+  #iadeRows{display:flex;flex-direction:column;gap:8px}
+  #panel-iade .ia-row{padding:0 !important;border:1px solid #E2E8F0 !important;border-radius:16px !important;background:#fff !important;overflow:hidden;box-shadow:0 1px 2px rgba(20,33,63,.05) !important}
+  #panel-iade .ia-row.open{border:1.5px solid #C8202F !important;box-shadow:0 10px 22px rgba(200,32,47,.10) !important}
+  .ia-sumrow{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:10px 14px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .ia-row.open .ia-sumrow{display:none}
+  .ia-nm{flex:1;min-width:0}.ia-nm b{display:block;font-size:.9rem;font-weight:800;letter-spacing:.02em;color:#0F172A;word-break:break-word}.ia-nm small{display:block;margin-top:2px;font-size:.74rem;font-weight:700;color:#64748B}
+  .ia-am{font-family:var(--font-display);font-size:1.08rem;font-weight:900;color:#B91C1C;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ia-sumrow i{font-style:normal;font-size:1.1rem;font-weight:900;color:#CBD5E1}
+  .ia-ed{display:none;padding:12px 14px 14px}.ia-row.open .ia-ed{display:block}
+  .ia-edh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .ia-no{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:#C8202F}
+  #panel-iade .ia-ed .row-del{width:auto !important;height:30px !important;padding:0 12px !important;border:0;border-radius:9px !important;background:#FEF2F2 !important;color:#B91C1C !important;font:inherit;font-size:.72rem !important;font-weight:900;letter-spacing:.08em;cursor:pointer}
+  html body #panel-iade .ia-ed .row-name{display:block;width:100%;min-height:50px;margin:0;padding:0 14px !important;border:1.5px solid #DDE3EC !important;border-radius:13px !important;background:#F8FAFC !important;font:inherit;font-size:1rem;font-weight:800;letter-spacing:.02em;color:#0F172A}
+  html body #panel-iade .ia-ed .row-name::placeholder{color:#94A3B8;font-weight:600}
+  .ia-g{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
+  .ia-f label{display:block;margin:0 0 5px 2px;font-size:.62rem;font-weight:900;letter-spacing:.12em;color:#64748B}
+  .ia-step{display:flex;align-items:stretch;height:50px;border:1.5px solid #DDE3EC;border-radius:13px;overflow:hidden;background:#fff}
+  .ia-step button{flex:none;width:44px;border:0;background:#F1F5F9;color:#0F172A;font:inherit;font-size:1.3rem;font-weight:900;cursor:pointer}
+  .ia-step button:active{background:#E2E8F0}
+  html body #panel-iade .ia-step input{flex:1;min-width:0;width:100%;height:100%;min-height:0;margin:0;padding:0 4px !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;text-align:center;font:inherit;font-size:1.1rem;font-weight:900;color:#0F172A}
+  html body #panel-iade .ia-f > input{width:100%;height:50px;min-height:50px;margin:0;padding:0 12px !important;border-radius:13px !important;text-align:center;font:inherit;font-size:1.1rem;font-weight:900;color:#0F172A}
+  .ia-ft{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed #E2E8F0}
+  .ia-ft div{flex:1}.ia-ft span{display:block;font-size:.62rem;font-weight:900;letter-spacing:.12em;color:#64748B}
+  #panel-iade .ia-ft .tutar-box{display:block;padding:0;border:0;background:none;font-family:var(--font-display);font-size:1.3rem;font-weight:900;color:#B91C1C;text-align:left}
+  .ia-ok{flex:none;height:44px;padding:0 18px;border:0;border-radius:12px;background:#1E293B;color:#fff;font:inherit;font-size:.86rem;font-weight:900;letter-spacing:.04em;cursor:pointer}
+  html[data-theme="dark"] #panel-iade .ia-row{background:#1C2A4F !important;border-color:#2E4070 !important}
+  html[data-theme="dark"] #panel-iade .ia-row.open{border-color:#F87171 !important}
+  html[data-theme="dark"] html body #panel-iade .ia-ed .row-name,html[data-theme="dark"] body #panel-iade .ia-ed .row-name{background:#16224A !important;border-color:#33467A !important;color:#F1F5F9}
+  html[data-theme="dark"] .ia-step{background:#16224A;border-color:#33467A}html[data-theme="dark"] .ia-step button{background:#24345E;color:#F1F5F9}
+  html[data-theme="dark"] body #panel-iade .ia-step input,html[data-theme="dark"] body #panel-iade .ia-f > input{color:#F1F5F9}html[data-theme="dark"] body #panel-iade .ia-f > input{background:#16224A !important;border-color:#33467A !important}
+  html[data-theme="dark"] .ia-ft{border-top-color:#2E4070}html[data-theme="dark"] #panel-iade .ia-ft .tutar-box{color:#FCA5A5}
+  html[data-theme="dark"] .ia-ok{background:#F1F5F9;color:#0F172A}html[data-theme="dark"] .ia-f label,html[data-theme="dark"] .ia-ft span{color:#A9B6CF}
+  html[data-theme="dark"] #panel-iade .ia-ed .row-del{background:#4A1D24 !important;color:#FCA5A5 !important}
   .ia-add{display:block;width:100%;margin-top:8px;padding:12px;border:1.5px dashed #CBD5E1;border-radius:14px;background:transparent;color:#475569;font:inherit;font-weight:800;font-size:.88rem;cursor:pointer}
   .ia-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .ia-ways button{padding:11px 4px;border:1px solid #E2E8F0;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
@@ -708,9 +735,9 @@
   .ia-btns button{min-height:50px;border-radius:14px;font:inherit;font-weight:900;font-size:.95rem;cursor:pointer}
   .ia-clear{border:1px solid #E2E8F0;background:#fff;color:#0F172A}.ia-save{border:0;background:#C8202F;color:#fff;box-shadow:0 8px 18px rgba(200,32,47,.25)}
   .ia-hist{margin-top:8px}
-  html[data-theme="dark"] #panel-iade .ia-row,html[data-theme="dark"] .ia-ways button,html[data-theme="dark"] .ia-clear{background:#1C2A4F;border-color:#2E4070;color:#F1F5F9}
+  html[data-theme="dark"] .ia-ways button,html[data-theme="dark"] .ia-clear{background:#1C2A4F;border-color:#2E4070;color:#F1F5F9}
   html[data-theme="dark"] .ia-nm b{color:#F1F5F9}html[data-theme="dark"] .ia-nm small,html[data-theme="dark"] #panel-iade .type-hint{color:#A9B6CF}
-  html[data-theme="dark"] .ia-am{color:#FCA5A5}html[data-theme="dark"] .ia-ed{border-top-color:#2E4070}
+  html[data-theme="dark"] .ia-am{color:#FCA5A5}
   html[data-theme="dark"] .ia-ways button.active-account,html[data-theme="dark"] .ia-ways button.active-return{background:#F1F5F9;border-color:#F1F5F9;color:#0F172A}
   html[data-theme="dark"] .ia-add{border-color:#3A4C7E;color:#DCE4F5}
   .rp-list{margin:4px 0 14px;padding:6px 14px 14px;border-radius:18px;background:var(--oc);border:2px solid #16A34A;animation:rpIn .18s ease-out}
@@ -3013,7 +3040,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 155 · 18.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 156 · 18.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3447,7 +3474,7 @@
       <div class="ia-r1"><h2>İade</h2><input type="date" id="iadeDate" aria-label="İade tarihi"></div>
       <input id="iadeCustomer" list="customerList" placeholder="👤 İade eden müşteri" autocomplete="off" aria-label="Müşteri">
       <div class="balance-hint" id="iadeBalanceHint"></div>
-      <div class="ia-sum"><div class="r">İADE TOPLAMI<b><span id="iadeTotal">0</span> ₺</b></div><div class="g" id="iadeCariBox"><span id="iadeCariLbl">CARİ</span><b id="iadeCariVal">—</b></div></div>
+      <div class="ia-sum"><div class="r">İADE TOPLAMI<b><span id="iadeTotal">0</span> ₺</b></div><div class="g" id="iadeCariBox"><span id="iadeCariLbl">CARİ</span><b id="iadeCariVal" class="empty">Müşteri seçin</b></div></div>
     </section>
     <div class="g2-sec">ÜRÜNLER</div>
     <div class="rows" id="iadeRows"></div>
@@ -4009,7 +4036,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 155 · 18.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 156 · 18.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -9395,7 +9422,8 @@
   function iadeCariInfo(total){
     const lbl = document.getElementById('iadeCariLbl'), val = document.getElementById('iadeCariVal'); if (!lbl || !val) return;
     const c = storedMatch(getCustomers(), iadeCustomer.value || '');
-    if (!c){ lbl.textContent = 'CARİ'; val.textContent = '—'; return; }
+    val.classList.toggle('empty', !c);
+    if (!c){ lbl.textContent = 'CARİ'; val.textContent = 'Müşteri seçin'; return; }
     const bal = balanceFor(c), acc = typeof iadeType === 'undefined' || iadeType === 'account';
     lbl.textContent = acc && total > 0 ? 'YENİ CARİ' : 'CARİ BORÇ';
     val.textContent = fmt(acc ? bal - total : bal) + ' ₺';
@@ -9404,17 +9432,15 @@
     const card = document.createElement('div');
     card.className = 'row-card ia-row';
     card.innerHTML = `
-      <button type="button" class="ia-sumrow"><span class="ia-nm"><b>Ürün seçin</b><small>Dokunup düzenleyin</small></span><span class="ia-am">0</span><i>›</i></button>
+      <button type="button" class="ia-sumrow"><span class="ia-nm"><b>Ürün seçin</b><small>—</small></span><span class="ia-am">0</span><i>›</i></button>
       <div class="ia-ed">
-      <div class="row-top">
-        <input class="row-name" list="productList" value="${escAttr(name)}" placeholder="Ürün adı">
-        <button class="row-del" title="Satırı sil">✕</button>
-      </div>
-      <div class="row-grid">
-        <div class="sub"><label>Adet</label><input class="row-adet" type="number" inputmode="decimal" min="0" step="1" value="${adet ?? ''}" placeholder="0"></div>
-        <div class="sub"><label>Birim fiyat</label><input class="row-fiyat" type="number" inputmode="decimal" min="0" step="0.01" value="${fiyat ?? ''}" placeholder="0"></div>
-        <div class="sub"><label>Tutar</label><div class="tutar-box">0</div></div>
-      </div>
+        <div class="ia-edh"><span class="ia-no">Ürün</span><button type="button" class="row-del">Sil</button></div>
+        <input class="row-name" list="productList" value="${escAttr(name)}" placeholder="Ürün adı yazın" autocomplete="off">
+        <div class="ia-g">
+          <div class="ia-f"><label>Adet</label><div class="ia-step"><button type="button" data-st="-1" aria-label="Azalt">−</button><input class="row-adet" type="number" inputmode="decimal" min="0" step="1" value="${adet ?? ''}" placeholder="0"><button type="button" data-st="1" aria-label="Artır">+</button></div></div>
+          <div class="ia-f"><label>Birim fiyat ₺</label><input class="row-fiyat" type="number" inputmode="decimal" min="0" step="0.01" value="${fiyat ?? ''}" placeholder="0"></div>
+        </div>
+        <div class="ia-ft"><div><span>Satır tutarı</span><b class="tutar-box">0</b></div><button type="button" class="ia-ok">Tamam ✓</button></div>
       </div>
     `;
     iadeRowsEl.querySelectorAll('.ia-row.open').forEach(c => { if (c.querySelector('.row-name').value.trim()) c.classList.remove('open'); });
@@ -9429,11 +9455,15 @@
       const a = parseFloat(adetInput.value) || 0, f = parseFloat(fiyatInput.value) || 0;
       tutarBox.textContent = fmt(a * f);
       sNm.textContent = nameInput.value.trim() || 'Ürün seçin';
-      sSub.textContent = a || f ? `${fmt(a)} × ${fmt(f)} ₺` : 'Dokunup düzenleyin';
+      sSub.textContent = a || f ? `${fmt(a)} × ${fmt(f)} ₺` : 'Adet ve fiyat girin';
       sAm.textContent = fmt(a * f);
       updateIadeTotal();
     }
-    card.querySelector('.ia-sumrow').addEventListener('click', () => { const o = !card.classList.contains('open'); card.classList.toggle('open', o); if (o) setTimeout(() => nameInput.focus(), 30); });
+    const numberRows = () => iadeRowsEl.querySelectorAll('.ia-row').forEach((c, i) => { const n = c.querySelector('.ia-no'); if (n) n.textContent = (i + 1) + '. ürün'; });
+    card.querySelector('.ia-sumrow').addEventListener('click', () => { iadeRowsEl.querySelectorAll('.ia-row.open').forEach(c => { if (c !== card && c.querySelector('.row-name').value.trim()) c.classList.remove('open'); }); card.classList.add('open'); setTimeout(() => nameInput.focus(), 30); });
+    card.querySelector('.ia-ok').addEventListener('click', () => { if (!nameInput.value.trim()){ nameInput.focus(); return; } card.classList.remove('open'); });
+    card.querySelectorAll('[data-st]').forEach(btn => btn.addEventListener('click', () => { adetInput.value = Math.max(0, (parseFloat(adetInput.value) || 0) + Number(btn.dataset.st)) || ''; recalc(); }));
+    numberRows();
     nameInput.addEventListener('input', () => { sNm.textContent = nameInput.value.trim() || 'Ürün seçin'; });
     nameInput.addEventListener('blur', () => {
       const v = nameInput.value.trim();
@@ -9447,7 +9477,7 @@
     });
     adetInput.addEventListener('input', recalc);
     fiyatInput.addEventListener('input', recalc);
-    card.querySelector('.row-del').addEventListener('click', () => { card.remove(); updateIadeTotal(); });
+    card.querySelector('.row-del').addEventListener('click', () => { card.remove(); if (!iadeRowsEl.querySelector('.ia-row')) makeIadeRow('', '', ''); numberRows(); updateIadeTotal(); });
     recalc();
     return card;
   }
