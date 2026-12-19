@@ -3043,7 +3043,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 160 · 18.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 161 · 19.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -4040,7 +4040,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 160 · 18.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 161 · 19.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -6474,7 +6474,7 @@
       return GROUP_TEXT[(idx >= 0 ? idx : groupsOrder.length) % GROUP_TEXT.length];
     }
     const KDV_ON = kdvCfg().show;   // KDV sütunu sadece Ayarlar'da "KDV dökümünü göster" işaretliyse
-    const AF_ON = fisAdetOn() && items.some(p => koliIciFor(p.name || ''));
+    const AF_ON = fisAdetOn() && products.some(p => koliIciFor(p.name || ''));
     document.querySelectorAll('.print-table thead th.r-kdv').forEach(th => { th.hidden = !KDV_ON; });
     document.querySelectorAll('.print-table thead th.r-af').forEach(th => { th.hidden = !AF_ON; });
     function plainRow(p){
