@@ -740,6 +740,36 @@
   html[data-theme="dark"] .ia-am{color:#FCA5A5}
   html[data-theme="dark"] .ia-ways button.active-account,html[data-theme="dark"] .ia-ways button.active-return{background:#F1F5F9;border-color:#F1F5F9;color:#0F172A}
   html[data-theme="dark"] .ia-add{border-color:#3A4C7E;color:#DCE4F5}
+  /* ===== Müşteri birleştir ===== */
+  .mg-card .mg-p{margin:0 16px 10px;font-size:.8rem;font-weight:600;color:#64748B;line-height:1.4}
+  .mg-keep{margin:0 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#1E293B,#0B1220);color:#fff}
+  .mg-keep span{display:block;font-size:.62rem;font-weight:900;letter-spacing:.14em;opacity:.7}
+  .mg-keep b{display:block;margin:3px 0 2px;font-family:var(--font-display);font-size:.98rem;font-weight:900;text-transform:uppercase;line-height:1.25;overflow-wrap:anywhere}
+  .mg-keep small{font-size:.76rem;font-weight:800;color:#FCA5A5}
+  .mg-arr{display:flex;align-items:center;gap:8px;margin:10px 16px 8px;color:#C8202F;font-size:.66rem;font-weight:900;letter-spacing:.12em}
+  .mg-arr i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#FEF2F2;display:grid;place-items:center;font-size:.9rem}
+  #mergePick,#mergeChosen{margin:0 12px}#mergePick[hidden],#mergeChosen[hidden],.mg-sum[hidden]{display:none !important}
+  html body .mg-card .mg-in{width:100%;min-height:46px;margin:0;padding:0 12px !important;font:inherit;font-size:.92rem;font-weight:700}
+  .mg-list{max-height:360px;overflow:auto;margin-top:4px;-webkit-overflow-scrolling:touch}
+  .mg-sec{margin:12px 4px 6px;font-size:.62rem;font-weight:900;letter-spacing:.14em;color:#64748B}
+  .mg-empty{padding:8px 4px;font-size:.78rem;font-weight:700;color:#94A3B8}
+  .mg-r{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:10px 12px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#0F172A;font:inherit;text-align:left;cursor:pointer}
+  .mg-r > span:not(.mg-pill){flex:1;min-width:0}.mg-r b{display:block;font-size:.8rem;font-weight:800;text-transform:uppercase;line-height:1.25;overflow-wrap:anywhere}.mg-r small{display:block;font-size:.7rem;font-weight:700;color:#64748B;margin-top:1px}
+  .mg-r i{flex:none;width:22px;height:22px;border-radius:50%;background:#C8202F;color:#fff;display:grid;place-items:center;font-style:normal;font-size:.75rem;font-weight:900}
+  .mg-r.sim{border-color:#FCD34D;background:#FFFBEB}.mg-r.on{border:2px solid #C8202F;background:#FEF2F2}
+  .mg-pill{flex:none;padding:4px 8px;border-radius:99px;background:#FEF2F2;color:#B91C1C;font-size:.68rem;font-weight:900;white-space:nowrap}.mg-pill.z{background:#F1F5F9;color:#64748B}.mg-pill.g{background:#DCFCE7;color:#166534}
+  .mg-sum{margin:12px;padding:12px;border:1px dashed #CBD5E1;border-radius:14px;background:#F8FAFC}
+  .mg-sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:.78rem;font-weight:700;color:#334155}.mg-sum div b{color:#0F172A;text-align:right}
+  .mg-sum .t{margin-top:5px;padding-top:7px;border-top:1px solid #E2E8F0;font-size:.88rem}.mg-sum .t b{color:#B91C1C}.mg-sum .t b.g{color:#166534}
+  .mg-sum p{margin:8px 0 0;font-size:.72rem;font-weight:700;color:#9A3412;line-height:1.4}
+  .mg-btn{display:block;width:calc(100% - 24px);margin:4px 12px 14px;padding:14px;border:0;border-radius:14px;background:#C8202F;color:#fff;font:inherit;font-weight:900;font-size:.9rem;letter-spacing:.04em;cursor:pointer}
+  .mg-btn:disabled{background:#E2E8F0;color:#94A3B8;cursor:default}.mg-btn.arm{background:#7F1D1D}
+  .mg-card .status-msg{margin:0 12px}
+  html[data-theme="dark"] .mg-r{background:#1C2A4F;border-color:#2E4070;color:#F1F5F9}html[data-theme="dark"] .mg-r small,html[data-theme="dark"] .mg-card .mg-p,html[data-theme="dark"] .mg-sec{color:#A9B6CF}
+  html[data-theme="dark"] .mg-r.sim{background:#3A3216;border-color:#8A6D1E}html[data-theme="dark"] .mg-r.on{background:#3B1A22;border-color:#F87171}
+  html[data-theme="dark"] .mg-sum{background:#16224A;border-color:#33467A}html[data-theme="dark"] .mg-sum div{color:#CBD5E1}html[data-theme="dark"] .mg-sum div b{color:#F1F5F9}html[data-theme="dark"] .mg-sum .t b{color:#FCA5A5}
+  html[data-theme="dark"] .mg-btn:disabled{background:#24345E;color:#7B8AAE}
+  html[data-theme="dark"] .mg-pill{background:#4A1D24;color:#FCA5A5}html[data-theme="dark"] .mg-pill.z{background:#24345E;color:#A9B6CF}html[data-theme="dark"] .mg-pill.g{background:#14532D;color:#86EFAC}html[data-theme="dark"] .mg-sum p{color:#FDBA74}html[data-theme="dark"] .mg-arr i{background:#4A1D24}
   .rp-list{margin:4px 0 14px;padding:6px 14px 14px;border-radius:18px;background:var(--oc);border:2px solid #16A34A;animation:rpIn .18s ease-out}
   .rp-list.card{border-color:#2563EB}.rp-list.eft{border-color:#7C3AED}
   @keyframes rpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -786,7 +816,30 @@
   @media print{#lockScreen{display:none!important}}
   @media print{body.stmt-print #printReceipt{display:none!important}body:not(.stmt-print) #printStatement{display:none!important}}
   #printStatement{display:none}
-  .stmt-table td.neg{color:#0a7a3b}.stmt-table .stmt-sub{display:block;font-size:9px;font-weight:600;color:#666;margin-top:2px}.stmt-sum{padding:12px 6px;border-top:2px solid #111;font-size:13px;font-weight:800}.stmt-sum div{display:flex;justify-content:space-between;padding:3px 0}.stmt-sum .grand{border-top:1.5px solid #111;margin-top:5px;padding-top:7px;font-size:15px}
+  .stmt-table td.neg{color:#0a7a3b}
+  /* Cari hesap hareketleri: telefonda taşmasın (sabit sütunlar, işlem metni sarılır) */
+  #printStatement .stmt-table,.preview-paper .stmt-table{table-layout:fixed !important;width:100% !important}
+  .is-stmt .print-title,#printStatement .print-title{white-space:normal !important;letter-spacing:.08em !important;font-size:clamp(15px,4.8vw,22px) !important;line-height:1.25 !important;text-align:center;max-width:100%}
+  .is-stmt .print-head,.is-stmt .print-brand{min-width:0 !important;max-width:100%}
+  .preview-toolbar{box-sizing:border-box}
+  #cariDetailView .btn{box-sizing:border-box}
+  #cariDetailView .cari-acc > .btn[style*="width:100%"]{width:calc(100% - 32px) !important;margin-left:16px !important;margin-right:16px !important}
+  .stmt-table col.c-d{width:24%}.stmt-table col.c-a{width:21%}.stmt-table col.c-b{width:21%}
+  #printStatement .stmt-table th,.preview-paper .stmt-table th,#printStatement .stmt-table td,.preview-paper .stmt-table td{width:auto !important;white-space:normal !important;overflow-wrap:anywhere;padding:8px 6px !important;vertical-align:middle}
+  #printStatement .stmt-table th,.preview-paper .stmt-table th{font-size:9.5px !important;letter-spacing:.04em !important}
+  #printStatement .stmt-table td,.preview-paper .stmt-table td{font-size:11px !important}
+  #printStatement .stmt-table td:nth-child(1),.preview-paper .stmt-table td:nth-child(1){text-align:left !important;font-size:10.5px !important;letter-spacing:-.01em}
+  #printStatement .stmt-table th:nth-child(2),.preview-paper .stmt-table th:nth-child(2),#printStatement .stmt-table td:nth-child(2),.preview-paper .stmt-table td:nth-child(2){text-align:left !important;line-height:1.3}
+  #printStatement .stmt-table th:nth-child(n+3),.preview-paper .stmt-table th:nth-child(n+3),#printStatement .stmt-table td:nth-child(n+3),.preview-paper .stmt-table td:nth-child(n+3){text-align:right !important}
+  .preview-paper .stmt-table td.neg{color:#0a7a3b !important}
+  .preview-paper .stmt-table .stmt-sub{font-size:9px !important;margin-top:3px}
+  @media (max-width:560px){
+    .preview-overlay{padding:0 0 24px !important}
+    .preview-paper{padding:18px 14px !important;border-radius:0}
+    .preview-toolbar{position:sticky;top:0;z-index:2;width:100% !important;margin:0 0 10px !important;padding:10px 12px;background:#0F172A;flex-wrap:wrap;justify-content:flex-end}
+    .preview-toolbar #closePreviewBtn{margin-right:auto;background:rgba(255,255,255,.12)}
+  }
+.stmt-table .stmt-sub{display:block;font-size:9px;font-weight:600;color:#666;margin-top:2px}.stmt-sum{padding:12px 6px;border-top:2px solid #111;font-size:13px;font-weight:800}.stmt-sum div{display:flex;justify-content:space-between;padding:3px 0}.stmt-sum .grand{border-top:1.5px solid #111;margin-top:5px;padding-top:7px;font-size:15px}
   /* Yeni: WhatsApp, cari detay */
   .actions{flex-wrap:wrap}
   .btn-whatsapp{flex:1 1 100%;background:#1FA855;color:#fff;box-shadow:0 3px 8px rgba(31,168,85,.28)}
@@ -3043,7 +3096,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 161 · 19.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 163 · 23.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3663,12 +3716,15 @@
         <div class="status-msg" id="cariPhoneStatus"></div>
       </details>
 
-      <details class="definition-card cari-acc"><summary>Aynı kişiyi birleştir<i>▾</i></summary>
-        <p>Bu kişi listede başka bir isimle de kayıtlıysa seçin. Seçtiğiniz kaydın tüm sipariş, tahsilat, iade ve borçları <b id="mergeKeepName"></b> hesabına taşınır; eski isim silinir.</p>
-        <div class="field"><label for="mergeSource">Birleştirilecek diğer kayıt</label><select id="mergeSource"></select></div>
-        <div class="type-hint" id="mergePreview" style="margin:8px 0;"></div>
+      <details class="definition-card cari-acc mg-card" id="mergeCard"><summary>Müşteri birleştir<i>▾</i></summary>
+        <p class="mg-p">Aynı müşteri iki farklı isimle kaydedildiyse ikisini tek hesapta toplayın.</p>
+        <div class="mg-keep"><span>KALACAK HESAP</span><b id="mergeKeepName"></b><small id="mergeKeepInfo"></small></div>
+        <div class="mg-arr"><i>↑</i>BUNA TAŞINACAK KAYIT</div>
+        <div id="mergePick"><input id="mergeSearch" class="mg-in" placeholder="🔍 Müşteri ara…" autocomplete="off"><div id="mergeList" class="mg-list"></div></div>
+        <div id="mergeChosen" hidden></div>
+        <div class="mg-sum" id="mergePreview" hidden></div>
         <div class="status-msg" id="mergeStatus"></div>
-        <button class="btn btn-secondary" id="mergeBtn" style="width:100%;" disabled>Birleştir</button>
+        <button type="button" class="mg-btn" id="mergeBtn" disabled>Birleştirilecek kaydı seçin</button>
       </details>
 
       <div class="history"><h2>Hesap hareketleri</h2><div id="cariMovements"></div></div>
@@ -4040,7 +4096,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 161 · 19.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 163 · 23.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -5168,7 +5224,7 @@
 </div></div>
 <div class="preview-overlay" id="previewOverlay" role="dialog" aria-modal="true" aria-label="Fiş önizleme">
   <div class="preview-toolbar">
-    <button type="button" id="closePreviewBtn">Kapat</button>
+    <button type="button" id="closePreviewBtn">← Geri</button>
     <button type="button" class="preview-wa" id="previewWaBtn" aria-label="WhatsApp'tan gönder"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>
     <button type="button" class="preview-pdf" id="previewPdfBtn">PDF</button>
     <button type="button" class="preview-print" id="previewPrintBtn">Yazdır</button>
@@ -9875,7 +9931,7 @@
       : '<tr><td colspan="4" style="text-align:center;color:#666">Bu müşteri için cari hareketi yok.</td></tr>';
     return `<div class="print-head"><div class="print-brand">${logoSrc ? `<img class="print-logo" src="${escAttr(logoSrc)}" alt="">` : `<div class="print-company">${escHtml(company)}</div>`}<div class="print-title">CARİ HESAP HAREKETLERİ</div></div><div class="print-date"><b>Tarih</b><br>${escHtml(dateDisplay(todayStr()))}</div></div>
       <div class="print-meta"><div><b>Müşteri</b><span class="print-customer">${escHtml(name)}</span></div></div>
-      <table class="print-table stmt-table"><thead><tr><th>Tarih</th><th>İşlem</th><th>Tutar</th><th>Bakiye</th></tr></thead><tbody>${body}</tbody></table>
+      <table class="print-table stmt-table"><colgroup><col class="c-d"><col><col class="c-a"><col class="c-b"></colgroup><thead><tr><th>Tarih</th><th>İşlem</th><th>Tutar</th><th>Bakiye</th></tr></thead><tbody>${body}</tbody></table>
       <div class="stmt-sum">${[['Eski borçlar', sum('debt'), '+'], ['Cari hesaba yazılan siparişler', sum('order'), '+'], ['Tahsilatlar', sum('pay'), '−'], ['İadeler', sum('ret'), '−']].filter(r => r[1]).map(r => `<div><span>${r[0]}</span><span>${r[2]} ${fmt(r[1])}</span></div>`).join('')}<div class="grand"><span>KALAN BAKİYE</span><span>${lb.text}${bal > 0.004 || bal < -0.004 ? ' ₺ ' + lb.tag : ''}</span></div></div>`;
   }
   document.getElementById('cariStatementBtn').addEventListener('click', () => {
@@ -9883,7 +9939,7 @@
     const html = buildStatementHtml(currentCari);
     document.getElementById('printStatement').innerHTML = html;
     statementMode = true; previewOrder = null; { const pb = document.getElementById('previewPdfBtn'); if (pb) pb.style.display = 'none'; }
-    previewPaper.innerHTML = '<div class="print-receipt">' + html + '</div>';
+    previewPaper.innerHTML = '<div class="print-receipt is-stmt">' + html + '</div>';
     document.getElementById('previewWaBtn').style.display = '';
     document.getElementById('previewStatus').textContent = '';
     previewOverlay.classList.add('open');
@@ -9992,6 +10048,36 @@
     window.open(base + '?text=' + encodeURIComponent('Cari hesap hareketleriniz ektedir.'), '_blank');
     say(`Görsel indirildi${files.length > 1 ? ' (' + files.length + ' sayfa)' : ''}${copied ? ' ve panoya kopyalandı' : ''}. WhatsApp'ta ${copied ? 'yapıştırın (Ctrl+V) veya ' : ''}ataçtan seçip gönderin.`);
   }
+  // ===== Telefonun "geri" tuşu: önce açık pencereyi (fiş, arama, alt pencere) ya da cari sayfasını kapatır =====
+  const NAV = { skip:false, t:0 };
+  function navTop(){
+    if (document.getElementById('ugSheet')) return 'sheet';
+    if (previewOverlay.classList.contains('open')) return 'preview';
+    if (msOverlay.classList.contains('open')) return 'search';
+    if (document.getElementById('panel-cari').classList.contains('active') && (!cariDetailView.hidden || !cariGroupView.hidden)) return 'cari';
+    return '';
+  }
+  function navSync(){
+    const open = navTop(), guard = !!(history.state && history.state.td);
+    try{
+      if (open && !guard) history.pushState({ td:1 }, '');
+      else if (!open && guard){ NAV.skip = true; history.back(); }
+    }catch(e){}
+  }
+  window.addEventListener('popstate', () => {
+    if (NAV.skip){ NAV.skip = false; return; }
+    const t = navTop(); if (!t) return;
+    if (t === 'sheet') ugClose();
+    else if (t === 'preview') closePreview();
+    else if (t === 'search') closeMegaSearch();
+    else if (!cariDetailView.hidden) document.getElementById('cariBack').click();
+    else document.getElementById('cariGroupBack').click();
+    if (navTop()){ try{ history.pushState({ td:1 }, ''); }catch(e){} }
+  });
+  { const sch = () => { clearTimeout(NAV.t); NAV.t = setTimeout(navSync, 60); };
+    const mo = new MutationObserver(sch);
+    [previewOverlay, msOverlay, cariDetailView, cariGroupView, document.getElementById('panel-cari')].forEach(el => el && mo.observe(el, { attributes:true, attributeFilter:['class','hidden'] }));
+    mo.observe(document.body, { childList:true }); }
   document.getElementById('cariBack').addEventListener('click', () => {
     const P = currentCari && (parentOf(currentCari) || (branchesOf(currentCari).length ? currentCari : ''));
     if (P) return openCariGroup(P);
@@ -10062,38 +10148,62 @@
   ['manageCustomerSort','manageCustomerGroupFilter'].forEach(id => document.getElementById(id).addEventListener('change', renderDefinitions));
 
   // ===== Aynı kişiyi birleştir =====
-  const mergeSource = document.getElementById('mergeSource');
   const mergeBtn = document.getElementById('mergeBtn');
   const mergePreview = document.getElementById('mergePreview');
-  let mergePending = false, mergeTimer = null;
-  function resetMergeBtn(){ clearTimeout(mergeTimer); mergePending = false; mergeBtn.textContent = 'Birleştir'; }
-  function movementCount(name){
-    const k = foldText(name);
-    return getOrders().filter(o => foldText(o.customer) === k).length
-      + getTahsilat().filter(t => foldText(t.customer) === k).length
-      + getReturns().filter(r => foldText(r.customer) === k).length
-      + getDebts().filter(d => foldText(d.customer) === k).length
-      + getCab().filter(c => foldText(c.customer) === k).length;
+  const mergeSearch = document.getElementById('mergeSearch'), mergeList = document.getElementById('mergeList'), mergeChosen = document.getElementById('mergeChosen');
+  let mergePending = false, mergeTimer = null, mergeSel = '';
+  function resetMergeBtn(){ clearTimeout(mergeTimer); mergePending = false; mergeBtn.classList.remove('arm'); mergeBtn.textContent = mergeSel ? 'BİRLEŞTİR' : 'Birleştirilecek kaydı seçin'; mergeBtn.disabled = !mergeSel; }
+  function moveParts(name){
+    const k = foldText(name), f = a => a.filter(x => foldText(x.customer) === k).length;
+    return { o:f(getOrders()), t:f(getTahsilat()), r:f(getReturns()), d:f(getDebts()), c:f(getCab()) };
+  }
+  function movementCount(name){ const m = moveParts(name); return m.o + m.t + m.r + m.d + m.c; }
+  // benzerlik: ortak kelimeler + baş harf eşleşmesi
+  function nameScore(a, b){
+    const wa = foldText(a).split(/[^a-z0-9]+/).filter(w => w.length > 1), wb = foldText(b).split(/[^a-z0-9]+/).filter(w => w.length > 1);
+    let sc = 0; wa.forEach(x => { if (wb.some(y => y === x)) sc += 2; else if (x.length > 3 && wb.some(y => y.length > 3 && (y.startsWith(x.slice(0, 4)) || x.startsWith(y.slice(0, 4))))) sc += 1; });
+    return sc;
+  }
+  const mgBal = n => { const b = balanceFor(n), l = balanceLabel(b); return Math.abs(b) > 0.004 ? `<span class="mg-pill${b < 0 ? ' g' : ''}">${l.text} ${l.tag}</span>` : '<span class="mg-pill z">bakiye yok</span>'; };
+  const mgRow = (n, cls) => `<button type="button" class="mg-r${cls ? ' ' + cls : ''}" data-mg="${escAttr(n)}"><span><b>${escHtml(n)}</b><small>${movementCount(n)} hareket</small></span>${mgBal(n)}</button>`;
+  function renderMergeList(){
+    const q = foldText(mergeSearch.value.trim());
+    const others = getCustomers().filter(n => foldText(n) !== foldText(currentCari)).sort((a, b) => foldText(a).localeCompare(foldText(b), 'tr'));
+    if (q){
+      const hits = others.filter(n => foldText(n).includes(q));
+      mergeList.innerHTML = hits.length ? `<div class="mg-sec">${hits.length} SONUÇ</div>` + hits.slice(0, 40).map(n => mgRow(n)).join('') : '<div class="mg-empty">Bu adla kayıt yok.</div>';
+      return;
+    }
+    const sim = others.map(n => [n, nameScore(currentCari, n)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+    mergeList.innerHTML = (sim.length ? '<div class="mg-sec">BENZER İSİMLER</div>' + sim.map(n => mgRow(n, 'sim')).join('') : '')
+      + `<div class="mg-sec">TÜM MÜŞTERİLER · ${others.length}</div>` + others.filter(n => !sim.includes(n)).slice(0, 25).map(n => mgRow(n)).join('')
+      + (others.length > 25 ? '<div class="mg-empty">Diğerleri için yukarıdan arayın.</div>' : '');
+  }
+  function renderMergeChoice(){
+    const has = !!mergeSel;
+    document.getElementById('mergePick').hidden = has; mergeChosen.hidden = !has; mergePreview.hidden = !has;
+    if (!has){ mergeChosen.innerHTML = ''; mergePreview.innerHTML = ''; resetMergeBtn(); return; }
+    mergeChosen.innerHTML = `<button type="button" class="mg-r on" data-mg-change><i>✓</i><span><b>${escHtml(mergeSel)}</b><small>${movementCount(mergeSel)} hareket · değiştirmek için dokunun</small></span>${mgBal(mergeSel)}</button>`;
+    const m = moveParts(mergeSel), after = balanceFor(currentCari) + balanceFor(mergeSel), al = balanceLabel(after);
+    mergePreview.innerHTML = `<div><span>Taşınacak hareket</span><b>${m.o + m.t + m.r + m.d + m.c} kayıt</b></div>`
+      + `<div><span>Sipariş · tahsilat · iade · borç</span><b>${m.o} · ${m.t} · ${m.r} · ${m.d}</b></div>`
+      + (m.c ? `<div><span>Dolap</span><b>${m.c}</b></div>` : '')
+      + `<div><span>Telefon / adres</span><b>Boşsa aktarılır</b></div>`
+      + `<div class="t"><span>Birleşik bakiye</span><b class="${after < -0.004 ? 'g' : ''}">${Math.abs(after) > 0.004 ? al.text + ' ' + al.tag : 'bakiye yok'}</b></div>`
+      + `<p>⚠ “${escHtml(mergeSel)}” ismi listeden silinir. Bu işlem geri alınamaz.</p>`;
+    resetMergeBtn();
   }
   function populateMerge(){
-    resetMergeBtn();
-    document.getElementById('mergeKeepName').textContent = '“' + currentCari + '”';
-    const others = getCustomers().filter(n => foldText(n) !== foldText(currentCari))
-      .sort((a, b) => foldText(a).localeCompare(foldText(b), 'tr'));
-    mergeSource.innerHTML = '<option value="">Kayıt seçin…</option>' + others.map(n => {
-      const b = balanceFor(n), l = balanceLabel(b);
-      return `<option value="${escAttr(n)}">${escHtml(n)} · ${b > 0.004 || b < -0.004 ? l.text + ' ' + l.tag : 'bakiye yok'}</option>`;
-    }).join('');
-    mergePreview.textContent = ''; mergeBtn.disabled = true;
+    mergeSel = ''; mergeSearch.value = '';
+    document.getElementById('mergeKeepName').textContent = currentCari;
+    const b = balanceFor(currentCari), l = balanceLabel(b);
+    document.getElementById('mergeKeepInfo').textContent = (Math.abs(b) > 0.004 ? l.text + ' ' + l.tag : 'bakiye yok') + ' · ' + movementCount(currentCari) + ' hareket';
+    document.getElementById('mergeStatus').textContent = '';
+    renderMergeList(); renderMergeChoice();
   }
-  mergeSource.addEventListener('change', () => {
-    resetMergeBtn();
-    const src = mergeSource.value;
-    mergeBtn.disabled = !src;
-    if (!src){ mergePreview.textContent = ''; return; }
-    const after = balanceLabel(balanceFor(currentCari) + balanceFor(src));
-    mergePreview.textContent = `“${src}” içindeki ${movementCount(src)} hareket “${currentCari}” hesabına geçer. Birleşik bakiye: ${after.text === '0' ? 'bakiye yok' : after.text + ' ' + after.tag}.`;
-  });
+  mergeSearch.addEventListener('input', renderMergeList);
+  mergeList.addEventListener('click', e => { const r = e.target.closest('[data-mg]'); if (!r) return; mergeSel = r.dataset.mg; renderMergeChoice(); });
+  mergeChosen.addEventListener('click', e => { if (e.target.closest('[data-mg-change]')){ mergeSel = ''; renderMergeChoice(); renderMergeList(); setTimeout(() => mergeSearch.focus(), 30); } });
   function mergeCustomers(target, source){
     const k = foldText(source);
     ['siparis_orders','siparis_tahsilat','siparis_returns','siparis_debts','siparis_cabinets'].forEach(key => {
@@ -10112,16 +10222,16 @@
     if (foldText(customerInput.value) === k) customerInput.value = target;
   }
   mergeBtn.addEventListener('click', () => {
-    const src = mergeSource.value, st = document.getElementById('mergeStatus');
+    const src = mergeSel, st = document.getElementById('mergeStatus');
     if (!src || !currentCari) return;
     if (!mergePending){
-      mergePending = true;
-      mergeBtn.textContent = 'Emin misin? Tekrar dokun';
+      mergePending = true; mergeBtn.classList.add('arm');
+      mergeBtn.textContent = 'EMİN MİSİNİZ? TEKRAR DOKUNUN';
       mergeTimer = setTimeout(resetMergeBtn, 3000);
       return;
     }
-    resetMergeBtn();
     const target = currentCari, count = movementCount(src);
+    mergeSel = ''; resetMergeBtn();
     mergeCustomers(target, src);
     document.getElementById('cariPhone').value = getCustomerPhone(target);
     renderCustomerList(); renderCari(); renderHistory(); renderTahsilatHistory(); renderIadeHistory(); checkRecall();
