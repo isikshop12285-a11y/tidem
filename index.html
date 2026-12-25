@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
 <script>try{if(sessionStorage.getItem('tidem_giris_ok')!=='1')document.documentElement.classList.add('locked');}catch(e){document.documentElement.classList.add('locked');}</script>
-<style>:root.locked,:root.locked body{background:#1A2A55 !important}:root.locked body>:not(#lockScreen):not(.tf-dlg){visibility:hidden}  .option-block[hidden]{display:none !important}
+<style>
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}:root.locked,:root.locked body{background:#1A2A55 !important}:root.locked body>:not(#lockScreen):not(.tf-dlg){visibility:hidden}  .option-block[hidden]{display:none !important}
   /* Silinenler */
   .trash-chip{display:inline-flex;align-items:center;gap:7px;margin:4px 0 10px;padding:7px 8px 7px 12px;border:0;border-radius:999px;background:linear-gradient(145deg,#4B5563,#64748B 55%,#8391A7);color:#fff;font:inherit;font-size:.68rem;font-weight:800;letter-spacing:.03em;box-shadow:0 5px 12px rgba(100,116,139,.3);cursor:pointer}
   .trash-chip[hidden]{display:none}
@@ -1700,7 +1701,16 @@
   html body .ord-card .oc-acts:has(.t-hold) .oc-btn{font-size:.53rem !important;letter-spacing:-.01em}html body .ord-card .oc-acts.hx-hold .oc-btn.t-wa span{font-size:.47rem}
   html body .ord-card .oc-acts:has(.t-hold) .oc-btn.t-wa span{font-size:.47rem}
   @media (max-width:380px){html body .ord-card .oc-acts{gap:4px !important}html body .ord-card .oc-btn{font-size:.5rem !important;letter-spacing:-.02em}html body .ord-card .oc-btn svg{width:20px;height:20px}html body .ord-card .oc-btn.t-wa span{font-size:.44rem}html body .ord-card .oc-acts.hx-hold .oc-btn{font-size:.44rem !important}html body .ord-card .oc-acts:has(.t-hold) .oc-btn{font-size:.44rem !important}html body .ord-card .oc-acts.hx-hold .oc-btn.t-wa span{font-size:.4rem}html body .ord-card .oc-acts:has(.t-hold) .oc-btn.t-wa span{font-size:.4rem}}
-  @media (max-width:370px){html body .ord-card .oc-acts.hx-hold{display:grid !important;grid-template-columns:repeat(3,1fr);gap:6px !important}html body .ord-card .oc-acts:has(.t-hold){display:grid !important;grid-template-columns:repeat(3,1fr);gap:6px !important}html body .ord-card .oc-acts.hx-hold .oc-btn{font-size:.58rem !important;letter-spacing:0}html body .ord-card .oc-acts:has(.t-hold) .oc-btn{font-size:.58rem !important;letter-spacing:0}html body .ord-card .oc-acts.hx-hold .oc-btn.t-wa span{font-size:.54rem}html body .ord-card .oc-acts:has(.t-hold) .oc-btn.t-wa span{font-size:.54rem}}
+  /* Dar ekran / büyük yazı: 6 düğme 3+3 sıra, kısa yatay hap (ikon + yazı yan yana) */
+  @media (max-width:370px){
+    html body .ord-card .oc-acts,html body .ord-card .oc-acts.hx-hold{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px !important}
+    html body .ord-card .oc-btn{flex-direction:row !important;gap:5px !important;min-height:40px !important;padding:6px 4px !important;border-radius:11px !important;font-size:.6rem !important;letter-spacing:0 !important}
+    html body .ord-card .oc-btn svg,html body .ord-card .oc-btn.t-wa .wa-ico{width:16px !important;height:16px !important;flex:none}
+    html body .ord-card .oc-btn span,html body .ord-card .oc-btn.t-wa span,html body .ord-card .oc-acts.hx-hold .oc-btn,html body .ord-card .oc-acts.hx-hold .oc-btn.t-wa span{font-size:.6rem !important;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.5 !important;padding:1px 0 !important}
+  }
+  /* katlanmış kartta düğmeler de gizli (dar ekran kuralları bunu ezmesin) */
+  html body .ord-card.folded > .oc-acts,html body .ord-card.folded > .oc-acts.hx-hold,html body .ord-card.folded > .oc-status,html body .ord-card.folded > .oc-sub{display:none !important}
+  @media (max-width:345px){html body .ord-card .oc-btn{gap:3px !important;padding:6px 2px !important}html body .ord-card .oc-btn svg,html body .ord-card .oc-btn.t-wa .wa-ico{width:14px !important;height:14px !important}html body .ord-card .oc-btn span,html body .ord-card .oc-btn.t-wa span,html body .ord-card .oc-acts.hx-hold .oc-btn,html body .ord-card .oc-acts.hx-hold .oc-btn.t-wa span{font-size:.52rem !important;letter-spacing:-.02em !important}}
   html body .ord-card .oc-btn.t-hold{--c:#D98A1C}
   html body .ord-card .oc-btn.t-del{--c:#64748B}
   html body .ord-card .oc-btn.t-del.confirming{--c:#C8202F}
@@ -3096,7 +3106,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 163 · 23.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 166 · 25.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -3326,12 +3336,23 @@
   }
   function onKey(e){ if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('back'); else if (e.key === 'Escape') press('clear'); }
   // Dokunmada anında tepki: pointerdown ile basılır; aynı tuşa hızlı basışlar çift dokunma yakınlaştırmasına takılmaz
+  // Bazı telefonlar tek dokunuşta hem pointerdown hem (detail=0) click ya da iki pointerdown gönderir → tek basış sayılır
+  var lastTap = 0, lastKey = '', lastPid = -1;
   pad.addEventListener('pointerdown', function(e){
     var b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
-    e.preventDefault(); b.classList.add('down'); setTimeout(function(){ b.classList.remove('down'); }, 120);
-    press(b.getAttribute('data-k'));
+    if (e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    var k = b.getAttribute('data-k'), now = Date.now();
+    if (e.pointerId === lastPid && k === lastKey && now - lastTap < 90) return;   // aynı dokunuşun tekrar gelen olayı
+    lastTap = now; lastKey = k; lastPid = e.pointerId;
+    b.classList.add('down'); setTimeout(function(){ b.classList.remove('down'); }, 120);
+    press(k);
   });
-  pad.addEventListener('click', function(e){ if (e.detail !== 0) return; var b = e.target.closest('button[data-k]'); if (b) press(b.getAttribute('data-k')); });
+  pad.addEventListener('click', function(e){
+    if (Date.now() - lastTap < 1000) return;          // dokunmanın ardından gelen click: zaten basıldı
+    if (e.detail !== 0) return;                       // yalnızca klavye/erişilebilirlik ile "tıklama"
+    var b = e.target.closest('button[data-k]'); if (b) press(b.getAttribute('data-k'));
+  });
   document.addEventListener('keydown', onKey);
   draw();
 })();
@@ -4096,7 +4117,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 163 · 23.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 166 · 25.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
