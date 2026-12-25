@@ -3,6 +3,7 @@
 <head>
 <script>try{if(sessionStorage.getItem('tidem_giris_ok')!=='1')document.documentElement.classList.add('locked');}catch(e){document.documentElement.classList.add('locked');}</script>
 <style>
+  html,body{touch-action:manipulation}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}:root.locked,:root.locked body{background:#1A2A55 !important}:root.locked body>:not(#lockScreen):not(.tf-dlg){visibility:hidden}  .option-block[hidden]{display:none !important}
   /* Silinenler */
   .trash-chip{display:inline-flex;align-items:center;gap:7px;margin:4px 0 10px;padding:7px 8px 7px 12px;border:0;border-radius:999px;background:linear-gradient(145deg,#4B5563,#64748B 55%,#8391A7);color:#fff;font:inherit;font-size:.68rem;font-weight:800;letter-spacing:.03em;box-shadow:0 5px 12px rgba(100,116,139,.3);cursor:pointer}
@@ -350,7 +351,10 @@
   .gs-user button[data-gu="start"].set{background:#E8EDF6 !important;border-color:#B8C6E0 !important;color:#2B3F78 !important}
 </style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" id="vpMeta" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script>/* Ekranı dar/büyütülmüş telefonlarda düzen 412px genişliğe göre çizilir ve ekrana sığdırılır; elle yakınlaştırma kapalı */
+(function(){try{var w=Math.min(screen.width||0,window.innerWidth||9999);if(w&&w<392){document.getElementById('vpMeta').setAttribute('content','width=412, user-scalable=no');document.documentElement.classList.add('vp-fit');}}catch(e){}})();
+</script>
 <title>TİDEM GIDA</title>
 <meta name="application-name" content="TİDEM GIDA">
 <meta name="apple-mobile-web-app-title" content="TİDEM GIDA">
@@ -3106,7 +3110,7 @@
     </div>
     <button type="button" class="lock-setup" id="lockSetup" hidden>Yeni telefon: yedekten / merkezden kur ›</button>
     <div class="lock-sec"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Şifreniz hiçbir yerde açık yazılmaz</div>
-    <div class="app-ver" id="appVer">Sürüm 166 · 25.12.2026</div>
+    <div class="app-ver" id="appVer">Sürüm 167 · 25.12.2026</div>
   </div>
   <div class="lock-sheet" id="lockSheet" hidden>
     <div class="ls-panel" role="dialog" aria-label="Kullanıcı seçin">
@@ -4117,7 +4121,7 @@
 })();
 </script>
 
-    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 166 · 25.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
+    <section class="definition-card ver-card"><h3>Uygulama sürümü</h3><p><b class="ver-badge">Sürüm 167 · 25.12.2026</b> Güncelleme yükledikten sonra bu numara değişmezse eski dosya yüklenmiştir.</p></section>
   </div>
 
 
@@ -12225,6 +12229,10 @@ var q=0;function sch(){if(q)return;q=1;requestAnimationFrame(function(){q=0;up()
 document.addEventListener('input',sch,true);document.addEventListener('change',sch,true);document.addEventListener('click',sch,true);
 function go(){up();new MutationObserver(sch).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});}
 if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})();
+</script>
+<script>/* elle yakınlaştırma kapalı */
+document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
 </script>
 </body>
 </html>
